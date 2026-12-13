@@ -637,7 +637,7 @@
      "d": 99,
      "shape": "both",
      "before": 6880,
-     "after": 4440
+     "after": 4490
     },
     {
      "id": "ca2",
@@ -647,7 +647,7 @@
      "d": 99,
      "shape": "both",
      "before": 5190,
-     "after": 3360
+     "after": 3400
     },
     {
      "id": "ca1",
@@ -657,7 +657,7 @@
      "d": 99,
      "shape": "both",
      "before": 3370,
-     "after": 2180
+     "after": 2200
     },
     {
      "id": "cao",
@@ -667,7 +667,7 @@
      "d": 58,
      "shape": "ott",
      "before": 1640,
-     "after": 940
+     "after": 950
     }
    ]
   },
