@@ -257,8 +257,8 @@ textarea{width:100%;min-height:110px;font-size:13px;direction:ltr}
  <div style="display:flex;gap:8px"><button class="b wa" id="wa2">واتساب</button></div></div></div>
 
 <div id="imgSheet" hidden><div class="wrap" style="padding:16px">
- <div class="btns" style="margin:0 0 12px"><button class="b dk" id="cpImg">نسخ الصورة</button><a class="b wa" id="wa3" target="_blank" rel="noopener">فتح محادثة واتساب</a><button class="b" id="closeImg">إغلاق</button></div>
- <p class="hint" style="margin:0 0 10px">الصورة تنسخ تلقائيًا. اضغطي «فتح محادثة واتساب» والصقيها في المحادثة، أو اضغطي على الصورة مطولًا واختاري «مشاركة» ثم واتساب.</p>
+ <div class="btns" style="margin:0 0 12px"><button class="b dk" id="cpImg">نسخ الصورة</button><a class="b wa" id="wa3" target="_blank" rel="noopener" style="cursor:pointer">فتح محادثة واتساب</a><button class="b" id="closeImg">إغلاق</button></div>
+ <p class="hint" style="margin:0 0 10px">بدون رقم جوال: اضغطي «مشاركة الصورة في واتساب» واختاري المحادثة. مع رقم جوال العميل: تنفتح محادثته والصورة منسوخة، الصقيها. أو اضغطي على الصورة مطولًا واختاري «مشاركة».</p>
  <img id="qImg" alt="صورة عرض السعر" style="width:100%;max-width:640px;display:block;margin:0 auto;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.2)">
 </div></div>
 <div id="addM" class="modal" hidden><div>
@@ -445,8 +445,13 @@ function waLink(txt=true){
  let ph=String(S.quote.phone||'').replace(/\D/g,'');
  if(ph.startsWith('00'))ph=ph.slice(2);
  if(ph.startsWith('05'))ph='966'+ph.slice(1);else if(ph.length===9&&ph.startsWith('5'))ph='966'+ph;
- return txt?`https://wa.me/${ph}?text=${encodeURIComponent(msg())}`:`https://wa.me/${ph}`;
+ if(!/^9665\d{8}$/.test(ph)&&!/^[1-9]\d{9,14}$/.test(ph))ph='';
+ return txt?`https://wa.me/${ph}?text=${encodeURIComponent(msg())}`:(ph?`https://wa.me/${ph}`:'');
 }
+document.addEventListener('click',async e=>{const a=e.target.closest&&e.target.closest('#wa3');if(!a||a.getAttribute('href'))return;e.preventDefault();
+ const f=lastBlob&&lastBlob.size?new File([lastBlob],'عرض-سعر.png',{type:'image/png'}):null;
+ if(f&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(err){}return}
+ window.open('https://wa.me/?text='+encodeURIComponent(msg()),'_blank')},true);
 
 /* ---------- render ---------- */
 const GHR='https://api.github.com/repos/Khshehri/furniture-calculator/contents/';
@@ -763,7 +768,7 @@ async function makeImg(){
  y+=30;
  if((S.set.rep||'').trim())T(`أخصائية المبيعات: ${S.set.rep.trim()}`,W-pad,y+20,30,'#58595B','700');
  const out=document.createElement('canvas');out.width=W;out.height=Math.min(H,y+70);out.getContext('2d').drawImage(cv,0,0);cv.remove();
- const url=out.toDataURL('image/jpeg',.88);$('#qImg').src=url;$('#wa3').href=waLink(false);
+ const url=out.toDataURL('image/jpeg',.88);$('#qImg').src=url;{const l=waLink(false),a=$('#wa3');if(l)a.setAttribute('href',l);else a.removeAttribute('href');a.textContent=l?'فتح محادثة العميل في واتساب':'مشاركة الصورة في واتساب'}
  const blob=await new Promise(r=>out.toBlob(r,'image/png'));lastBlob=blob;
  $('#imgSheet').hidden=false;document.body.style.overflow='hidden';
  return blob;
