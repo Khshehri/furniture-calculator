@@ -1,0 +1,832 @@
+{
+ "app": "furniture-calculator",
+ "kind": "catalog",
+ "updated": "2026-12-13",
+ "models": [
+  {
+   "id": "aur",
+   "name": "W20070",
+   "sku": "زاوية مودولار",
+   "img": "img/aur.jpg",
+   "hero": "img/hero/aur.jpg",
+   "pieces": [
+    {
+     "id": "a1",
+     "name": "كنبة ثنائية بذراع يسرى",
+     "sku": "W2007055",
+     "w": 160,
+     "d": 104,
+     "shape": "armL",
+     "before": 3680,
+     "after": 2390
+    },
+    {
+     "id": "a2",
+     "name": "كنبة ثنائية بذراع يمنى",
+     "sku": "W2007056",
+     "w": 160,
+     "d": 104,
+     "shape": "armR",
+     "before": 3680,
+     "after": 2390
+    },
+    {
+     "id": "a3",
+     "name": "كرسي بدون ذراع",
+     "sku": "W2007046",
+     "w": 64,
+     "d": 104,
+     "shape": "none",
+     "before": 1790,
+     "after": 1190
+    },
+    {
+     "id": "a4",
+     "name": "قطعة الزاوية",
+     "sku": "W2007077",
+     "w": 104,
+     "d": 104,
+     "shape": "wedge",
+     "before": 2960,
+     "after": 1930
+    },
+    {
+     "id": "a5",
+     "name": "كنبة ثنائية بدون ذراع",
+     "sku": "",
+     "w": 132,
+     "d": 104,
+     "shape": "none",
+     "before": 0,
+     "after": 0
+    },
+    {
+     "id": "a6",
+     "name": "شيزلونج",
+     "sku": "",
+     "w": 99,
+     "d": 175,
+     "shape": "none",
+     "before": 0,
+     "after": 0
+    },
+    {
+     "id": "a7",
+     "name": "كرسي اكسنت",
+     "sku": "LI-0008890-06",
+     "w": 91,
+     "d": 91,
+     "shape": "both",
+     "before": 2690,
+     "after": 1760
+    }
+   ]
+  },
+  {
+   "id": "ser",
+   "name": "39170",
+   "sku": "زاوية مودولار",
+   "img": "img/ser.jpg",
+   "hero": "img/hero/ser.jpg",
+   "pieces": [
+    {
+     "id": "s1",
+     "name": "أريكة يسار",
+     "sku": "3917016",
+     "w": 160,
+     "d": 121,
+     "shape": "armL",
+     "before": 4320,
+     "after": 2820
+    },
+    {
+     "id": "s2",
+     "name": "أريكة يمين",
+     "sku": "3917017",
+     "w": 160,
+     "d": 121,
+     "shape": "armR",
+     "before": 4320,
+     "after": 2820
+    },
+    {
+     "id": "s3",
+     "name": "كنبة ثنائية يسار بذراع",
+     "sku": "3917055",
+     "w": 157,
+     "d": 101,
+     "shape": "armL",
+     "before": 4370,
+     "after": 2830
+    },
+    {
+     "id": "s4",
+     "name": "كنبة ثنائية يمين بذراع",
+     "sku": "3917056",
+     "w": 157,
+     "d": 101,
+     "shape": "armR",
+     "before": 4370,
+     "after": 2830
+    },
+    {
+     "id": "s5",
+     "name": "كنبة ثنائية بدون ذراع",
+     "sku": "3917034",
+     "w": 132,
+     "d": 101,
+     "shape": "none",
+     "before": 3160,
+     "after": 2040
+    },
+    {
+     "id": "s6",
+     "name": "كرسي بدون ذراع",
+     "sku": "3917046",
+     "w": 66,
+     "d": 101,
+     "shape": "none",
+     "before": 1720,
+     "after": 1110
+    },
+    {
+     "id": "s7",
+     "name": "زاوية",
+     "sku": "3917077",
+     "w": 101,
+     "d": 101,
+     "shape": "wedge",
+     "before": 3340,
+     "after": 2180
+    },
+    {
+     "id": "s8",
+     "name": "كرسي اكسنت",
+     "sku": "LI-0007870-23",
+     "w": 89,
+     "d": 91,
+     "shape": "both",
+     "before": 2420,
+     "after": 1580
+    },
+    {
+     "id": "s9",
+     "name": "اوتمان",
+     "sku": "LI-0007867-23",
+     "w": 99,
+     "d": 69,
+     "shape": "ott",
+     "before": 1260,
+     "after": 820
+    }
+   ]
+  },
+  {
+   "id": "u72",
+   "name": "U7207C",
+   "sku": "زاوية مودولار",
+   "img": "img/u72.jpg",
+   "hero": "img/hero/u72.jpg",
+   "pieces": [
+    {
+     "id": "u1",
+     "name": "كرسي بذراع يسرى",
+     "sku": "LI-0007008",
+     "w": 114,
+     "d": 100,
+     "shape": "armL",
+     "before": 2470,
+     "after": 1480
+    },
+    {
+     "id": "u2",
+     "name": "كرسي بذراع يمنى",
+     "sku": "LI-0007009",
+     "w": 114,
+     "d": 100,
+     "shape": "armR",
+     "before": 2470,
+     "after": 1480
+    },
+    {
+     "id": "u3",
+     "name": "قطعة الزاوية",
+     "sku": "LI-0007010",
+     "w": 105,
+     "d": 105,
+     "shape": "wedge",
+     "before": 2080,
+     "after": 1260
+    },
+    {
+     "id": "u4",
+     "name": "كرسي بدون ذراع",
+     "sku": "",
+     "w": 99,
+     "d": 100,
+     "shape": "none",
+     "before": 0,
+     "after": 0
+    }
+   ]
+  },
+  {
+   "id": "w43670",
+   "name": "W43670",
+   "sku": "طقم 3+2+1",
+   "img": "img/w43670.jpg",
+   "hero": "img/hero/w43670.jpg",
+   "pieces": [
+    {
+     "id": "lv3",
+     "name": "كنبة ثلاثية",
+     "sku": "LI-0008756-11",
+     "w": 246,
+     "d": 102,
+     "shape": "both",
+     "before": 4990,
+     "after": 3330
+    },
+    {
+     "id": "lv2",
+     "name": "كنبة ثنائية",
+     "sku": "LI-0008755-11",
+     "w": 183,
+     "d": 102,
+     "shape": "both",
+     "before": 3990,
+     "after": 2660
+    },
+    {
+     "id": "lv1",
+     "name": "كرسي مفرد",
+     "sku": "LI-0008754-11",
+     "w": 132,
+     "d": 102,
+     "shape": "both",
+     "before": 2980,
+     "after": 1990
+    },
+    {
+     "id": "lvo",
+     "name": "اوتمان",
+     "sku": "LI-0008753-11",
+     "w": 112,
+     "d": 61,
+     "shape": "ott",
+     "before": 1330,
+     "after": 740
+    }
+   ]
+  },
+  {
+   "id": "96940",
+   "name": "96940",
+   "sku": "طقم 3+2+1",
+   "img": "img/96940.jpg",
+   "hero": "img/hero/96940.jpg",
+   "pieces": [
+    {
+     "id": "el3",
+     "name": "كنبة ثلاثية",
+     "sku": "LI-0007112-23",
+     "w": 233,
+     "d": 101,
+     "shape": "both",
+     "before": 5640,
+     "after": 3760
+    },
+    {
+     "id": "el2",
+     "name": "كنبة ثنائية",
+     "sku": "LI-0007111-23",
+     "w": 172,
+     "d": 101,
+     "shape": "both",
+     "before": 5030,
+     "after": 3350
+    },
+    {
+     "id": "el1",
+     "name": "كرسي مفرد",
+     "sku": "LI-0007110-23",
+     "w": 119,
+     "d": 101,
+     "shape": "both",
+     "before": 2790,
+     "after": 1870
+    },
+    {
+     "id": "ela",
+     "name": "كرسي اكسنت",
+     "sku": "LI-0007109-23",
+     "w": 76,
+     "d": 84,
+     "shape": "both",
+     "before": 3520,
+     "after": 2280
+    },
+    {
+     "id": "elo",
+     "name": "اوتمان",
+     "sku": "LI-0007108-23",
+     "w": 101,
+     "d": 60,
+     "shape": "ott",
+     "before": 1330,
+     "after": 890
+    }
+   ]
+  },
+  {
+   "id": "w18070",
+   "name": "W18070",
+   "sku": "طقم 3+2+1",
+   "img": "img/w18070.jpg",
+   "hero": "img/hero/w18070.jpg",
+   "pieces": [
+    {
+     "id": "as3",
+     "name": "كنبة ثلاثية",
+     "sku": "LI-0008523-11",
+     "w": 238,
+     "d": 102,
+     "shape": "both",
+     "before": 5170,
+     "after": 3380
+    },
+    {
+     "id": "as2",
+     "name": "كنبة ثنائية",
+     "sku": "LI-0008524-11",
+     "w": 171,
+     "d": 102,
+     "shape": "both",
+     "before": 3920,
+     "after": 2560
+    },
+    {
+     "id": "as1",
+     "name": "كرسي مفرد",
+     "sku": "LI-0008525-11",
+     "w": 122,
+     "d": 102,
+     "shape": "both",
+     "before": 3120,
+     "after": 2040
+    },
+    {
+     "id": "asa",
+     "name": "كرسي اكسنت",
+     "sku": "LI-0007104-11",
+     "w": 89,
+     "d": 102,
+     "shape": "both",
+     "before": 3290,
+     "after": 2160
+    },
+    {
+     "id": "aso",
+     "name": "اوتمان",
+     "sku": "LI-0008526-11",
+     "w": 107,
+     "d": 58,
+     "shape": "ott",
+     "before": 1320,
+     "after": 860
+    }
+   ]
+  },
+  {
+   "id": "96440",
+   "name": "96440",
+   "sku": "طقم 3+2+1",
+   "img": "img/96440.jpg",
+   "hero": "img/hero/96440.jpg",
+   "pieces": [
+    {
+     "id": "wc3",
+     "name": "كنبة ثلاثية",
+     "sku": "LI-0007102-06",
+     "w": 259,
+     "d": 104,
+     "shape": "both",
+     "before": 5670,
+     "after": 3660
+    },
+    {
+     "id": "wc2",
+     "name": "كنبة ثنائية",
+     "sku": "LI-0007101-06",
+     "w": 196,
+     "d": 104,
+     "shape": "both",
+     "before": 5160,
+     "after": 3330
+    },
+    {
+     "id": "wc1",
+     "name": "كرسي مفرد",
+     "sku": "LI-0007100-06",
+     "w": 142,
+     "d": 104,
+     "shape": "both",
+     "before": 3080,
+     "after": 1990
+    }
+   ]
+  },
+  {
+   "id": "96840",
+   "name": "96840",
+   "sku": "طقم 3+2+2",
+   "img": "img/96840.jpg",
+   "hero": "img/hero/96840.jpg",
+   "pieces": [
+    {
+     "id": "bs3",
+     "name": "كنبة ثلاثية",
+     "sku": "LI-0007107-11",
+     "w": 224,
+     "d": 102,
+     "shape": "both",
+     "before": 5390,
+     "after": 3580
+    },
+    {
+     "id": "bs2",
+     "name": "كنبة ثنائية",
+     "sku": "LI-0007106-11",
+     "w": 157,
+     "d": 104,
+     "shape": "both",
+     "before": 4940,
+     "after": 3240
+    },
+    {
+     "id": "bsa",
+     "name": "كرسي اكسنت",
+     "sku": "LI-0007105-11",
+     "w": 76,
+     "d": 84,
+     "shape": "both",
+     "before": 3520,
+     "after": 2290
+    },
+    {
+     "id": "bso",
+     "name": "اوتمان",
+     "sku": "LI-0007103-11",
+     "w": 86,
+     "d": 61,
+     "shape": "ott",
+     "before": 1190,
+     "after": 790
+    }
+   ]
+  },
+  {
+   "id": "w31470",
+   "name": "W31470",
+   "sku": "طقم 3+2+1",
+   "img": "img/w31470.jpg",
+   "hero": "img/hero/w31470.jpg",
+   "pieces": [
+    {
+     "id": "vg3",
+     "name": "كنبة ثلاثية",
+     "sku": "LI-0009984-12",
+     "w": 244,
+     "d": 102,
+     "shape": "both",
+     "before": 5090,
+     "after": 3290
+    },
+    {
+     "id": "vg2",
+     "name": "كنبة ثنائية",
+     "sku": "LI-0009983-12",
+     "w": 178,
+     "d": 102,
+     "shape": "both",
+     "before": 4090,
+     "after": 2650
+    },
+    {
+     "id": "vg1",
+     "name": "كرسي مفرد",
+     "sku": "LI-0009982-12",
+     "w": 130,
+     "d": 102,
+     "shape": "both",
+     "before": 3160,
+     "after": 2040
+    },
+    {
+     "id": "vgo",
+     "name": "اوتمان",
+     "sku": "LI-0009981-12",
+     "w": 124,
+     "d": 71,
+     "shape": "ott",
+     "before": 1590,
+     "after": 1030
+    }
+   ]
+  },
+  {
+   "id": "w18071",
+   "name": "W18071",
+   "sku": "كنب",
+   "img": "img/w18071.jpg",
+   "hero": "img/hero/w18071.jpg",
+   "pieces": [
+    {
+     "id": "ct3",
+     "name": "كنبة ثلاثية",
+     "sku": "LI-0008631-22",
+     "w": 246,
+     "d": 101,
+     "shape": "both",
+     "before": 4830,
+     "after": 3220
+    },
+    {
+     "id": "ct2",
+     "name": "كنبة ثنائية",
+     "sku": "LI-0008630-22",
+     "w": 180,
+     "d": 101,
+     "shape": "both",
+     "before": 4230,
+     "after": 2820
+    },
+    {
+     "id": "ct1",
+     "name": "كرسي مفرد",
+     "sku": "LI-0008629-22",
+     "w": 132,
+     "d": 101,
+     "shape": "both",
+     "before": 2910,
+     "after": 1940
+    }
+   ]
+  },
+  {
+   "id": "w37373",
+   "name": "W37373",
+   "sku": "كنب",
+   "img": "img/w37373.jpg",
+   "hero": "img/hero/w37373.jpg",
+   "pieces": [
+    {
+     "id": "vl3",
+     "name": "كنبة ثلاثية",
+     "sku": "LI-0009820-30",
+     "w": 221,
+     "d": 104,
+     "shape": "both",
+     "before": 4080,
+     "after": 2680
+    },
+    {
+     "id": "vl2",
+     "name": "كنبة ثنائية",
+     "sku": "LI-0009819-30",
+     "w": 163,
+     "d": 104,
+     "shape": "both",
+     "before": 3480,
+     "after": 2280
+    },
+    {
+     "id": "vl1",
+     "name": "كرسي مفرد",
+     "sku": "LI-0009818-30",
+     "w": 97,
+     "d": 104,
+     "shape": "both",
+     "before": 2320,
+     "after": 1520
+    }
+   ]
+  },
+  {
+   "id": "w20170c",
+   "name": "W20170",
+   "sku": "طقم 3+2+1 + اوتمان",
+   "img": "img/w20170c.jpg",
+   "hero": "img/hero/w20170c.jpg",
+   "pieces": [
+    {
+     "id": "ca3",
+     "name": "كنبة ثلاثية",
+     "sku": "LI-0008783-22",
+     "w": 249,
+     "d": 99,
+     "shape": "both",
+     "before": 6880,
+     "after": 4440
+    },
+    {
+     "id": "ca2",
+     "name": "كنبة ثنائية",
+     "sku": "LI-0008782-22",
+     "w": 180,
+     "d": 99,
+     "shape": "both",
+     "before": 5190,
+     "after": 3360
+    },
+    {
+     "id": "ca1",
+     "name": "كرسي مفرد",
+     "sku": "LI-0008781-22",
+     "w": 109,
+     "d": 99,
+     "shape": "both",
+     "before": 3370,
+     "after": 2180
+    },
+    {
+     "id": "cao",
+     "name": "اوتمان",
+     "sku": "LI-0008780-22",
+     "w": 112,
+     "d": 58,
+     "shape": "ott",
+     "before": 1640,
+     "after": 940
+    }
+   ]
+  },
+  {
+   "id": "w20170",
+   "name": "W20170",
+   "sku": "زاوية مودولار",
+   "img": "img/w20170.jpg",
+   "hero": "img/hero/w20170.jpg",
+   "pieces": [
+    {
+     "id": "or1",
+     "name": "أريكة يسار",
+     "sku": "W2017016",
+     "w": 97,
+     "d": 170,
+     "shape": "armL",
+     "before": 4460,
+     "after": 2910
+    },
+    {
+     "id": "or2",
+     "name": "أريكة يمين",
+     "sku": "W2017017",
+     "w": 97,
+     "d": 170,
+     "shape": "armR",
+     "before": 4460,
+     "after": 2910
+    },
+    {
+     "id": "or3",
+     "name": "كنبة ثنائية يسار بذراع",
+     "sku": "W2017055",
+     "w": 160,
+     "d": 99,
+     "shape": "armL",
+     "before": 4220,
+     "after": 2750
+    },
+    {
+     "id": "or4",
+     "name": "كنبة ثنائية يمين بذراع",
+     "sku": "W2017056",
+     "w": 160,
+     "d": 99,
+     "shape": "armR",
+     "before": 4220,
+     "after": 2750
+    },
+    {
+     "id": "or5",
+     "name": "كنبة ثنائية بدون ذراع",
+     "sku": "W2017034",
+     "w": 140,
+     "d": 99,
+     "shape": "none",
+     "before": 3250,
+     "after": 2100
+    },
+    {
+     "id": "or6",
+     "name": "كرسي بدون ذراع",
+     "sku": "W2017046",
+     "w": 69,
+     "d": 99,
+     "shape": "none",
+     "before": 1740,
+     "after": 1130
+    },
+    {
+     "id": "or7",
+     "name": "زاوية",
+     "sku": "W2017077",
+     "w": 99,
+     "d": 99,
+     "shape": "wedge",
+     "before": 3220,
+     "after": 2090
+    }
+   ]
+  },
+  {
+   "id": "accent",
+   "name": "كراسي اكسنت",
+   "sku": "",
+   "img": "img/accent.jpg",
+   "pieces": [
+    {
+     "id": "ac1",
+     "name": "كرسي اكسنت",
+     "sku": "LI-0008203-11",
+     "w": 91,
+     "d": 91,
+     "shape": "both",
+     "before": 1660,
+     "after": 1080,
+     "img": "img/ac1.jpg",
+     "hero": "img/hero/ac1.jpg"
+    },
+    {
+     "id": "ac2",
+     "name": "كرسي اكسنت",
+     "sku": "LI-0008201-12",
+     "w": 91,
+     "d": 91,
+     "shape": "both",
+     "before": 2960,
+     "after": 1920,
+     "img": "img/ac2.jpg"
+    },
+    {
+     "id": "ac3",
+     "name": "كرسي اكسنت",
+     "sku": "LI-0007870-23",
+     "w": 89,
+     "d": 91,
+     "shape": "both",
+     "before": 2420,
+     "after": 1580,
+     "img": "img/ac3.jpg"
+    },
+    {
+     "id": "ac4",
+     "name": "كرسي اكسنت",
+     "sku": "LI-0008890-06",
+     "w": 91,
+     "d": 91,
+     "shape": "both",
+     "before": 2690,
+     "after": 1760,
+     "img": "img/ac4.jpg",
+     "hero": "img/hero/ac4.jpg"
+    },
+    {
+     "id": "ac5",
+     "name": "كرسي اكسنت",
+     "sku": "LI-0007105-11",
+     "w": 76,
+     "d": 84,
+     "shape": "both",
+     "before": 3520,
+     "after": 2290,
+     "img": "img/ac5.jpg",
+     "hero": "img/hero/ac5.jpg"
+    },
+    {
+     "id": "ac6",
+     "name": "كرسي اكسنت",
+     "sku": "LI-0007104-11",
+     "w": 89,
+     "d": 102,
+     "shape": "both",
+     "before": 3290,
+     "after": 2160,
+     "img": "img/ac6.jpg",
+     "hero": "img/hero/ac6.jpg"
+    },
+    {
+     "id": "ac7",
+     "name": "كرسي اكسنت",
+     "sku": "LI-0007109-23",
+     "w": 76,
+     "d": 84,
+     "shape": "both",
+     "before": 3520,
+     "after": 2280
+    }
+   ]
+  }
+ ]
+}
