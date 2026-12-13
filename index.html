@@ -123,6 +123,7 @@ input[type=number],input[type=text],input[type=tel],input[type=search],select,te
 .seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 .f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .f2 label{font-size:13px;color:var(--mut);display:grid;gap:4px}
+body:not(.admin) .adm,body:not(.admin) #openAdd,body:not(.admin) #openAdd2,body:not(.admin) #openImp,body:not(.admin) #edChips,body:not(.admin) #ed,body:not(.admin) #bkRem,body.admin .stf{display:none!important}
 .ncw{margin-top:10px}.ncl{font-size:13px;color:var(--mut);margin-bottom:6px}.ncl small{font-size:12px}.ncat{display:flex;flex-wrap:wrap;gap:8px}.ncat button{min-height:40px;padding:4px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.ncat button.on{background:var(--band);color:#fff;border-color:var(--band)}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .b{min-height:44px;padding:0 18px;border-radius:12px;background:var(--soft);font-weight:700;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)}
@@ -216,7 +217,7 @@ textarea{width:100%;min-height:110px;font-size:13px;direction:ltr}
 </style></head><body>
 <header><div class="wrap">
  <div class="top"><h1>حاسبة الاثاث<small>أشلي · سمبل سيتي · فرع منطقة عسير - خميس مشيط</small></h1>
-  <div style="display:flex;gap:8px"><button class="hbtn" id="openGal">🏠 كل المنتجات</button><button class="hbtn" id="undo">↶ تراجع</button><button class="hbtn" id="openEd">الأسعار والموديلات</button><button class="hbtn pri" id="openAdd">+ منتج جديد</button><button class="hbtn" id="instBtn" hidden>تثبيت كتطبيق</button></div>
+  <div style="display:flex;gap:8px"><button class="hbtn" id="openGal">🏠 كل المنتجات</button><button class="hbtn" id="undo">↶ تراجع</button><button class="hbtn" id="openEd"><span class="adm">الأسعار والموديلات</span><span class="stf">⚙️ الإعدادات</span></button><button class="hbtn pri" id="openAdd">+ منتج جديد</button><button class="hbtn" id="instBtn" hidden>تثبيت كتطبيق</button></div>
   <div class="logos"><img src="img/logo-ashley.png" alt="Ashley أشلي"><i></i><img src="img/logo-simplecity.png" alt="SimpleCity سمبل سيتي"></div></div>
  <div id="curM" class="curm"></div>
 </div></header>
@@ -287,33 +288,35 @@ textarea{width:100%;min-height:110px;font-size:13px;direction:ltr}
   <div class="btns" style="margin:0;justify-content:flex-end"><button class="b" id="impX2">إلغاء</button><button class="b dk" id="impGo" disabled style="min-width:180px">اعتماد التغييرات</button></div>
  </div></div></div>
 <div id="sheet" hidden>
- <header><div class="wrap top"><button class="hbtn" id="edHome">→ الرئيسية</button><h1 style="font-size:24px;margin-inline-end:auto">الأسعار والموديلات</h1><button class="hbtn" id="openImp">استيراد Excel</button><button class="hbtn pri" id="openAdd2">+ منتج جديد</button><button class="hbtn" id="closeEd">رجوع للحاسبة</button></div></header>
+ <header><div class="wrap top"><button class="hbtn" id="edHome">→ الرئيسية</button><h1 style="font-size:24px;margin-inline-end:auto"><span class="adm">الأسعار والموديلات</span><span class="stf">الإعدادات</span></h1><button class="hbtn" id="openImp">استيراد Excel</button><button class="hbtn pri" id="openAdd2">+ منتج جديد</button><button class="hbtn" id="closeEd">رجوع للحاسبة</button></div></header>
  <div class="wrap" style="padding:16px">
-  <div class="hint" style="margin:0 0 8px">اختاري الموديل لتعديل أسعاره وقطعه:</div><div class="chips" id="edChips" style="margin-top:0;flex-wrap:wrap"></div>
+  <div class="hint adm" style="margin:0 0 8px">اختاري الموديل لتعديل أسعاره وقطعه:</div><div class="chips" id="edChips" style="margin-top:0;flex-wrap:wrap"></div>
   <div id="ed"></div>
+  <section class="box adm" id="admOn" style="margin-top:18px"><h2>وضع الإدارة مفعّل على هذا الجهاز</h2><p class="hint" style="margin-top:0">تقدرين تضيفين منتجات وتعدّلين الأسعار. الزملاء ما يشوفون هذي الأزرار.</p><div class="btns" style="margin:0"><button class="b" id="admLock">قفل وضع الإدارة</button></div></section>
   <section class="box" style="margin-top:18px"><h2>قواعد العرض والإعدادات</h2><p class="hint" style="margin:-6px 0 10px">كل قواعد الحساب في مكان واحد هنا. الخصم الإضافي يُكتب لكل عرض في صفحة الحاسبة، وبدون حد أعلى.</p>
    <div class="f2">
     <label>اسم المعرض في الرسالة<input type="text" id="sStore"></label>
     <label>أخصائية المبيعات<input type="text" id="sRep"></label>
     <label style="grid-column:1/-1">الجملة الترحيبية في الرسالة<input type="text" id="sGreet"></label>
-    <label>الضريبة<select id="sVat"><option value="1">إظهار «الأسعار شاملة الضريبة»</option><option value="0">إخفاء</option></select></label>
-    <label>عرض القسيمة<select id="sOffer"><option value="1">مفعّل</option><option value="0">موقوف</option></select></label>
-    <label>على كل (ريال)<input type="number" id="sThr" inputmode="numeric"></label>
-    <label>قيمة القسيمة (ريال)<input type="number" id="sVal" inputmode="numeric"></label>
+    <label class="adm">الضريبة<select id="sVat"><option value="1">إظهار «الأسعار شاملة الضريبة»</option><option value="0">إخفاء</option></select></label>
+    <label class="adm">عرض القسيمة<select id="sOffer"><option value="1">مفعّل</option><option value="0">موقوف</option></select></label>
+    <label class="adm">على كل (ريال)<input type="number" id="sThr" inputmode="numeric"></label>
+    <label class="adm">قيمة القسيمة (ريال)<input type="number" id="sVal" inputmode="numeric"></label>
    </div></section>
-  <section class="box" style="margin-top:18px"><h2>نشر الكتالوج للزملاء (خلود)</h2>
+  <section class="box adm" style="margin-top:18px"><h2>نشر الكتالوج للزملاء (خلود)</h2>
    <p class="hint" style="margin-top:0">الزملاء يشوفون الكتالوج الرسمي فقط. بعد ما تضيفين أو تعدّلين منتجات على جهازك:</p>
    <ol class="hint" style="margin:0;padding-inline-start:20px;line-height:2"><li>اضغطي «تنزيل ملف الكتالوج» (اسمه catalog.json).</li><li>افتحي <a href="https://github.com/Khshehri/furniture-calculator/upload/main" target="_blank" rel="noopener">صفحة الرفع في GitHub</a> من حسابك، واسحبي الملف فيها، ثم اضغطي «Commit changes».</li><li>خلال دقيقتين يظهر التحديث عند كل الزملاء لما يفتحون الحاسبة.</li></ol>
    <div class="btns"><button class="b dk" id="pubCat">تنزيل ملف الكتالوج</button></div>
   </section>
-  <section class="box" style="margin-top:18px"><h2>نسخة احتياطية</h2>
+  <section class="box adm" style="margin-top:18px"><h2>نسخة احتياطية</h2>
    <p class="hint" style="margin-top:0">المنتجات والأسعار والصور اللي تضيفينها تُحفظ في هذا الجهاز فقط. نزّلي ملف نسخة احتياطية بين فترة وفترة واحفظيه (واتساب لنفسك أو الإيميل)، وتقدرين ترجعينه في أي جهاز.</p>
    <div class="btns"><button class="b dk" id="bkFile">تنزيل نسخة احتياطية (ملف)</button><label class="b" style="cursor:pointer">استعادة من ملف<input type="file" id="bkFileIn" accept=".json,application/json,text/plain" hidden></label><button class="b" id="expXl">تصدير الكتالوج Excel</button></div>
    <div id="bkSum"></div>
    <details style="margin-top:14px"><summary>نسخة قديمة منسوخة كنص</summary><textarea id="bkIn" placeholder="الصقي النسخة الاحتياطية هنا" style="margin-top:8px"></textarea><div class="btns"><button class="b" id="bkLoad">مراجعة النسخة</button></div></details>
    <div class="btns" style="margin-top:16px"><button class="b rd" id="reset">رجوع للأسعار الأصلية</button></div>
    <p class="hint">«رجوع للأسعار الأصلية» يلغي تعديلاتك على منتجات الكتالوج ويرجعها مثل الكتالوج الرسمي، ويحتفظ بالمنتجات اللي أضفتيها.</p>
-  </section><footer class="ft"><div>🏬 فرع منطقة عسير - خميس مشيط</div><div>إعداد وتصميم: <b>خلود الشهري</b> · <a href="tel:+966534173826" dir="ltr">+966 53 417 3826</a></div></footer>
+  </section>
+  <section class="box stf" style="margin-top:18px"><h2>🔒 دخول الإدارة</h2><p class="hint" style="margin-top:0">إضافة المنتجات وتعديل الأسعار لخلود فقط. اكتبي الرقم السري مرة وحدة على جهازك.</p><div class="row2" style="display:flex;gap:8px;flex-wrap:wrap"><input type="password" id="admPin" inputmode="numeric" autocomplete="off" placeholder="الرقم السري" style="max-width:200px"><button class="b dk" id="admGo">دخول</button></div></section><footer class="ft"><div>🏬 فرع منطقة عسير - خميس مشيط</div><div>إعداد وتصميم: <b>خلود الشهري</b> · <a href="tel:+966534173826" dir="ltr">+966 53 417 3826</a></div></footer>
  </div>
 </div>
 
@@ -441,6 +444,7 @@ function waLink(txt=true){
 }
 
 /* ---------- render ---------- */
+function setAdm(){document.body.classList.toggle('admin',localStorage.getItem('fc-admin')==='1')}setAdm();
 function render(){if(!S)return;renderChips();renderList();renderTotals();renderPlan()}
 function renderChips(){
  const m=cur();
@@ -490,7 +494,7 @@ function renderTotals(){
  $('#barV').textContent=fmt(c.fin);
  {const n=c.lines.reduce((a,l)=>a+l.q,0);$('#barX').innerHTML=`عدد القطع: <b>${n}</b> · قبل الخصم: <b>${fmt(c.before)}</b> · بعد الخصم: <b>${fmt(c.after)}</b>`}
  $('#prev').textContent=msg();
- $('#repHint').innerHTML=(S.set.rep||'').trim()?'':'<div class="mix" style="margin:8px 0 0">اكتب اسمك في «الأسعار والموديلات ← أخصائي المبيعات» عشان يظهر في العرض.</div>';
+ $('#repHint').innerHTML=(S.set.rep||'').trim()?'':'<div class="mix" style="margin:8px 0 0">اكتب اسمك في «⚙️ الإعدادات ← أخصائية المبيعات» عشان يظهر في العرض.</div>';
 }
 const svg=$('#plan');
 let VZ=1,VX=0,VY=0,VB=[0,0,100,100];
@@ -627,6 +631,8 @@ document.addEventListener('click',e=>{
   case 'clearPlan':confirm2(t,()=>{snap();S.quote.items=[];S.quote.ink=[];sel=null;save();render()});break;
   case 'clear':confirm2(t,()=>{snap();S.quote.items=[];S.quote.disc.v=0;sel=null;syncInputs();save();render()});break;
   case 'openEd':edModel=cur().id;renderEd();$('#sheet').hidden=false;document.body.style.overflow='hidden';break;
+  case 'admGo':(async()=>{const v=$('#admPin').value.trim();const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('fc-admin:'+v)))].map(b=>b.toString(16).padStart(2,'0')).join('');if(h==='660b0f0d74152cc9e92bb3b724dd270ac3be075713df5386c592125617523e99'){localStorage.setItem('fc-admin','1');$('#admPin').value='';setAdm();edModel=cur().id;renderEd();toast('تم تفعيل وضع الإدارة على هذا الجهاز')}else toast('الرقم السري غير صحيح')})();break;
+  case 'admLock':localStorage.removeItem('fc-admin');setAdm();toast('تم قفل وضع الإدارة');break;
   case 'closeEd':$('#sheet').hidden=true;document.body.style.overflow='';render();break;
   case 'addModel':openAdd();break;
   case 'delModel':confirm2(t,()=>{if(S.models.length<2){toast('لازم يبقى موديل واحد على الأقل');return}const m=S.models.find(x=>x.id===edModel);const ids=new Set(m.pieces.map(p=>p.id));snap();S.quote.items=S.quote.items.filter(i=>!ids.has(i.pid));S.models=S.models.filter(x=>x!==m);if(DEFIDS.has(m.id))S.del.push(m.id);edModel=S.models[0].id;if(S.quote.model===m.id)S.quote.model=edModel;save();renderEd()});break;
