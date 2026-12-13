@@ -306,13 +306,13 @@ const DEF_MODELS=[
   P('a6','شيزلونج','',99,175,'none',0,0),
   P('a7','كرسي اكسنت','LI-0008890-06',91,91,'both',2690,1760)]},
  {id:'ser',name:'39170',sku:'زاوية مودولار',pieces:[
-  P('s1','شيزلونج بذراع يسرى','3917016',160,121,'armL',0,0),
-  P('s2','شيزلونج بذراع يمنى','3917017',160,121,'armR',0,0),
-  P('s3','كنبة ثنائية بذراع يسرى','3917055',157,101,'armL',0,0),
-  P('s4','كنبة ثنائية بذراع يمنى','3917056',157,101,'armR',0,0),
-  P('s5','كنبة ثنائية بدون ذراع','3917034',132,101,'none',0,0),
-  P('s6','كرسي بدون ذراع','3917046',66,101,'none',0,0),
-  P('s7','قطعة الزاوية','3917077',101,101,'wedge',0,0),
+  P('s1','أريكة يسار','3917016',160,121,'armL',4320,2820),
+  P('s2','أريكة يمين','3917017',160,121,'armR',4320,2820),
+  P('s3','كنبة ثنائية يسار بذراع','3917055',157,101,'armL',4370,2830),
+  P('s4','كنبة ثنائية يمين بذراع','3917056',157,101,'armR',4370,2830),
+  P('s5','كنبة ثنائية بدون ذراع','3917034',132,101,'none',3160,2040),
+  P('s6','كرسي بدون ذراع','3917046',66,101,'none',1720,1110),
+  P('s7','زاوية','3917077',101,101,'wedge',3340,2180),
   P('s8','كرسي اكسنت','LI-0007870-23',89,91,'both',2420,1580),
   P('s9','اوتمان','LI-0007867-23',99,69,'ott',1260,820)]},
  {id:'u72',name:'U7207C',sku:'زاوية مودولار',pieces:[
@@ -382,6 +382,7 @@ try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!Array.isArray(S.models)||!S.quote)S={ver:DATA_VER,models:clone(DEF_MODELS),quote:clone(DEF_QUOTE),set:{}};
 S.set={...DEF_SET,...S.set};
 if((S.ver||1)<DATA_VER){const ids=new Set(DEF_MODELS.map(m=>m.id));S.models=[...clone(DEF_MODELS),...S.models.filter(m=>!ids.has(m.id))];S.ver=DATA_VER;}
+if(!(S.sv>=1)){const d=DEF_MODELS.find(m=>m.id==='ser'),m=S.models.find(m=>m.id==='ser');if(d&&m)m.pieces.forEach(p=>{const q=d.pieces.find(x=>x.id===p.id);if(q&&/^s[1-7]$/.test(p.id)){p.name=q.name;if(!+p.after){p.before=q.before;p.after=q.after}}});S.sv=1}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const hist=[],fut=[];const snap=()=>{hist.push(JSON.stringify(S.quote));if(hist.length>80)hist.shift();fut.length=0};
 let sel=null,edModel=null;
