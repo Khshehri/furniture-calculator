@@ -354,13 +354,14 @@ async function storeImg(url){const k=uid()+uid();try{await IDB.put(k,url);UIMG[k
 async function migrateImgs(){let n=0;for(const m of S.models)for(const o of [m,...m.pieces])if(o.img&&String(o.img).startsWith('data:')){const r=await storeImg(o.img);if(r.startsWith('idb:')){o.img=r;n++}}if(n)save()}
 /* ---------- catalog merge: catalog updates flow in, her edits stay ---------- */
 const PF=['name','sku','w','d','shape','before','after'];
-const HISTV={"w37373.sku": ["كنب"], "ca3.after": ["4440"], "ca2.after": ["3360"], "ca1.after": ["2180"], "cao.after": ["940"], "nv2.after": ["3090"], "s1.name": ["شيزلونج بذراع يسرى"], "s1.before": ["0"], "s1.after": ["0"], "s2.name": ["شيزلونج بذراع يمنى"], "s2.before": ["0"], "s2.after": ["0"], "s3.name": ["كنبة ثنائية بذراع يسرى"], "s3.before": ["0"], "s3.after": ["0"], "s4.name": ["كنبة ثنائية بذراع يمنى"], "s4.before": ["0"], "s4.after": ["0"], "s5.before": ["0"], "s5.after": ["0"], "s6.before": ["0"], "s6.after": ["0"], "s7.name": ["قطعة الزاوية"], "s7.before": ["0"], "s7.after": ["0"]};
+const HISTV={"w37373.sku": ["كنب"], "ca3.after": ["4440"], "ca2.after": ["3360"], "ca1.after": ["2180"], "cao.after": ["940"], "nv2.after": ["3090"], "s1.name": ["شيزلونج بذراع يسرى"], "s1.before": ["0"], "s1.after": ["0"], "s2.name": ["شيزلونج بذراع يمنى"], "s2.before": ["0"], "s2.after": ["0"], "s3.name": ["كنبة ثنائية بذراع يسرى"], "s3.before": ["0"], "s3.after": ["0"], "s4.name": ["كنبة ثنائية بذراع يمنى"], "s4.before": ["0"], "s4.after": ["0"], "s5.before": ["0"], "s5.after": ["0"], "s6.before": ["0"], "s6.after": ["0"], "s7.name": ["قطعة الزاوية"], "s7.before": ["0"], "s7.after": ["0"], "wn3.sku": ["W2019038"], "wn3.before": ["4890"], "wn3.after": ["3160"], "wn2.sku": ["W2019035"], "wn2.before": ["3690"], "wn2.after": ["2400"]};
 function mergeCat(){
  const first=!S.ed;if(first)S.ed={};S.del=S.del||[];
  DEF_MODELS.forEach((d,di)=>{
   let m=S.models.find(x=>x.id===d.id);
   if(!m){if(S.del.includes(d.id))return;const pv=di?S.models.findIndex(x=>x.id===DEF_MODELS[di-1].id):-1;S.models.splice(pv<0?(di?S.models.length:0):pv+1,0,clone(d));return}
   ['name','sku'].forEach(f=>{const k=d.id+'.'+f;if(String(m[f]??'')!==String(d[f]??'')){if(first&&!(HISTV[k]||[]).includes(String(m[f]??'')))S.ed[k]=1;else if(!S.ed[k])m[f]=d[f]}});
+  if(d.whole)m.whole=d.whole;else delete m.whole;
   d.pieces.forEach((dp,pi)=>{const p=m.pieces.find(x=>x.id===dp.id);
    if(!p){if(S.del.includes(dp.id))return;m.pieces.splice(Math.min(pi,m.pieces.length),0,clone(dp));return}
    PF.forEach(f=>{const k=dp.id+'.'+f;if(String(p[f]??'')!==String(dp[f]??'')){if(first&&!(HISTV[k]||[]).includes(String(p[f]??'')))S.ed[k]=1;else if(!S.ed[k])p[f]=dp[f]}})});
@@ -464,7 +465,7 @@ addEventListener('resize',()=>{fit();renderPlan()});
 function showGal(on){$('#openGal').classList.toggle('on',on);$('#gal').hidden=!on;$('#curM').hidden=on;$('#calc').hidden=on;$('#bar').hidden=on;window.scrollTo(0,0);if(!on){fit();renderPlan()}}
 function renderList(){
  const m=cur();if(!m){$('#list').innerHTML='';return}
- $('#mTitle').textContent=`قطع ${m.name}${m.sku?' · '+m.sku:''}`;
+ $('#mTitle').textContent=`قطع ${m.name}${m.sku?' · '+m.sku:''}`;{let n=document.getElementById('wholeN');if(!n){n=document.createElement('div');n.id='wholeN';n.className='warn';n.style.marginBottom='10px';$('#mTitle').after(n)}n.hidden=!m.whole;n.textContent=m.whole?`⚠️ هذا الطقم يُباع كامل فقط (${m.whole})، ولا يُباع بالقطعة`:''}
  {const pm=PM(),o=new Map();S.quote.items.forEach(it=>{const q=pm.get(it.pid);if(q&&q.md.id!==m.id)o.set(q.md.name,(o.get(q.md.name)||0)+1)});
   $('#mix').innerHTML=o.size?`<div class="mix">العرض الحالي فيه أيضًا قطع من: <b>${[...o].map(([k,v])=>`${esc(k)} (${v})`).join('، ')}</b><button class="b" id="mixClr">حذفها من العرض</button></div>`:''}
  $('#list').innerHTML=m.pieces.map((p,i)=>{const q=qty(p.id);
@@ -802,7 +803,7 @@ let NM={img:'',rows:[]},GC='all',PB=null,IMP=null;
 function download(txt,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
 function exportCatalog(){
  const d=new Date(),ds=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
- const models=S.models.map(m=>{const o={id:m.id,name:m.name,sku:m.sku||''};const im=m.img?RI(m.img):IMG[m.id];if(im)o.img=im;if(!m.img&&HERO[m.id])o.hero=HERO[m.id];
+ const models=S.models.map(m=>{const o={id:m.id,name:m.name,sku:m.sku||''};if(m.whole)o.whole=m.whole;const im=m.img?RI(m.img):IMG[m.id];if(im)o.img=im;if(!m.img&&HERO[m.id])o.hero=HERO[m.id];
   o.pieces=m.pieces.map(p=>{const q={id:p.id,name:p.name,sku:p.sku||'',w:+p.w||0,d:+p.d||0,shape:p.shape||'none',before:+p.before||0,after:+p.after||0};const pi=p.img?RI(p.img):IMG[p.id];if(pi)q.img=pi;if(!p.img&&HERO[p.id])q.hero=HERO[p.id];return q});return o});
  download(JSON.stringify({app:'furniture-calculator',kind:'catalog',updated:ds,models},null,1),'catalog.json','application/json');
  toast('تم تنزيل catalog.json، ارفعيه في GitHub');
@@ -943,7 +944,7 @@ async function boot(){
  else{try{cat=JSON.parse(localStorage.getItem('fc-cat'))}catch(e){}}
  if(cat&&Array.isArray(cat.models)){
   DEF_MODELS=cat.models.map(m=>{if(m.img)IMG[m.id]=m.img;if(m.hero)HERO[m.id]=m.hero;
-   return {id:m.id,name:m.name,sku:m.sku||'',pieces:m.pieces.map(p=>{if(p.img)IMG[p.id]=p.img;if(p.hero)HERO[p.id]=p.hero;const{img,hero,...q}=p;return q})}});
+   return {id:m.id,name:m.name,sku:m.sku||'',...(m.whole?{whole:m.whole}:{}),pieces:m.pieces.map(p=>{if(p.img)IMG[p.id]=p.img;if(p.hero)HERO[p.id]=p.hero;const{img,hero,...q}=p;return q})}});
   DEFIDS=new Set(DEF_MODELS.map(m=>m.id));
  }
  if(!S||!Array.isArray(S.models)||!S.quote)S={models:clone(DEF_MODELS),quote:clone(DEF_QUOTE),set:{},ed:{},del:[]};

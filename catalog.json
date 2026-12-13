@@ -626,6 +626,7 @@
    "id": "w20170c",
    "name": "W20170",
    "sku": "طقم 3+2+1 + اوتمان",
+   "whole": "3+2+1 + اوتمان",
    "img": "img/w20170c.jpg",
    "hero": "img/hero/w20170c.jpg",
    "pieces": [
@@ -754,6 +755,7 @@
    "id": "w17571",
    "name": "W17571",
    "sku": "طقم 3+2+2",
+   "whole": "3+2+2",
    "img": "img/w17571.jpg",
    "hero": "img/hero/w17571.jpg",
    "pieces": [
@@ -891,28 +893,29 @@
    "id": "w20190",
    "name": "W20190",
    "sku": "طقم 3+2",
+   "whole": "3+2",
    "img": "img/w20190.jpg",
    "hero": "img/hero/w20190.jpg",
    "pieces": [
     {
      "id": "wn3",
      "name": "كنبة ثلاثية",
-     "sku": "W2019038",
+     "sku": "LI-0009813",
      "w": 249,
      "d": 102,
      "shape": "both",
-     "before": 4890,
-     "after": 3160
+     "before": 4960,
+     "after": 3210
     },
     {
      "id": "wn2",
      "name": "كنبة ثنائية",
-     "sku": "W2019035",
+     "sku": "LI-0009812",
      "w": 180,
      "d": 102,
      "shape": "both",
-     "before": 3690,
-     "after": 2400
+     "before": 3620,
+     "after": 2350
     },
     {
      "id": "wn1",
@@ -940,6 +943,7 @@
    "id": "wk17478",
    "name": "WK17478",
    "sku": "زاوية 3 قطع",
+   "whole": "ثنائية يسار + ثنائية يمين + زاوية",
    "img": "img/wk17478.jpg",
    "hero": "img/hero/wk17478.jpg",
    "pieces": [
