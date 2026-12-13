@@ -1122,6 +1122,18 @@
      "shape": "both",
      "before": 3520,
      "after": 2280
+    },
+    {
+     "id": "ac8",
+     "name": "كرسي اكسنت",
+     "sku": "LI-0008656",
+     "w": 91,
+     "d": 91,
+     "shape": "both",
+     "before": 2580,
+     "after": 1680,
+     "img": "img/ac8.jpg?v=2d2afbc4",
+     "hero": "img/hero/ac8.jpg?v=066d7a2c"
     }
    ]
   }
