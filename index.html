@@ -66,18 +66,16 @@ main{display:grid;gap:18px;padding:18px 16px 120px}
  header>.wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
  header .top{display:contents}header h1{order:0}#curM{order:1;margin:0}header .top>div{order:2;margin-inline-start:auto}header .logos{order:3}
  .curm{gap:8px}.curm img{width:56px;height:38px;border-radius:7px}.curm b{font-size:17px}.curm small{display:none}.curm .hbtn{padding:6px 12px;min-height:40px}
- #planBox{position:static;display:grid;grid-template-columns:minmax(0,1fr) 96px;grid-template-rows:auto auto auto auto minmax(0,1fr);grid-template-areas:"ph ph" "ovw ovw" "plan tl" "plan sel" "plan clr";column-gap:8px;overflow:hidden;min-height:0;height:100%;padding:12px}
+ #planBox{position:static;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);grid-template-areas:"ph" "tl" "ovw" "plan";overflow:hidden;min-height:0;height:100%;padding:12px}
  #planBox .ph{grid-area:ph;margin-bottom:8px}#ovw{grid-area:ovw}
  #plan{grid-area:plan;width:100%;height:100%;min-height:0}
- #selbar{grid-area:sel;flex-direction:column;align-items:stretch;margin:0;gap:8px}#selbar .t{flex:none;font-size:14px;line-height:1.4}#selbar .b{padding:0 8px}
- #planBox .btns{grid-area:clr;align-self:end;margin:0}#planBox .btns .b{width:100%;padding:0 8px}
  #sz{display:none}#planBox .hint{display:none}
- #ptools{grid-area:tl;flex-direction:column;align-items:stretch;margin:0 0 8px;gap:6px}#ptools>.b,#ptools .pud{width:100%}#ptools .b{min-height:34px;font-size:12px;border-radius:9px;padding:0 4px}.pcols{justify-content:space-between}.pc0{width:26px;height:26px}.pud .b{flex:1;font-size:18px}
- #selbar .b,#planBox .btns .b{min-height:34px;font-size:12px;border-radius:9px;padding:0 4px}#selbar .t{font-size:12px}#selbar{gap:6px}
+ #ptools{grid-area:tl;margin:0 0 8px}#ptools .b{min-height:36px;font-size:13px;border-radius:9px;padding:0 10px}.pc0{width:26px;height:26px}.pud .b{font-size:18px;min-width:40px}
  .zm .b{min-height:34px;min-width:0;font-size:12px;padding:0 10px}#planBox .ph h2{font-size:16px}.room{font-size:12px}.room input{min-height:34px;width:64px;font-size:14px}
 }
 @media(min-width:900px) and (max-width:1279px){.logos img{height:22px}.logos i{height:22px}header .hbtn{padding:6px 9px;font-size:13px}}
 @media(max-width:899px){
+ .tsep{display:none}
  header{padding:10px 12px 10px}header .top{flex-wrap:wrap;gap:8px}h1{font-size:19px;white-space:nowrap;flex:none}h1 small{display:none}.logos{order:-1;width:100%;justify-content:center}.logos img{height:28px}
  header .top>div:not(.logos){order:3;width:100%}.gg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gc b{font-size:17px}#gq{width:100%}
  header .top>div{overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;min-width:0;flex:1 1 auto}header .top>div::-webkit-scrollbar{display:none}
@@ -125,6 +123,7 @@ input[type=number],input[type=text],input[type=tel],input[type=search],select,te
 .seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 .f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .f2 label{font-size:13px;color:var(--mut);display:grid;gap:4px}
+.ncw{margin-top:10px}.ncl{font-size:13px;color:var(--mut);margin-bottom:6px}.ncl small{font-size:12px}.ncat{display:flex;flex-wrap:wrap;gap:8px}.ncat button{min-height:40px;padding:4px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.ncat button.on{background:var(--band);color:#fff;border-color:var(--band)}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .b{min-height:44px;padding:0 18px;border-radius:12px;background:var(--soft);font-weight:700;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)}
 .b.dk{background:var(--btn);color:#fff}
@@ -166,13 +165,16 @@ body.pfull #planBox .ph h2{margin-inline-end:auto}body.pfull #planBox .ph{justif
 #plan.inking,#plan.inking .pc{touch-action:none;cursor:crosshair}
 .ink path{fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 body.pfull{overflow:hidden}body.pfull #bar{display:none}
-body.pfull #planBox{position:fixed!important;inset:0;z-index:30;border-radius:0;border:0;margin:0;height:100vh;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) 96px;grid-template-rows:auto auto auto auto minmax(0,1fr);grid-template-areas:"ph ph" "ovw ovw" "plan tl" "plan sel" "plan clr";column-gap:8px;padding:10px;overflow:hidden}
+body.pfull #planBox{position:fixed!important;inset:0;z-index:30;border-radius:0;border:0;margin:0;height:100vh;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);grid-template-areas:"ph" "tl" "ovw" "plan";padding:10px;overflow:hidden}
 body.pfull #planBox .ph{grid-area:ph;margin-bottom:8px}body.pfull #ovw{grid-area:ovw}body.pfull #plan{grid-area:plan;min-height:0}
-body.pfull #ptools,body.pfull #selbar{flex-direction:column;align-items:stretch;margin:0;gap:6px}body.pfull #ptools{grid-area:tl;margin-bottom:8px}body.pfull #selbar{grid-area:sel}
-body.pfull #planBox .btns{grid-area:clr;align-self:end;margin:0}body.pfull #planBox .btns .b{width:100%}
+body.pfull #ptools{grid-area:tl;margin:0 0 8px}
 body.pfull #sz,body.pfull #planBox .hint{display:none}
-body.pfull #selbar .b,body.pfull #planBox .btns .b,body.pfull #ptools .b{min-height:34px;font-size:12px;border-radius:9px;padding:0 4px}body.pfull #selbar .t{font-size:12px}
-body.pfull #ptools>.b{width:100%}body.pfull .pcols{justify-content:space-between}body.pfull .pc0{width:26px;height:26px}body.pfull .pud .b{flex:1;font-size:18px}
+body.pfull #ptools .b{min-height:36px;font-size:13px;border-radius:9px;padding:0 10px}body.pfull .pc0{width:26px;height:26px}body.pfull .pud .b{font-size:18px;min-width:40px}
+.tsep{width:1px;align-self:stretch;background:var(--line);margin:2px 2px}
+body.pfull #selbar{grid-area:plan}
+@media(min-width:900px){#planBox #selbar{grid-area:plan}}
+#planBox #selbar{align-self:start;justify-self:start}
+@media(min-width:900px){#planBox #selbar,body.pfull #planBox #selbar{z-index:3;margin:8px;min-height:0;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.15);padding:6px 8px;gap:6px;flex-wrap:nowrap}#planBox #selbar:empty{display:none}#selbar .t{flex:none;font-size:14px}#selbar .b{min-height:36px;font-size:13px;padding:0 12px;border-radius:9px}}
 #bar{position:fixed;inset-inline:0;bottom:0;background:var(--band);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:5}
 #bar .wrap{display:flex;align-items:center;gap:10px;justify-content:space-between}
 #bar .v{font-size:22px;font-weight:800}
@@ -239,10 +241,9 @@ textarea{width:100%;min-height:110px;font-size:13px;direction:ltr}
  </div>
  <section class="box" id="planBox">
   <div class="ph"><h2>المخطط (منظر من الأعلى)</h2><div class="cntw"><button class="b" id="pcnt">القطع ▾</button><div id="cntPop" hidden></div></div>
-   <div class="zm"><button class="b" id="zfit">ملء</button></div>
-   <div class="room">الغرفة <input type="number" id="rw" inputmode="numeric" aria-label="عرض الغرفة"> × <input type="number" id="rd" inputmode="numeric" aria-label="طول الغرفة"> سم</div></div>
+      <div class="room">الغرفة <input type="number" id="rw" inputmode="numeric" aria-label="عرض الغرفة"> × <input type="number" id="rd" inputmode="numeric" aria-label="طول الغرفة"> سم</div></div>
   <svg id="plan" xmlns="http://www.w3.org/2000/svg"></svg>
-  <div id="sz" style="font-weight:800;font-size:17px;margin-top:10px"></div><div id="ovw"></div><div id="ptools"><button class="b" id="pfull">⛶ تكبير</button><button class="b" id="pen">✏️ قلم</button><div class="pcols"><button class="pc0 on" data-ink="#111111" style="background:#111111" aria-label="أسود"></button><button class="pc0" data-ink="#F26B21" style="background:#F26B21" aria-label="برتقالي"></button><button class="pc0" data-ink="#1E6FD9" style="background:#1E6FD9" aria-label="أزرق"></button></div><div class="pud"><button class="b" id="pundo" aria-label="رجوع">↶</button><button class="b" id="predo" aria-label="عكس الرجوع">↷</button></div><button class="b rd" id="inkClr">مسح الرسم</button></div><div class="selbar" id="selbar"></div><div class="btns"><button class="b rd" id="clearPlan">مسح المخطط كامل</button></div>
+  <div id="sz" style="font-weight:800;font-size:17px;margin-top:10px"></div><div id="ovw"></div><div id="ptools"><button class="b" id="pfull">⛶ تكبير</button><button class="b" id="zfit" title="يرجّع الغرفة كاملة داخل الإطار بعد التكبير بالأصابع">🔍 عرض الغرفة</button><i class="tsep"></i><button class="b" id="pen">✏️ قلم</button><div class="pcols"><button class="pc0 on" data-ink="#111111" style="background:#111111" aria-label="أسود"></button><button class="pc0" data-ink="#F26B21" style="background:#F26B21" aria-label="برتقالي"></button><button class="pc0" data-ink="#1E6FD9" style="background:#1E6FD9" aria-label="أزرق"></button></div><div class="pud"><button class="b" id="pundo" aria-label="رجوع">↶</button><button class="b" id="predo" aria-label="عكس الرجوع">↷</button></div><button class="b rd" id="inkClr">مسح الرسم</button><i class="tsep"></i><button class="b rd" id="clearPlan">مسح المخطط كامل</button></div><div class="selbar" id="selbar"></div>
   <p class="hint">اسحبي القطعة لتحريكها، وتلتصق تلقائيًا بالقطع المجاورة. اضغطي على قطعة لتدويرها أو حذفها. الأرقام في المخطط هي أرقام القطع في القائمة، والمقاسات بالسنتيمتر.</p>
  </section>
 </main>
@@ -260,8 +261,9 @@ textarea{width:100%;min-height:110px;font-size:13px;direction:ltr}
  <div class="mb">
   <div class="stp"><i>1</i>بيانات المنتج</div>
   <div class="f2"><label>رقم الموديل (يظهر في الصفحة الرئيسية)<input type="text" id="nmName" placeholder="مثال: W12345"></label>
-   <label>النوع<input type="text" id="nmSku" list="nmTypes" placeholder="مثال: طقم 3+2+1"></label></div>
-  <datalist id="nmTypes"><option value="طقم 3+2+1"><option value="زاوية مودولار"><option value="كنب"><option value="كراسي"><option value="طاولات"><option value="غرف نوم"></datalist>
+   </div>
+  <div class="ncw"><div class="ncl">التصنيف <small>(يتحدد تلقائيًا من القطع، وتقدرين تغيرينه)</small></div><div class="ncat" id="nmCat"><button type="button" data-ncat="زاوية مودولار">زاوية مودولار</button><button type="button" data-ncat="طقم كنب">طقم كنب</button><button type="button" data-ncat="كنب">كنب</button><button type="button" data-ncat="كراسي">كراسي</button><button type="button" data-ncat="طاولات">طاولات</button><button type="button" data-ncat="">أخرى</button></div><input type="hidden" id="nmSku"></div>
+  <datalist id="nmTypes"><option value="زاوية مودولار"><option value="طقم كنب"><option value="كنب"><option value="كراسي"><option value="طاولات"></datalist>
   <div class="stp"><i>2</i>صورة المنتج (اختياري)</div>
   <div class="phbox"><div class="pv" id="nmPv">بدون صورة</div><div class="btns" style="margin:0"><label class="b dk" style="cursor:pointer">اختيار صورة<input type="file" id="nmImg" accept="image/*" hidden></label><button class="b rd" id="nmImgX">إزالة الصورة</button></div></div>
   <div class="stp"><i>3</i>القطع وأسعارها</div>
@@ -352,7 +354,7 @@ async function storeImg(url){const k=uid()+uid();try{await IDB.put(k,url);UIMG[k
 async function migrateImgs(){let n=0;for(const m of S.models)for(const o of [m,...m.pieces])if(o.img&&String(o.img).startsWith('data:')){const r=await storeImg(o.img);if(r.startsWith('idb:')){o.img=r;n++}}if(n)save()}
 /* ---------- catalog merge: catalog updates flow in, her edits stay ---------- */
 const PF=['name','sku','w','d','shape','before','after'];
-const HISTV={"w37373.sku": ["كنب"], "s1.name": ["شيزلونج بذراع يسرى"], "s1.before": ["0"], "s1.after": ["0"], "s2.name": ["شيزلونج بذراع يمنى"], "s2.before": ["0"], "s2.after": ["0"], "s3.name": ["كنبة ثنائية بذراع يسرى"], "s3.before": ["0"], "s3.after": ["0"], "s4.name": ["كنبة ثنائية بذراع يمنى"], "s4.before": ["0"], "s4.after": ["0"], "s5.before": ["0"], "s5.after": ["0"], "s6.before": ["0"], "s6.after": ["0"], "s7.name": ["قطعة الزاوية"], "s7.before": ["0"], "s7.after": ["0"], "ca3.after": ["4440"], "ca2.after": ["3360"], "ca1.after": ["2180"], "cao.after": ["940"], "nv2.after": ["3090"]};
+const HISTV={"w37373.sku": ["كنب"], "ca3.after": ["4440"], "ca2.after": ["3360"], "ca1.after": ["2180"], "cao.after": ["940"], "nv2.after": ["3090"], "s1.name": ["شيزلونج بذراع يسرى"], "s1.before": ["0"], "s1.after": ["0"], "s2.name": ["شيزلونج بذراع يمنى"], "s2.before": ["0"], "s2.after": ["0"], "s3.name": ["كنبة ثنائية بذراع يسرى"], "s3.before": ["0"], "s3.after": ["0"], "s4.name": ["كنبة ثنائية بذراع يمنى"], "s4.before": ["0"], "s4.after": ["0"], "s5.before": ["0"], "s5.after": ["0"], "s6.before": ["0"], "s6.after": ["0"], "s7.name": ["قطعة الزاوية"], "s7.before": ["0"], "s7.after": ["0"]};
 function mergeCat(){
  const first=!S.ed;if(first)S.ed={};S.del=S.del||[];
  DEF_MODELS.forEach((d,di)=>{
@@ -580,6 +582,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.openGal||t.id==='openGal'){renderChips();showGal(true);return}
  if(t.dataset.act==='openAdd'||t.id==='openAdd'||t.id==='openAdd2'){openAdd();return}
  if(t.dataset.gcat){GC=t.dataset.gcat;renderGal();return}
+ if(t.dataset.ncat!=null&&t.closest('#nmCat')){NM.cat=t.dataset.ncat;nmCatSync();return}
  if(t.dataset.pre){NM.rows.push(newRow(PRESETS[+t.dataset.pre]));renderNM(true);return}
  if(t.dataset.nmx){NM.rows=NM.rows.filter(r=>r.id!==t.dataset.nmx);renderNM();return}
  if(t.dataset.ink){INK=t.dataset.ink;document.querySelectorAll('.pc0').forEach(x=>x.classList.toggle('on',x===t));if(!PEN)$('#pen').click();return}
@@ -771,7 +774,7 @@ function renderEd(){
  const opt=v=>Object.entries(SH).map(([k,s])=>`<option value="${k}"${k===v?' selected':''}>${s.n}</option>`).join('');
  $('#ed').innerHTML=`<section class="box" style="margin-top:14px"><div class="f2">
   <label>رقم الموديل<input type="text" data-mf="name" value="${esc(m.name)}"></label>
-  <label>النوع / الوصف<input type="text" data-mf="sku" list="nmTypes" value="${esc(m.sku)}"></label></div>
+  <label>التصنيف<input type="text" data-mf="sku" list="nmTypes" value="${esc(m.sku)}"></label></div>
   <div class="phbox" style="margin-top:12px"><div class="pv" style="${MI(m)?`background-image:url('${MI(m)}');border-style:solid`:''}">${MI(m)?'':'بدون صورة'}</div><div class="btns" style="margin:0"><label class="b dk" style="cursor:pointer">${MI(m)?'تغيير الصورة':'إضافة صورة'}<input type="file" id="edImg" accept="image/*" hidden></label>${m.img?'<button class="b rd" id="edImgX">إزالة الصورة</button>':''}</div></div>
   ${m.pieces.map((p,i)=>`<div class="pcard" data-pid="${esc(p.id)}"><div class="f2">
    <label class="wide">القطعة ${i+1}<input type="text" data-f="name" value="${esc(p.name)}"></label>
@@ -911,9 +914,11 @@ async function applyImp(){
 }
 const newRow=pr=>({id:'p'+uid(),name:pr?pr[0]:'',sku:'',w:pr?pr[1]:100,d:pr?pr[2]:100,shape:pr?pr[3]:'none',before:'',after:''});
 function shrink(f){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const W=Math.min(720,i.width),H=Math.round(i.height*W/i.width),c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(i,0,0,W,H);res(c.toDataURL('image/jpeg',.8))};i.onerror=()=>res(null);i.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(f)})}
-function openAdd(){NM={img:'',rows:[]};$('#nmName').value='';$('#nmSku').value='';$('#nmPres').innerHTML=PRESETS.map((p,i)=>`<button data-pre="${i}">+ ${esc(p[0])}</button>`).join('');renderNM();$('#addM').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('#nmName').focus(),50)}
+function guessCat(rows){const n=rows.map(r=>r.name+' '+r.shape).join(' ');if(/زاوية|شيز|wedge|armL|armR|بذراع/.test(n))return 'زاوية مودولار';if(rows.length&&rows.every(r=>/كرسي|اوتمان/.test(r.name)))return 'كراسي';if(rows.length>1)return 'طقم كنب';return rows.length?'كنب':''}
+function nmCatSync(){const v=NM.cat!=null?NM.cat:guessCat(NM.rows);$('#nmSku').value=v;document.querySelectorAll('#nmCat button').forEach(b=>b.classList.toggle('on',b.dataset.ncat===v&&(NM.cat!=null||v!=='')))}
+function openAdd(){NM={img:'',rows:[],cat:null};$('#nmName').value='';$('#nmSku').value='';$('#nmPres').innerHTML=PRESETS.map((p,i)=>`<button data-pre="${i}">+ ${esc(p[0])}</button>`).join('');renderNM();$('#addM').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('#nmName').focus(),50)}
 function renderNM(focusLast){
- const pv=$('#nmPv');pv.style.backgroundImage=NM.img?`url('${NM.img}')`:'';pv.style.borderStyle=NM.img?'solid':'';pv.textContent=NM.img?'':'بدون صورة';$('#nmImgX').hidden=!NM.img;
+ nmCatSync();const pv=$('#nmPv');pv.style.backgroundImage=NM.img?`url('${NM.img}')`:'';pv.style.borderStyle=NM.img?'solid':'';pv.textContent=NM.img?'':'بدون صورة';$('#nmImgX').hidden=!NM.img;
  const opt=v=>Object.entries(SH).map(([k,s])=>`<option value="${k}"${k===v?' selected':''}>${s.n}</option>`).join('');
  $('#nmRows').innerHTML=NM.rows.length?NM.rows.map(r=>`<div class="npr" data-r="${r.id}"><label class="nm2">اسم القطعة<input data-k="name" value="${esc(r.name)}"></label><label>رقم الصنف<input data-k="sku" value="${esc(r.sku)}" dir="ltr"></label><label>العرض سم<input type="number" inputmode="decimal" data-k="w" value="${esc(r.w)}"></label><label>العمق سم<input type="number" inputmode="decimal" data-k="d" value="${esc(r.d)}"></label><label>قبل الخصم<input type="number" inputmode="decimal" data-k="before" value="${esc(r.before)}"></label><label>بعد الخصم<input type="number" inputmode="decimal" data-k="after" value="${esc(r.after)}"></label><button class="x" data-nmx="${r.id}" aria-label="حذف القطعة">×</button></div>`).join(''):'<div class="hint" style="margin:0;text-align:center;padding:14px;border:1px dashed var(--line);border-radius:12px">لم تُضف قطع بعد. اضغطي على نوع القطعة من الأعلى.</div>';
  if(focusLast){const l=$('#nmRows').lastElementChild?.querySelector('[data-k=sku]');l&&l.focus()}
