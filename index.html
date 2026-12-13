@@ -123,6 +123,8 @@ input[type=number],input[type=text],input[type=tel],input[type=search],select,te
 .seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 .f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .f2 label{font-size:13px;color:var(--mut);display:grid;gap:4px}
+body.pfull #planBox #selbar{z-index:3;margin:8px;min-height:0;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.15);padding:6px 8px;gap:6px;max-width:calc(100% - 16px)}body.pfull #planBox #selbar:empty{display:none}body.pfull #selbar .t{flex:none;font-size:14px}body.pfull #selbar .b{min-height:36px;font-size:13px;padding:0 12px;border-radius:9px}
+#pclose{display:none}body.pfull #pclose{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;font-size:15px;font-weight:800;margin-inline-end:10px;flex:none}
 body.booting #calc,body.booting #bar{visibility:hidden}body.booting::after{content:"جاري التحميل...";position:fixed;top:45%;left:0;right:0;text-align:center;color:var(--mut);font-size:16px}
 body:not(.admin) .gc.add{display:none!important}
 body:not(.admin) .adm,body:not(.admin) #openAdd,body:not(.admin) #openAdd2,body:not(.admin) #openImp,body:not(.admin) #edChips,body:not(.admin) #ed,body:not(.admin) #bkRem,body.admin .stf{display:none!important}
@@ -243,7 +245,7 @@ textarea{width:100%;min-height:110px;font-size:13px;direction:ltr}
   </section><footer class="ft sm"><div>🏬 فرع منطقة عسير - خميس مشيط</div><div>إعداد وتصميم: <b>خلود الشهري</b> · <a href="tel:+966534173826" dir="ltr">+966 53 417 3826</a></div></footer>
  </div>
  <section class="box" id="planBox">
-  <div class="ph"><h2>المخطط (منظر من الأعلى)</h2><div class="cntw"><button class="b" id="pcnt">القطع ▾</button><div id="cntPop" hidden></div></div>
+  <div class="ph"><button class="b dk" id="pclose">→ رجوع</button><h2>المخطط (منظر من الأعلى)</h2><div class="cntw"><button class="b" id="pcnt">القطع ▾</button><div id="cntPop" hidden></div></div>
       <div class="room">الغرفة <input type="number" id="rw" inputmode="numeric" aria-label="عرض الغرفة"> × <input type="number" id="rd" inputmode="numeric" aria-label="طول الغرفة"> سم</div></div>
   <svg id="plan" xmlns="http://www.w3.org/2000/svg"></svg>
   <div id="sz" style="font-weight:800;font-size:17px;margin-top:10px"></div><div id="ovw"></div><div id="ptools"><button class="b" id="pfull">⛶ تكبير</button><button class="b" id="zfit" title="يرجّع الغرفة كاملة داخل الإطار بعد التكبير بالأصابع">🔍 عرض الغرفة</button><i class="tsep"></i><button class="b" id="pen">✏️ قلم</button><div class="pcols"><button class="pc0 on" data-ink="#111111" style="background:#111111" aria-label="أسود"></button><button class="pc0" data-ink="#F26B21" style="background:#F26B21" aria-label="برتقالي"></button><button class="pc0" data-ink="#1E6FD9" style="background:#1E6FD9" aria-label="أزرق"></button></div><div class="pud"><button class="b" id="pundo" aria-label="رجوع">↶</button><button class="b" id="predo" aria-label="عكس الرجوع">↷</button></div><button class="b rd" id="inkClr">مسح الرسم</button><i class="tsep"></i><button class="b rd" id="clearPlan">مسح المخطط كامل</button></div><div class="selbar" id="selbar"></div>
@@ -487,6 +489,9 @@ async function publishAll(btn){
  }catch(e){toast('⚠️ '+(e.message||e));if(log)log.textContent='⚠️ '+(e.message||e)}
  finally{PUBING=false;btn.textContent=old;btn.disabled=false}
 }
+function setFull(on,fromPop){$('#cntPop').hidden=true;document.body.classList.toggle('pfull',on);$('#pfull').textContent=on?'⤡ تصغير':'⛶ تكبير';VZ=1;VX=0;VY=0;fit();renderPlan();
+ if(!fromPop){if(on)history.pushState({pf:1},'');else if(history.state&&history.state.pf)history.back()}}
+addEventListener('popstate',()=>{if(document.body.classList.contains('pfull'))setFull(false,true)});
 function setAdm(){document.body.classList.toggle('admin',localStorage.getItem('fc-admin')==='1');tokUI()}setAdm();
 function render(){if(!S)return;renderChips();renderList();renderTotals();renderPlan()}
 function renderChips(){
@@ -670,7 +675,8 @@ document.addEventListener('click',e=>{
   case 'inkClr':if((S.quote.ink||[]).length){snap();S.quote.ink=[];save();renderPlan()}break;
   case 'pcnt':{const P=$('#cntPop');if(!P.hidden){P.hidden=true;break}const L=calc().lines,n=L.reduce((a,l)=>a+l.q,0);
    P.innerHTML=L.length?L.map(l=>`<div><b>${l.q}</b> ${esc(l.p.name)}</div>`).join('')+`<div class="tt">المجموع: ${n}</div>`:'لا توجد قطع';P.hidden=false;break}
-  case 'pfull':{$('#cntPop').hidden=true;const on=document.body.classList.toggle('pfull');t.textContent=on?'⤡ تصغير':'⛶ تكبير';VZ=1;VX=0;VY=0;fit();renderPlan();break}
+  case 'pfull':setFull(!document.body.classList.contains('pfull'));break;
+  case 'pclose':setFull(false);break;
   case 'clearPlan':confirm2(t,()=>{snap();S.quote.items=[];S.quote.ink=[];sel=null;save();render()});break;
   case 'clear':confirm2(t,()=>{snap();S.quote.items=[];S.quote.disc.v=0;sel=null;syncInputs();save();render()});break;
   case 'openEd':edModel=cur().id;renderEd();$('#sheet').hidden=false;document.body.style.overflow='hidden';break;
