@@ -248,7 +248,7 @@ textarea{width:100%;min-height:110px;font-size:13px;direction:ltr}
   <div class="ph"><button class="b dk" id="pclose">→ رجوع</button><h2>المخطط (منظر من الأعلى)</h2><div class="cntw"><button class="b" id="pcnt">القطع ▾</button><div id="cntPop" hidden></div></div>
       <div class="room">الغرفة <input type="number" id="rw" inputmode="numeric" aria-label="عرض الغرفة"> × <input type="number" id="rd" inputmode="numeric" aria-label="طول الغرفة"> سم</div></div>
   <svg id="plan" xmlns="http://www.w3.org/2000/svg"></svg>
-  <div id="sz" style="font-weight:800;font-size:17px;margin-top:10px"></div><div id="ovw"></div><div id="ptools"><button class="b" id="pfull">⛶ تكبير</button><button class="b" id="zfit" title="يرجّع الغرفة كاملة داخل الإطار بعد التكبير بالأصابع">🔍 عرض الغرفة</button><i class="tsep"></i><button class="b" id="pen">✏️ قلم</button><div class="pcols"><button class="pc0 on" data-ink="#111111" style="background:#111111" aria-label="أسود"></button><button class="pc0" data-ink="#F26B21" style="background:#F26B21" aria-label="برتقالي"></button><button class="pc0" data-ink="#1E6FD9" style="background:#1E6FD9" aria-label="أزرق"></button></div><div class="pud"><button class="b" id="pundo" aria-label="رجوع">↶</button><button class="b" id="predo" aria-label="عكس الرجوع">↷</button></div><button class="b rd" id="inkClr">مسح الرسم</button><i class="tsep"></i><button class="b rd" id="clearPlan">مسح المخطط كامل</button></div><div class="selbar" id="selbar"></div>
+  <div id="sz" style="font-weight:800;font-size:17px;margin-top:10px"></div><div id="ovw"></div><div id="ptools"><button class="b" id="pfull">⛶ تكبير</button><button class="b dk" id="zfit" title="يرجّع المخطط لحجمه الطبيعي بعد التكبير بالأصابع" style="display:none">↺ رجوع للحجم الطبيعي</button><i class="tsep"></i><button class="b" id="pen">✏️ قلم</button><div class="pcols"><button class="pc0 on" data-ink="#111111" style="background:#111111" aria-label="أسود"></button><button class="pc0" data-ink="#F26B21" style="background:#F26B21" aria-label="برتقالي"></button><button class="pc0" data-ink="#1E6FD9" style="background:#1E6FD9" aria-label="أزرق"></button></div><div class="pud"><button class="b" id="pundo" aria-label="رجوع">↶</button><button class="b" id="predo" aria-label="عكس الرجوع">↷</button></div><button class="b rd" id="inkClr">مسح الرسم</button><i class="tsep"></i><button class="b rd" id="clearPlan">مسح المخطط كامل</button></div><div class="selbar" id="selbar"></div>
   <p class="hint">اسحبي القطعة لتحريكها، وتلتصق تلقائيًا بالقطع المجاورة. اضغطي على قطعة لتدويرها أو حذفها. الأرقام في المخطط هي أرقام القطع في القائمة، والمقاسات بالسنتيمتر.</p>
  </section>
 </main>
@@ -557,6 +557,7 @@ function setVB(){svg.setAttribute('viewBox',`${VB[0]+VX} ${VB[1]+VY} ${VB[2]} ${
 function zoom(f){VZ=Math.min(5,Math.max(1,VZ*f));if(VZ===1){VX=0;VY=0}renderPlan()}
 function renderPlan(){
  if(!S)return;
+ {const z=$('#zfit');if(z)z.style.display=(Math.abs(VZ-1)<.01&&Math.abs(VX)<1&&Math.abs(VY)<1)?'none':''}
  const pm=PM(),its=S.quote.items.filter(i=>pm.has(i.pid));
  let W=+S.set.rw||400,H=+S.set.rd||300;
  its.forEach(it=>{const[w,h]=bb(it,pm.get(it.pid).p);W=Math.max(W,it.x+w);H=Math.max(H,it.y+h)});
