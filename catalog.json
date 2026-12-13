@@ -7,8 +7,8 @@
    "id": "aur",
    "name": "W20070",
    "sku": "زاوية مودولار",
-   "img": "img/aur.jpg",
-   "hero": "img/hero/aur.jpg",
+   "img": "img/aur.jpg?v=c17ba2d2",
+   "hero": "img/hero/aur.jpg?v=56965e2f",
    "pieces": [
     {
      "id": "a1",
@@ -86,8 +86,8 @@
    "id": "ser",
    "name": "39170",
    "sku": "زاوية مودولار",
-   "img": "img/ser.jpg",
-   "hero": "img/hero/ser.jpg",
+   "img": "img/ser.jpg?v=d11a705a",
+   "hero": "img/hero/ser.jpg?v=ad6d868d",
    "pieces": [
     {
      "id": "s1",
@@ -185,8 +185,8 @@
    "id": "u72",
    "name": "U7207C",
    "sku": "زاوية مودولار",
-   "img": "img/u72.jpg",
-   "hero": "img/hero/u72.jpg",
+   "img": "img/u72.jpg?v=6d320753",
+   "hero": "img/hero/u72.jpg?v=2a3d6ca0",
    "pieces": [
     {
      "id": "u1",
@@ -234,8 +234,8 @@
    "id": "w43670",
    "name": "W43670",
    "sku": "طقم 3+2+1",
-   "img": "img/w43670.jpg",
-   "hero": "img/hero/w43670.jpg",
+   "img": "img/w43670.jpg?v=9f47a0c1",
+   "hero": "img/hero/w43670.jpg?v=3968c31b",
    "pieces": [
     {
      "id": "lv3",
@@ -283,8 +283,8 @@
    "id": "96940",
    "name": "96940",
    "sku": "طقم 3+2+1",
-   "img": "img/96940.jpg",
-   "hero": "img/hero/96940.jpg",
+   "img": "img/96940.jpg?v=8e685331",
+   "hero": "img/hero/96940.jpg?v=4f466302",
    "pieces": [
     {
      "id": "el3",
@@ -342,8 +342,8 @@
    "id": "w18070",
    "name": "W18070",
    "sku": "طقم 3+2+1",
-   "img": "img/w18070.jpg",
-   "hero": "img/hero/w18070.jpg",
+   "img": "img/w18070.jpg?v=62ce160f",
+   "hero": "img/hero/w18070.jpg?v=ac6e3507",
    "pieces": [
     {
      "id": "as3",
@@ -401,8 +401,8 @@
    "id": "96440",
    "name": "96440",
    "sku": "طقم 3+2+1",
-   "img": "img/96440.jpg",
-   "hero": "img/hero/96440.jpg",
+   "img": "img/96440.jpg?v=03c39786",
+   "hero": "img/hero/96440.jpg?v=35998c55",
    "pieces": [
     {
      "id": "wc3",
@@ -450,8 +450,8 @@
    "id": "96840",
    "name": "96840",
    "sku": "طقم 3+2+2",
-   "img": "img/96840.jpg",
-   "hero": "img/hero/96840.jpg",
+   "img": "img/96840.jpg?v=7446a5ec",
+   "hero": "img/hero/96840.jpg?v=9d787df6",
    "pieces": [
     {
      "id": "bs3",
@@ -499,8 +499,8 @@
    "id": "w31470",
    "name": "W31470",
    "sku": "طقم 3+2+1",
-   "img": "img/w31470.jpg",
-   "hero": "img/hero/w31470.jpg",
+   "img": "img/w31470.jpg?v=bb7e6f92",
+   "hero": "img/hero/w31470.jpg?v=ed945dc8",
    "pieces": [
     {
      "id": "vg3",
@@ -548,8 +548,8 @@
    "id": "w18071",
    "name": "W18071",
    "sku": "كنب",
-   "img": "img/w18071.jpg",
-   "hero": "img/hero/w18071.jpg",
+   "img": "img/w18071.jpg?v=c5cbca0e",
+   "hero": "img/hero/w18071.jpg?v=b26d47a0",
    "pieces": [
     {
      "id": "ct3",
@@ -587,8 +587,8 @@
    "id": "w37373",
    "name": "W37373",
    "sku": "طقم 3+2+1",
-   "img": "img/w37373.jpg",
-   "hero": "img/hero/w37373.jpg",
+   "img": "img/w37373.jpg?v=06d6b61c",
+   "hero": "img/hero/w37373.jpg?v=37b64ca1",
    "pieces": [
     {
      "id": "vl3",
@@ -627,8 +627,8 @@
    "name": "W20170",
    "sku": "طقم 3+2+1 + اوتمان",
    "whole": "3+2+1 + اوتمان",
-   "img": "img/w20170c.jpg",
-   "hero": "img/hero/w20170c.jpg",
+   "img": "img/w20170c.jpg?v=e51955dd",
+   "hero": "img/hero/w20170c.jpg?v=f16fb2e5",
    "pieces": [
     {
      "id": "ca3",
@@ -676,8 +676,8 @@
    "id": "w20170",
    "name": "W20170",
    "sku": "زاوية مودولار",
-   "img": "img/w20170.jpg",
-   "hero": "img/hero/w20170.jpg",
+   "img": "img/w20170.jpg?v=410c28a6",
+   "hero": "img/hero/w20170.jpg?v=be173663",
    "pieces": [
     {
      "id": "or1",
@@ -756,8 +756,8 @@
    "name": "W17571",
    "sku": "طقم 3+2+2",
    "whole": "3+2+2",
-   "img": "img/w17571.jpg",
-   "hero": "img/hero/w17571.jpg",
+   "img": "img/w17571.jpg?v=c6e3ee34",
+   "hero": "img/hero/w17571.jpg?v=da929686",
    "pieces": [
     {
      "id": "nv3",
@@ -795,8 +795,8 @@
    "id": "w17870",
    "name": "W17870",
    "sku": "طقم 3+2+1 + اوتمان",
-   "img": "img/w17870.jpg",
-   "hero": "img/hero/w17870.jpg",
+   "img": "img/w17870.jpg?v=8df879ee",
+   "hero": "img/hero/w17870.jpg?v=c53405d3",
    "pieces": [
     {
      "id": "vb3",
@@ -844,8 +844,8 @@
    "id": "w43671",
    "name": "W43671",
    "sku": "طقم 3+2+1 + اوتمان",
-   "img": "img/w43671.jpg",
-   "hero": "img/hero/w43671.jpg",
+   "img": "img/w43671.jpg?v=adc0c47c",
+   "hero": "img/hero/w43671.jpg?v=f1effc84",
    "pieces": [
     {
      "id": "ln3",
@@ -894,8 +894,8 @@
    "name": "W20190",
    "sku": "طقم 3+2",
    "whole": "3+2",
-   "img": "img/w20190.jpg",
-   "hero": "img/hero/w20190.jpg",
+   "img": "img/w20190.jpg?v=bab8c341",
+   "hero": "img/hero/w20190.jpg?v=1c424321",
    "pieces": [
     {
      "id": "wn3",
@@ -944,8 +944,8 @@
    "name": "WK17478",
    "sku": "زاوية 3 قطع",
    "whole": "ثنائية يسار + ثنائية يمين + زاوية",
-   "img": "img/wk17478.jpg",
-   "hero": "img/hero/wk17478.jpg",
+   "img": "img/wk17478.jpg?v=02c0ce53",
+   "hero": "img/hero/wk17478.jpg?v=c135edb4",
    "pieces": [
     {
      "id": "wk1",
@@ -983,8 +983,8 @@
    "id": "w79271",
    "name": "W79271",
    "sku": "زاوية 3 قطع",
-   "img": "img/w79271.jpg",
-   "hero": "img/hero/w79271.jpg",
+   "img": "img/w79271.jpg?v=4fcdb5a9",
+   "hero": "img/hero/w79271.jpg?v=d84a56f2",
    "pieces": [
     {
      "id": "rx1",
@@ -1022,8 +1022,8 @@
    "id": "w22370",
    "name": "W22370",
    "sku": "كنب مودولار",
-   "img": "img/w22370.jpg",
-   "hero": "img/hero/w22370.jpg",
+   "img": "img/w22370.jpg?v=13fd5de0",
+   "hero": "img/hero/w22370.jpg?v=34429edf",
    "pieces": [
     {
      "id": "fl1",
@@ -1041,7 +1041,7 @@
    "id": "accent",
    "name": "كراسي اكسنت",
    "sku": "",
-   "img": "img/accent.jpg",
+   "img": "img/accent.jpg?v=185f64a7",
    "pieces": [
     {
      "id": "ac1",
@@ -1052,8 +1052,8 @@
      "shape": "both",
      "before": 1660,
      "after": 1080,
-     "img": "img/ac1.jpg",
-     "hero": "img/hero/ac1.jpg"
+     "img": "img/ac1.jpg?v=185f64a7",
+     "hero": "img/hero/ac1.jpg?v=0a9abafd"
     },
     {
      "id": "ac2",
@@ -1064,7 +1064,7 @@
      "shape": "both",
      "before": 2960,
      "after": 1920,
-     "img": "img/ac2.jpg"
+     "img": "img/ac2.jpg?v=ebf87226"
     },
     {
      "id": "ac3",
@@ -1075,7 +1075,7 @@
      "shape": "both",
      "before": 2420,
      "after": 1580,
-     "img": "img/ac3.jpg"
+     "img": "img/ac3.jpg?v=ce9b6996"
     },
     {
      "id": "ac4",
@@ -1086,8 +1086,8 @@
      "shape": "both",
      "before": 2690,
      "after": 1760,
-     "img": "img/ac4.jpg",
-     "hero": "img/hero/ac4.jpg"
+     "img": "img/ac4.jpg?v=a424fb0f",
+     "hero": "img/hero/ac4.jpg?v=337ff3c3"
     },
     {
      "id": "ac5",
@@ -1098,8 +1098,8 @@
      "shape": "both",
      "before": 3520,
      "after": 2290,
-     "img": "img/ac5.jpg",
-     "hero": "img/hero/ac5.jpg"
+     "img": "img/ac5.jpg?v=cdfdd2c0",
+     "hero": "img/hero/ac5.jpg?v=1a7a22b6"
     },
     {
      "id": "ac6",
@@ -1110,8 +1110,8 @@
      "shape": "both",
      "before": 3290,
      "after": 2160,
-     "img": "img/ac6.jpg",
-     "hero": "img/hero/ac6.jpg"
+     "img": "img/ac6.jpg?v=3324757e",
+     "hero": "img/hero/ac6.jpg?v=bb66b1aa"
     },
     {
      "id": "ac7",
