@@ -219,7 +219,7 @@ textarea{width:100%;min-height:110px;font-size:13px;direction:ltr}
 </style></head><body class="booting">
 <header><div class="wrap">
  <div class="top"><h1>حاسبة الاثاث<small>أشلي · سمبل سيتي · فرع منطقة عسير - خميس مشيط</small></h1>
-  <div style="display:flex;gap:8px"><button class="hbtn" id="openGal">🏠 كل المنتجات</button><button class="hbtn" id="undo">↶ تراجع</button><button class="hbtn" id="openEd"><span class="adm">الأسعار والموديلات</span><span class="stf">⚙️ الإعدادات</span></button><button class="hbtn pri" id="openAdd">+ منتج جديد</button><button class="hbtn" id="instBtn" hidden>تثبيت كتطبيق</button></div>
+  <div style="display:flex;gap:8px"><button class="hbtn" id="openGal">🏠 كل المنتجات</button><button class="hbtn" id="undo">↶ تراجع</button><button class="hbtn" id="openEd"><span class="adm">الأسعار والموديلات</span><span class="stf">⚙️ الإعدادات</span></button><button class="hbtn pri" id="openAdd">+ منتج جديد</button><button class="hbtn adm" id="pubAll">🚀 نشر للكل</button><button class="hbtn" id="instBtn" hidden>تثبيت كتطبيق</button></div>
   <div class="logos"><img src="img/logo-ashley.png" alt="Ashley أشلي"><i></i><img src="img/logo-simplecity.png" alt="SimpleCity سمبل سيتي"></div></div>
  <div id="curM" class="curm"></div>
 </div></header>
@@ -290,11 +290,11 @@ textarea{width:100%;min-height:110px;font-size:13px;direction:ltr}
   <div class="btns" style="margin:0;justify-content:flex-end"><button class="b" id="impX2">إلغاء</button><button class="b dk" id="impGo" disabled style="min-width:180px">اعتماد التغييرات</button></div>
  </div></div></div>
 <div id="sheet" hidden>
- <header><div class="wrap top"><button class="hbtn" id="edHome">→ الرئيسية</button><h1 style="font-size:24px;margin-inline-end:auto"><span class="adm">الأسعار والموديلات</span><span class="stf">الإعدادات</span></h1><button class="hbtn" id="openImp">استيراد Excel</button><button class="hbtn pri" id="openAdd2">+ منتج جديد</button><button class="hbtn" id="closeEd">رجوع للحاسبة</button></div></header>
+ <header><div class="wrap top"><button class="hbtn" id="edHome">→ الرئيسية</button><h1 style="font-size:24px;margin-inline-end:auto"><span class="adm">الأسعار والموديلات</span><span class="stf">الإعدادات</span></h1><button class="hbtn" id="openImp">استيراد Excel</button><button class="hbtn pri" id="openAdd2">+ منتج جديد</button><button class="hbtn adm" id="admLock2">🚪 تسجيل خروج</button><button class="hbtn" id="closeEd">رجوع للحاسبة</button></div></header>
  <div class="wrap" style="padding:16px">
   <div class="hint adm" style="margin:0 0 8px">اختاري الموديل لتعديل أسعاره وقطعه:</div><div class="chips" id="edChips" style="margin-top:0;flex-wrap:wrap"></div>
   <div id="ed"></div>
-  <section class="box adm" id="admOn" style="margin-top:18px"><h2>وضع الإدارة مفعّل على هذا الجهاز</h2><p class="hint" style="margin-top:0">تقدرين تضيفين منتجات وتعدّلين الأسعار. الزملاء ما يشوفون هذي الأزرار.</p><div class="btns" style="margin:0"><button class="b" id="admLock">قفل وضع الإدارة</button></div></section>
+  <section class="box adm" id="admOn" style="margin-top:18px"><h2>وضع الإدارة مفعّل على هذا الجهاز</h2><p class="hint" style="margin-top:0">تقدرين تضيفين منتجات وتعدّلين الأسعار. الزملاء ما يشوفون هذي الأزرار.</p><div class="btns" style="margin:0"><button class="b rd" id="admLock">🚪 تسجيل خروج</button></div></section>
   <section class="box" style="margin-top:18px"><h2>قواعد العرض والإعدادات</h2><p class="hint" style="margin:-6px 0 10px">كل قواعد الحساب في مكان واحد هنا. الخصم الإضافي يُكتب لكل عرض في صفحة الحاسبة، وبدون حد أعلى.</p>
    <div class="f2">
     <label>اسم المعرض في الرسالة<input type="text" id="sStore"></label>
@@ -305,10 +305,11 @@ textarea{width:100%;min-height:110px;font-size:13px;direction:ltr}
     <label class="adm">على كل (ريال)<input type="number" id="sThr" inputmode="numeric"></label>
     <label class="adm">قيمة القسيمة (ريال)<input type="number" id="sVal" inputmode="numeric"></label>
    </div></section>
-  <section class="box adm" style="margin-top:18px"><h2>نشر الكتالوج للزملاء (خلود)</h2>
+  <section class="box adm" style="margin-top:18px" id="pubBox"><h2>🚀 نشر للكل بضغطة</h2><p class="hint" style="margin-top:0">بعد ما تضيفين أو تعدّلين منتجات، اضغطي «نشر للكل» وتوصل لكل الزملاء خلال دقيقة تقريبًا. يحتاج «مفتاح النشر» مرة وحدة على كل جهاز.</p><div id="tokSt" class="hint" style="margin:0 0 8px"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><input type="password" id="tokIn" autocomplete="off" placeholder="الصقي مفتاح النشر هنا" style="flex:1;min-width:220px" dir="ltr"><button class="b" id="tokSave">حفظ المفتاح</button><button class="b rd" id="tokDel">حذف المفتاح</button></div><div class="btns"><button class="b dk" id="pubAll2">🚀 نشر للكل</button></div><div id="pubLog" class="hint"></div></section>
+  <section class="box adm" style="margin-top:18px"><details><summary style="font-weight:800">النشر اليدوي (احتياطي)</summary>
    <p class="hint" style="margin-top:0">الزملاء يشوفون الكتالوج الرسمي فقط. بعد ما تضيفين أو تعدّلين منتجات على جهازك:</p>
    <ol class="hint" style="margin:0;padding-inline-start:20px;line-height:2"><li>اضغطي «تنزيل ملف الكتالوج» (اسمه catalog.json).</li><li>افتحي <a href="https://github.com/Khshehri/furniture-calculator/upload/main" target="_blank" rel="noopener">صفحة الرفع في GitHub</a> من حسابك، واسحبي الملف فيها، ثم اضغطي «Commit changes».</li><li>خلال دقيقتين يظهر التحديث عند كل الزملاء لما يفتحون الحاسبة.</li></ol>
-   <div class="btns"><button class="b dk" id="pubCat">تنزيل ملف الكتالوج</button></div>
+   <div class="btns"><button class="b dk" id="pubCat">تنزيل ملف الكتالوج</button></div></details>
   </section>
   <section class="box adm" style="margin-top:18px"><h2>نسخة احتياطية</h2>
    <p class="hint" style="margin-top:0">المنتجات والأسعار والصور اللي تضيفينها تُحفظ في هذا الجهاز فقط. نزّلي ملف نسخة احتياطية بين فترة وفترة واحفظيه (واتساب لنفسك أو الإيميل)، وتقدرين ترجعينه في أي جهاز.</p>
@@ -318,7 +319,7 @@ textarea{width:100%;min-height:110px;font-size:13px;direction:ltr}
    <div class="btns" style="margin-top:16px"><button class="b rd" id="reset">رجوع للأسعار الأصلية</button></div>
    <p class="hint">«رجوع للأسعار الأصلية» يلغي تعديلاتك على منتجات الكتالوج ويرجعها مثل الكتالوج الرسمي، ويحتفظ بالمنتجات اللي أضفتيها.</p>
   </section>
-  <section class="box stf" style="margin-top:18px"><h2>🔒 دخول الإدارة</h2><p class="hint" style="margin-top:0">إضافة المنتجات وتعديل الأسعار لخلود فقط. اكتبي الرقم السري مرة وحدة على جهازك.</p><div class="row2" style="display:flex;gap:8px;flex-wrap:wrap"><input type="password" id="admPin" inputmode="numeric" autocomplete="off" placeholder="الرقم السري" style="max-width:200px"><button class="b dk" id="admGo">دخول</button></div></section><footer class="ft"><div>🏬 فرع منطقة عسير - خميس مشيط</div><div>إعداد وتصميم: <b>خلود الشهري</b> · <a href="tel:+966534173826" dir="ltr">+966 53 417 3826</a></div></footer>
+  <section class="box stf" style="margin-top:18px"><h2>🔒 تسجيل دخول الإدارة</h2><p class="hint" style="margin-top:0">إضافة المنتجات وتعديل الأسعار لخلود فقط. اكتبي الرقم السري مرة وحدة على جهازك.</p><div class="row2" style="display:flex;gap:8px;flex-wrap:wrap"><input type="password" id="admPin" inputmode="numeric" autocomplete="off" placeholder="الرقم السري" style="max-width:200px"><button class="b dk" id="admGo">دخول</button></div></section><footer class="ft"><div>🏬 فرع منطقة عسير - خميس مشيط</div><div>إعداد وتصميم: <b>خلود الشهري</b> · <a href="tel:+966534173826" dir="ltr">+966 53 417 3826</a></div></footer>
  </div>
 </div>
 
@@ -446,7 +447,47 @@ function waLink(txt=true){
 }
 
 /* ---------- render ---------- */
-function setAdm(){document.body.classList.toggle('admin',localStorage.getItem('fc-admin')==='1')}setAdm();
+const GHR='https://api.github.com/repos/Khshehri/furniture-calculator/contents/';
+function tokUI(){const e=$('#tokSt');if(!e)return;const k=localStorage.getItem('fc-gh-token');e.innerHTML=k?'✅ مفتاح النشر محفوظ على هذا الجهاز':'⚠️ ما فيه مفتاح نشر على هذا الجهاز. شوفي الخطوات من محمد.'}
+const b64u=s=>{const b=new TextEncoder().encode(s);let x='';for(let i=0;i<b.length;i+=0x8000)x+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(x)};
+const ub64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+async function gh(path,opt={}){const r=await fetch(GHR+path,{...opt,cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+localStorage.getItem('fc-gh-token'),...(opt.body?{'Content-Type':'application/json'}:{})}});let j=null;try{j=await r.json()}catch(e){}return {ok:r.ok,st:r.status,j}}
+let PUBING=false;
+async function publishAll(btn){
+ if(PUBING)return;if(!localStorage.getItem('fc-gh-token')){edModel=cur().id;renderEd();$('#sheet').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('#pubBox').scrollIntoView({behavior:'smooth'}),100);toast('احفظي مفتاح النشر أول مرة');return}
+ PUBING=true;const old=btn.textContent;btn.textContent='جاري النشر...';btn.disabled=true;const log=$('#pubLog');if(log)log.textContent='';
+ try{
+  for(let attempt=0;attempt<3;attempt++){
+   // 1) latest published catalog, merged into this device first (so nothing published by others is lost)
+   const g=await gh('catalog.json?ref=main');
+   if(g.st===401||g.st===403)throw new Error('المفتاح مرفوض أو منتهي. سوّي مفتاح جديد واحفظيه.');
+   if(!g.ok)throw new Error('ما قدرت أقرأ الكتالوج ('+g.st+')');
+   const cat=JSON.parse(ub64(g.j.content||''));
+   DEF_MODELS=cat.models.map(m=>{if(m.img)IMG[m.id]=m.img;if(m.hero)HERO[m.id]=m.hero;return {id:m.id,name:m.name,sku:m.sku||'',...(m.whole?{whole:m.whole}:{}),pieces:m.pieces.map(p=>{if(p.img)IMG[p.id]=p.img;if(p.hero)HERO[p.id]=p.hero;const{img,hero,...q}=p;return q})}});
+   DEFIDS=new Set(DEF_MODELS.map(m=>m.id));mergeCat();save();
+   // 2) upload this device's own photos once
+   const up=JSON.parse(localStorage.getItem('fc-up')||'{}');
+   const imgRef=async v=>{if(!v)return '';const s=String(v);if(!s.startsWith('idb:'))return s;const k=s.slice(4);if(up[k])return up[k];const d=UIMG[k];if(!d)return '';
+    const m=/^data:image\/(jpeg|jpg|png|webp);base64,(.*)$/s.exec(d);if(!m)return d;const path='img/u/'+k+'.'+(m[1]==='jpeg'?'jpg':m[1]);
+    const r=await gh(path,{method:'PUT',body:JSON.stringify({message:'صورة منتج من الحاسبة',content:m[2],branch:'main'})});
+    if(!r.ok&&r.st!==422)throw new Error('ما قدرت أرفع صورة ('+r.st+')');up[k]=path;localStorage.setItem('fc-up',JSON.stringify(up));return path};
+   const models=[];
+   for(const m of S.models){const o={id:m.id,name:m.name,sku:m.sku||''};if(m.whole)o.whole=m.whole;const im=m.img?await imgRef(m.img):IMG[m.id];if(im)o.img=im;if(!m.img&&HERO[m.id])o.hero=HERO[m.id];
+    o.pieces=[];for(const p of m.pieces){const q={id:p.id,name:p.name,sku:p.sku||'',w:+p.w||0,d:+p.d||0,shape:p.shape||'none',before:+p.before||0,after:+p.after||0};const pi=p.img?await imgRef(p.img):IMG[p.id];if(pi)q.img=pi;if(!p.img&&HERO[p.id])q.hero=HERO[p.id];o.pieces.push(q)}
+    models.push(o)}
+   const d=new Date(),out={app:'furniture-calculator',kind:'catalog',updated:d.toISOString().slice(0,10),models};
+   const txt=JSON.stringify(out,null,1);
+   if(txt===JSON.stringify(cat,null,1)){toast('ما فيه تغيير جديد، الكتالوج المنشور مطابق لجهازك');return}
+   // 3) save catalog.json (sha guards against overwriting someone else's newer publish)
+   const r=await gh('catalog.json',{method:'PUT',body:JSON.stringify({message:'نشر الكتالوج من الحاسبة',content:b64u(txt),sha:g.j.sha,branch:'main'})});
+   if(r.ok){S.ed={};save();try{localStorage.setItem('fc-cat',txt)}catch(e){}if(log)log.textContent='آخر نشر: '+d.toLocaleString('ar-SA');toast('✅ تم النشر. يوصل للزملاء خلال دقيقة تقريبًا');render();renderGal();if(!$('#sheet').hidden)renderEd();return}
+   if(r.st!==409&&r.st!==422)throw new Error('ما قدرت أحفظ الكتالوج ('+r.st+')');
+  }
+  throw new Error('فيه نشر ثاني صار بنفس الوقت، جرّبي مرة ثانية');
+ }catch(e){toast('⚠️ '+(e.message||e));if(log)log.textContent='⚠️ '+(e.message||e)}
+ finally{PUBING=false;btn.textContent=old;btn.disabled=false}
+}
+function setAdm(){document.body.classList.toggle('admin',localStorage.getItem('fc-admin')==='1');tokUI()}setAdm();
 function render(){if(!S)return;renderChips();renderList();renderTotals();renderPlan()}
 function renderChips(){
  const m=cur();
@@ -634,7 +675,10 @@ document.addEventListener('click',e=>{
   case 'clear':confirm2(t,()=>{snap();S.quote.items=[];S.quote.disc.v=0;sel=null;syncInputs();save();render()});break;
   case 'openEd':edModel=cur().id;renderEd();$('#sheet').hidden=false;document.body.style.overflow='hidden';break;
   case 'admGo':(async()=>{const v=$('#admPin').value.trim();const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('fc-admin:'+v)))].map(b=>b.toString(16).padStart(2,'0')).join('');if(h==='660b0f0d74152cc9e92bb3b724dd270ac3be075713df5386c592125617523e99'){localStorage.setItem('fc-admin','1');$('#admPin').value='';setAdm();edModel=cur().id;renderEd();toast('تم تفعيل وضع الإدارة على هذا الجهاز')}else toast('الرقم السري غير صحيح')})();break;
-  case 'admLock':localStorage.removeItem('fc-admin');setAdm();toast('تم قفل وضع الإدارة');break;
+  case 'admLock':case 'admLock2':localStorage.removeItem('fc-admin');setAdm();toast('تم تسجيل الخروج من وضع الإدارة');break;
+  case 'tokSave':{const v=$('#tokIn').value.trim();if(!/^(github_pat_|ghp_)[A-Za-z0-9_]+$/.test(v)){toast('المفتاح غير صحيح، تأكدي إنك نسختيه كامل');break}localStorage.setItem('fc-gh-token',v);$('#tokIn').value='';tokUI();toast('تم حفظ المفتاح على هذا الجهاز');break}
+  case 'tokDel':localStorage.removeItem('fc-gh-token');tokUI();toast('تم حذف المفتاح من هذا الجهاز');break;
+  case 'pubAll':case 'pubAll2':publishAll(t);break;
   case 'closeEd':$('#sheet').hidden=true;document.body.style.overflow='';render();break;
   case 'addModel':openAdd();break;
   case 'delModel':confirm2(t,()=>{if(S.models.length<2){toast('لازم يبقى موديل واحد على الأقل');return}const m=S.models.find(x=>x.id===edModel);const ids=new Set(m.pieces.map(p=>p.id));snap();S.quote.items=S.quote.items.filter(i=>!ids.has(i.pid));S.models=S.models.filter(x=>x!==m);if(DEFIDS.has(m.id))S.del.push(m.id);edModel=S.models[0].id;if(S.quote.model===m.id)S.quote.model=edModel;save();renderEd()});break;
