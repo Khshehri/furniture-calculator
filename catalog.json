@@ -433,6 +433,16 @@
      "shape": "both",
      "before": 3080,
      "after": 1990
+    },
+    {
+     "id": "wco",
+     "name": "اوتمان",
+     "sku": "LI-0007099-06",
+     "w": 104,
+     "d": 58,
+     "shape": "ott",
+     "before": 1110,
+     "after": 720
     }
    ]
   },
@@ -765,7 +775,7 @@
      "d": 102,
      "shape": "both",
      "before": 4720,
-     "after": 3090
+     "after": 3075
     },
     {
      "id": "nva",
