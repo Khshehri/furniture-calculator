@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 :root{--bg:#F6F7F4;--card:#fff;--ink:#2E2F30;--mut:#6E6F71;--line:#E2E4DE;--btn:#8DAA3B;--acc:#6B8526;--soft:#EDF1E3;--org:#F26B21;--red:#C62828}
+[hidden]{display:none!important}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;font-size:16px}
 button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
@@ -19,7 +20,7 @@ button{cursor:pointer}
 header{background:#fff;border-bottom:1px solid var(--line);padding:8px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
 header img{height:26px}
 header h1{font-size:18px;margin:0;flex:1;text-align:center}
-.wrap{max-width:720px;margin:0 auto;padding:12px 12px 120px}
+.wrap{max-width:720px;margin:0 auto;padding:12px 12px 190px}
 .daybar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .daybar button{border:1px solid var(--line);background:#fff;border-radius:10px;width:40px;height:40px;font-size:20px}
 .daybar .d{flex:1;text-align:center;font-weight:700}
@@ -68,6 +69,19 @@ textarea{min-height:70px;resize:vertical}
 .mic{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:16px;background:var(--org);color:#fff;font-size:20px;font-weight:800;padding:16px}
 .mic.rec{background:var(--red);animation:pl 1.2s infinite}
 @keyframes pl{50%{opacity:.75}}
+.ai{background:linear-gradient(135deg,#6B8526,#8DAA3B);margin-top:10px;font-size:20px;padding:16px}
+.ai[disabled]{opacity:.6}
+.rctl{display:flex;gap:8px;margin-top:8px}
+.rctl .btn{flex:1;font-size:18px;padding:14px}
+.rctl .pz{background:#FFF4E5;border-color:#F26B21;color:#B4470E}
+.rstat{margin-top:8px;font-weight:800;text-align:center}
+.rstat.on{color:var(--red)}
+.rstat.pa{color:#B4470E}
+details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
+.recfloat{position:fixed;left:12px;right:12px;bottom:78px;background:#2E2F30;color:#fff;border-radius:14px;padding:10px 12px;display:none;align-items:center;gap:8px;z-index:7;max-width:696px;margin:0 auto}
+.recfloat.on{display:flex}
+.recfloat .btn{padding:8px 12px;background:#fff;color:#2E2F30}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--red);animation:pl 1.2s infinite}
 .live-t{min-height:22px;color:var(--mut);font-size:14px;margin-top:8px}
 .hint{font-size:12px;color:var(--mut);margin-top:6px}
 .photos{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
@@ -115,6 +129,7 @@ textarea{min-height:70px;resize:vertical}
   <div id="doneBox"></div>
 </div>
 
+<div class="recfloat" id="recFloat"><span class="dot" id="fDot"></span><span class="grow" id="fTxt"></span><button class="btn" id="fPause">⏸</button><button class="btn" id="fOpen">فتح</button></div>
 <div class="foot">
   <button class="btn g" id="copyBtn">📋 نسخ قصص اليوم</button>
   <button class="btn" id="moreBtn">📤 مشاركة / المزيد</button>
@@ -136,9 +151,14 @@ textarea{min-height:70px;resize:vertical}
     </div>
 
     <div class="sec">
-      <button class="mic" id="micBtn">🎤 احكي القصة</button>
+      <label class="h">🎙 تسجيل الحوار مع العميل</label>
+      <button class="mic" id="recBtn">🎙 ابدأ تسجيل الحوار</button>
+      <div class="rctl" id="recCtl" hidden><button class="btn pz" id="pauseBtn">⏸ إيقاف مؤقت</button><button class="btn" id="stopBtn">⏹ إنهاء</button></div>
+      <div class="rstat" id="rStat"></div>
       <div class="live-t" id="liveT"></div>
-      <div class="hint">تكلمي عادي: «عميل مع زوجته يبغى كنب حرف L كود W20170 جاء من المنافس رقمه 0551234567 يفكر ويرجع». الأداة تعبّي الخانات تلقائيًا، وتقدرين تعدلين بعدها.</div>
+      <details><summary>نص الحوار المسجّل (تقدرين تعدلينه)</summary><textarea id="fTranscript" style="min-height:120px"></textarea></details>
+      <button class="big ai" id="aiBtn">✨ اكتب القصة ورتّبها</button>
+      <div class="hint">شغّليه أول ما تبدين مع العميل وخليه يسجل، وصوّري عادي. إذا صار هدوء اضغطي ⏸ وكمّلي بعدين. لما يطلع العميل تنكتب القصة وتتعبّى الخانات تلقائيًا.</div>
     </div>
 
     <div class="sec">
@@ -155,6 +175,11 @@ textarea{min-height:70px;resize:vertical}
     <div class="sec">
       <label class="h">💬 وش يبغى (الاهتمام)</label>
       <textarea id="fInterest" placeholder="مثال: كنب حرف L رمادي للصالة"></textarea>
+    </div>
+
+    <div class="sec">
+      <label class="h">📖 القصة</label>
+      <textarea id="fStory" style="min-height:110px" placeholder="تنكتب تلقائيًا من الحوار، مثل: تم الترحيب بالعميل وعرض المساعدة عليه، ثم..."></textarea>
     </div>
 
     <div class="sec">
@@ -212,6 +237,10 @@ textarea{min-height:70px;resize:vertical}
   <button class="btn" id="mBackup">💾 تنزيل نسخة احتياطية (كل الأيام)</button>
   <button class="btn" id="mRestore">♻️ استرجاع نسخة احتياطية</button>
   <input type="file" id="restoreIn" accept=".json,application/json" hidden>
+  <div class="sec" style="margin-top:12px"><label class="h">🔑 مفتاح Claude (للقصة الذكية)</label>
+    <input class="inp" id="kIn" type="password" dir="ltr" placeholder="sk-ant-..." autocomplete="off">
+    <div class="hint">ينحفظ على هذا الجهاز فقط. بدونه تقدرين تنسخين القصص (مع نص الحوار) وترسلينها في محادثة Claude وهو يرتبها.</div>
+    <button class="btn" id="kSave">حفظ المفتاح</button></div>
   <button class="btn" id="mClose">إغلاق</button>
 </div></div>
 
@@ -268,8 +297,8 @@ function render(){
 function card(v,live){
   const n=dayVisits(v.date).indexOf(v)+1;
   const d=mins(v.in,v.out);
-  const tags=[v.cat,v.source].filter(Boolean).map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+(v.phone?'<span class="tag o">📞</span>':'')+((v.photos||[]).length?'<span class="tag">📷 '+v.photos.length+'</span>':'');
-  const sum=[v.interest,v.codes,v.outcome].filter(Boolean).join(' · ');
+  const tags=[v.cat,v.source].filter(Boolean).map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+(v.phone?'<span class="tag o">📞</span>':'')+((v.photos||[]).length?'<span class="tag">📷 '+v.photos.length+'</span>':'')+(v.id===recId&&recState!=='off'?'<span class="tag o">'+(recState==='on'?'🔴 يسجّل':'⏸ متوقف')+'</span>':(v.story?'<span class="tag">📖</span>':''));
+  const sum=[v.story||v.interest,v.codes,v.outcome].filter(Boolean).join(' · ');
   return '<div class="card'+(live?' live':'')+'" data-id="'+v.id+'"><div class="row"><div class="grow" data-open="'+v.id+'">'
    +'<div class="row"><span class="mut">#'+n+'</span><span class="t">'+t12(v.in)+(v.out?' ← '+t12(v.out):'')+'</span>'
    +(live?'<span class="mut" data-tick="'+v.in+'"></span>':(d!=null?'<span class="mut">('+d+' د)</span>':''))+'</div>'
@@ -290,7 +319,7 @@ $('home').addEventListener('click',e=>{
   const o=e.target.closest('[data-out]');if(o){stampOut(o.dataset.out);return}
   const p=e.target.closest('[data-open]');if(p)openEd(p.dataset.open);
 });
-function stampOut(id){const v=V.find(x=>x.id===id);if(!v)return;v.out=nowT();save();render();toast('🚪 خرج '+t12(v.out)+' — '+mins(v.in,v.out)+' دقيقة');if(navigator.vibrate)navigator.vibrate(40);
+function stampOut(id){const v=V.find(x=>x.id===id);if(!v)return;afterOut(v);v.out=nowT();save();render();toast('🚪 خرج '+t12(v.out)+' — '+mins(v.in,v.out)+' دقيقة');if(navigator.vibrate)navigator.vibrate(40);
   if(!v.outcome)openEd(id,true)}
 function shiftDay(n){const[y,m,d]=day.split('-').map(Number);const x=new Date(y,m-1,d+n);day=iso(x);render()}
 $('dPrev').onclick=()=>shiftDay(-1);$('dNext').onclick=()=>{if(day<today())shiftDay(1)};
@@ -305,23 +334,39 @@ function syncChips(){
   [['cWho','who'],['cCat','cat'],['cSrc','source'],['cOut','outcome'],['cObs','obstacle']].forEach(([b,f])=>{
     $(b).querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.v===cur[f]))});
 }
-const FIELDS={fIn:'in',fOut:'out',fWho:'who',fInterest:'interest',fCodes:'codes',fName:'name',fPhone:'phone',fOutcome:'outcome',fObstacle:'obstacle',fNext:'next'};
+const FIELDS={fIn:'in',fOut:'out',fWho:'who',fInterest:'interest',fCodes:'codes',fName:'name',fPhone:'phone',fOutcome:'outcome',fObstacle:'obstacle',fNext:'next',fStory:'story',fTranscript:'transcript'};
 Object.entries(FIELDS).forEach(([id,f])=>{$(id).addEventListener('input',()=>{if(!cur)return;cur[f]=$(id).value;if(['who','outcome','obstacle'].includes(f))syncChips();save()})});
 function fill(){Object.entries(FIELDS).forEach(([id,f])=>$(id).value=cur[f]||'');syncChips();renderPhotos();
-  $('edTitle').textContent='زيارة '+t12(cur.in)+' · '+dayName(cur.date);$('edOut').style.display=cur.out?'none':''}
+  $('edTitle').textContent='زيارة '+t12(cur.in)+' · '+dayName(cur.date);$('edOut').style.display=cur.out?'none':'';recUi()}
 function openEd(id,focusOutcome){cur=V.find(v=>v.id===id);if(!cur)return;fill();$('catGrid').hidden=true;$('ed').classList.add('on');$('ed').scrollTop=0;
   history.pushState({ed:1},'');if(focusOutcome)setTimeout(()=>$('cOut').scrollIntoView({block:'center'}),150)}
-function closeEd(){stopMic();$('ed').classList.remove('on');cur=null;render()}
+function closeEd(){$('ed').classList.remove('on');cur=null;render();recUi()}
 $('edClose').onclick=()=>history.back();
 window.addEventListener('popstate',()=>{if($('lb').classList.contains('on')){$('lb').classList.remove('on');return}if($('ed').classList.contains('on'))closeEd()});
-$('edOut').onclick=()=>{cur.out=nowT();$('fOut').value=cur.out;save();$('edOut').style.display='none';toast('🚪 خرج '+t12(cur.out)+' — '+mins(cur.in,cur.out)+' دقيقة');$('cOut').scrollIntoView({block:'center'})};
+$('edOut').onclick=()=>{const v=cur;afterOut(v);cur.out=nowT();$('fOut').value=cur.out;save();$('edOut').style.display='none';toast('🚪 خرج '+t12(cur.out)+' — '+mins(cur.in,cur.out)+' دقيقة');$('cOut').scrollIntoView({block:'center'})};
 document.querySelectorAll('[data-now]').forEach(b=>b.onclick=()=>{const f=b.dataset.now;cur[f]=nowT();$(f==='in'?'fIn':'fOut').value=cur[f];save();if(f==='out')$('edOut').style.display='none'});
-$('edDel').onclick=async()=>{if(!confirm('حذف هذي الزيارة؟'))return;for(const k of cur.photos||[])await phDel(k);V=V.filter(v=>v!==cur);save();history.back()};
+$('edDel').onclick=async()=>{if(!confirm('حذف هذي الزيارة؟'))return;if(recId===cur.id)recStop();for(const k of cur.photos||[])await phDel(k);V=V.filter(v=>v!==cur);save();history.back()};
 
 /* ---------- photos ---------- */
 $('camBtn').onclick=()=>$('camIn').click();
 $('galLink').onclick=e=>{e.preventDefault();$('galIn').click()};
-async function addFiles(files){const v=cur;for(const f of files){const b=await shrink(f);const k=v.id+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);await phPut(k,b);(v.photos=v.photos||[]).push(k)}save();if(cur===v)renderPhotos();toast('📷 انحفظت الصورة')}
+async function addFiles(files){const v=cur;for(const f of files){const b=await shrink(f);const k=v.id+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);await phPut(k,b);(v.photos=v.photos||[]).push(k);
+    const n=v.photos.length;if(recId===v.id&&recState!=='off'){v.transcript=((v.transcript||'')+' [📷 صورة '+n+']').trim();if(cur===v)$('fTranscript').value=v.transcript}
+    readCode(v,b,n)}
+  save();if(cur===v)renderPhotos();toast('📷 انحفظت الصورة')}
+function b64(blob){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(blob)})}
+async function claude(body){const key=localStorage.getItem(KKEY);if(!key)return null;
+  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2026-10-21','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify(Object.assign({model:'claude-opus-5-5'},body))});
+  const d=await r.json();if(!r.ok)throw new Error((d.error&&d.error.message)||('HTTP '+r.status));if(d.stop_reason==='refusal')throw new Error('رفض الطلب');
+  const tb=(d.content||[]).find(x=>x.type==='text');if(!tb)throw new Error('رد فاضي');return JSON.parse(tb.text)}
+// read the product code from a price-tag photo right away and add it
+async function readCode(v,blob,n){if(!localStorage.getItem(KKEY))return;
+  try{const o=await claude({max_tokens:1000,output_config:{effort:'low',format:{type:'json_schema',schema:{type:'object',properties:{codes:{type:'array',items:{type:'string'}}},required:['codes'],additionalProperties:false}}},
+      messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:await b64(blob)}},{type:'text',text:'هذي صورة تسعيرة أو منتج في معرض أثاث آشلي. استخرج كود/أكواد المنتج المكتوبة (مثل W20170 أو W2007055 أو LI-0008752). إذا ما فيه كود واضح رجّع قائمة فاضية.'+(catalog.length?' أكواد الكتالوج للمطابقة: '+catalog.map(m=>m.code).join(' '):'')}]}]});
+    const have=codesOf(v.codes);const add=(o.codes||[]).map(c=>c.replace(/\s/g,'').toUpperCase()).filter(c=>c&&!have.includes(c));
+    v.photoCodes=v.photoCodes||{};v.photoCodes[n]=(o.codes||[]).join(' ');
+    if(add.length){v.codes=have.concat(add).join(' ، ');if(cur===v)$('fCodes').value=v.codes;toast('🏷 من الصورة '+n+': '+add.join('، '),2500);if(navigator.vibrate)navigator.vibrate(25)}
+    save();render()}catch(e){}}
 $('camIn').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
 $('galIn').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
 const urls={};
@@ -342,22 +387,98 @@ $('catGrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c
   cur.codes=have.join(' ، ');$('fCodes').value=cur.codes;save()};
 function codesOf(s){return (s||'').split(/[،,\s]+/).map(x=>x.trim().toUpperCase()).filter(Boolean)}
 
-/* ---------- voice + smart fill ---------- */
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,recOn=false,finalTxt='';
-$('micBtn').onclick=()=>{if(recOn){stopMic();return}
-  if(!SR){toast('التسجيل الصوتي غير مدعوم في هذا المتصفح. استخدمي زر المايك في الكيبورد داخل خانة الاهتمام 🎤',5000);$('fInterest').focus();return}
-  finalTxt='';rec=new SR();rec.lang='ar-SA';rec.continuous=true;rec.interimResults=true;
-  rec.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)finalTxt+=r[0].transcript+' ';else interim+=r[0].transcript}
-    $('liveT').textContent=(finalTxt+interim).trim()};
-  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){toast('اسمحي للمتصفح باستخدام المايك',4000);recOn=false;micUi()}};
-  rec.onend=()=>{if(recOn){try{rec.start()}catch(_){recOn=false;finishMic()}}else finishMic()};
-  try{rec.start();recOn=true;micUi()}catch(e){toast('ما قدرت أشغل المايك')}};
-function micUi(){const b=$('micBtn');b.classList.toggle('rec',recOn);b.textContent=recOn?'⏹ وقّفي التسجيل':'🎤 احكي القصة'}
-function stopMic(){if(rec&&recOn){recOn=false;micUi();try{rec.stop()}catch(_){finishMic()}}}
-function finishMic(){micUi();const t=finalTxt.trim();finalTxt='';if(!t||!cur)return;smartFill(t);$('liveT').textContent=''}
+/* ---------- conversation recording ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null,recState='off',recId=null,recRunning=false,interim='',segStart=0;
+function recV(){return V.find(v=>v.id===recId)}
+function fmtS(x){x=Math.round(x||0);return Math.floor(x/60)+':'+pad(x%60)}
+function recSecs(){const v=recV();return ((v&&v.recSec)||0)+(recState==='on'&&segStart?(Date.now()-segStart)/1000:0)}
+function bank(){const v=recV();if(v&&segStart){v.recSec=(v.recSec||0)+(Date.now()-segStart)/1000;segStart=0;save()}}
+function startEngine(){if(recRunning)return;rec=new SR();rec.lang='ar-SA';rec.continuous=true;rec.interimResults=true;
+  rec.onresult=e=>{interim='';const v=recV();for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];
+      if(r.isFinal){if(v){v.transcript=((v.transcript||'')+' '+r[0].transcript).trim();liveCodes(r[0].transcript,v);save();if(cur===v)$('fTranscript').value=v.transcript}}else interim+=r[0].transcript}
+    showLive()};
+  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){toast('اسمحي للمتصفح باستخدام المايك',4000);bank();recState='off';recUi()}
+    else if(e.error==='network')toast('التسجيل الصوتي يحتاج إنترنت',3000)};
+  rec.onend=()=>{recRunning=false;if(recState==='on'&&document.visibilityState==='visible')setTimeout(()=>{if(recState==='on'&&!recRunning)try{startEngine()}catch(_){}} ,250)};
+  rec.start();recRunning=true}
+function showLive(){const v=recV();if(cur&&v===cur){const t=(v.transcript||'');$('liveT').textContent=(t.length>160?'…'+t.slice(-160):t)+(interim?' '+interim:'')}}
+function recStart(v){if(!SR){toast('التسجيل الصوتي غير مدعوم هنا، افتحي الرابط في Chrome. أو استخدمي مايك الكيبورد داخل خانة نص الحوار',5000);return}
+  if(recState!=='off'&&recId!==v.id)recStop();recId=v.id;recState='on';segStart=Date.now();
+  try{startEngine()}catch(e){toast('ما قدرت أشغل المايك');recState='off'}recUi();if(navigator.vibrate)navigator.vibrate(30)}
+function recPause(){if(recState!=='on')return;bank();recState='paused';interim='';try{rec&&rec.stop()}catch(_){}recUi();if(navigator.vibrate)navigator.vibrate([20,40,20])}
+function recResume(){if(recState!=='paused')return;recState='on';segStart=Date.now();try{startEngine()}catch(_){}recUi()}
+function recStop(){if(recState==='off')return;bank();recState='off';interim='';try{rec&&rec.stop()}catch(_){}recUi()}
+function recUi(){
+  const mine=cur&&recId===cur.id&&recState!=='off';
+  if(cur){$('recBtn').hidden=!!mine;$('recCtl').hidden=!mine;
+    $('recBtn').textContent=(cur.transcript?'🎙 كمّلي تسجيل الحوار':'🎙 ابدأ تسجيل الحوار');
+    $('pauseBtn').textContent=recState==='paused'?'▶️ استكمال':'⏸ إيقاف مؤقت';
+    const st=$('rStat');st.className='rstat'+(mine?(recState==='on'?' on':' pa'):'');
+    st.textContent=mine?(recState==='on'?'🔴 يسجّل الآن · '+fmtS(recSecs()):'⏸ متوقف مؤقتًا · '+fmtS(recSecs())):(cur.recSec?'سُجّل '+fmtS(cur.recSec)+' دقيقة':'');
+    if(!mine)$('liveT').textContent='';}
+  const f=$('recFloat'),v=recV();const show=recState!=='off'&&v&&!(cur&&cur===v);
+  f.classList.toggle('on',!!show);
+  if(show){$('fTxt').textContent=(recState==='on'?'يسجّل حوار ':'متوقف مؤقتًا · ')+t12(v.in)+' · '+fmtS(recSecs());$('fPause').textContent=recState==='on'?'⏸':'▶️';$('fDot').style.animationPlayState=recState==='on'?'running':'paused';$('fDot').style.background=recState==='on'?'':'#F26B21'}
+}
+setInterval(()=>{if(recState!=='off')recUi()},1000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&recState==='on'&&!recRunning){try{startEngine()}catch(_){}}});
+$('recBtn').onclick=()=>recStart(cur);
+$('pauseBtn').onclick=()=>recState==='on'?recPause():recResume();
+$('stopBtn').onclick=()=>{recStop();if(cur&&cur.transcript)aiStory(cur)};
+$('fPause').onclick=()=>recState==='on'?recPause():recResume();
+$('fOpen').onclick=()=>{if(recId)openEd(recId)};
+function afterOut(v){if(recId===v.id&&recState!=='off'){recStop();if(v.transcript)setTimeout(()=>aiStory(v),300)}}
+
+function findCodes(t){t=t.replace(/[٠-٩۰-۹]/g,c=>AR_DIG[c]);t=t.replace(/(?:\+?966|0)?\s*5(?:[\s-]?\d){8}/g,' ');const out=[];
+  (t.match(/\b[A-Za-z]{1,3}[\s-]?\d{3,8}[A-Za-z0-9]*\b/g)||[]).forEach(c=>out.push(c.replace(/\s/g,'').toUpperCase()));
+  (t.match(/\d{4,8}/g)||[]).forEach(n=>{if(/^0?5\d{8}$/.test(n))return;
+    const hit=catalog.find(m=>m.code.replace(/\D/g,'')===n);if(hit){out.push(hit.code.toUpperCase());return}
+    const pc=catalog.find(m=>m.skus.some(s=>s.replace(/\D/g,'')===n));if(pc)out.push(pc.skus.find(s=>s.replace(/\D/g,'')===n).toUpperCase())});
+  return out}
+function liveCodes(t,v){const have=codesOf(v.codes);const add=findCodes(t).filter(c=>!have.includes(c));if(!add.length)return;
+  v.codes=have.concat(add).join(' ، ');if(cur===v)$('fCodes').value=v.codes;toast('🏷 انضاف الكود '+add.join('، '),2000);if(navigator.vibrate)navigator.vibrate(25);render()}
+
+/* ---------- AI story (Claude API, key stored on this device only) ---------- */
+const KKEY='fv-claude-key';
+const SYS=`أنت مساعد خلود، موظفة مبيعات في معرض آشلي (سمبل سيتي) للأثاث في خميس مشيط. تستقبل نص حوار مسجّل بالصوت بينها وبين عميل (لهجة سعودية، النص من تحويل الصوت لكتابة فقد يحتوي أخطاء، ولا يوضح من المتكلم: استنتج من السياق). اكتب سجل الزيارة بالعربي.
+الحقول:
+- who: مين جاء بصيغة مثل «عميل»، «عميلة»، «عميل مع زوجته»، «عميلة مع بنتها»، «عائلة».
+- cat: واحد فقط من: كنب، طاولات طعام، غرف نوم، كونسول وطاولات، إكسسوارات ولوحات ومخدات، أثاث بيت كامل. فاضي إذا غير واضح.
+- interest: وش يبغى العميل باختصار (جملة أو جملتين).
+- story: القصة كاملة بصيغة الغائب وبالفعل الماضي، مرتبة حسب ما صار، بأسلوب تقرير مختصر وواضح. حوّل الكلام إلى أفعال، مثلًا «أهلا حياكم حابين أساعدكم في شي» تصير «تم الترحيب بالعميل وعرض المساعدة عليه». اذكر ما عُرض عليه، أسئلته، الأسعار أو العروض إذا ذُكرت، رد فعله، وكيف انتهت الزيارة. لا تنقل الكلام حرفيًا ولا تكتب أسماء المنتجات، فقط الأكواد.
+- codes: أكواد المنتجات فقط مفصولة بـ « ، » مثل W20170. إذا ذُكر رقم بدون حرف، طابقه مع قائمة الأكواد المعطاة.
+- source: واحد من: منافس، اللافتة، صديق، عميل سابق، سوشال ميديا. فاضي إذا ما ذُكر.
+- name: اسم العميل إذا ذُكر. phone: رقم الجوال بصيغة 05xxxxxxxx إذا ذُكر.
+- outcome: النتيجة باختصار مثل: تم البيع، مهتم - متابعة، يفكر ويرجع، اطلع على الخيارات، لم يعجبه السعر، لم يقتنع، خرج بدون بيانات.
+- obstacle: العائق باختصار (مثل: السعر، المقاسات، اللون، يشاور الأهل) أو فاضي.
+- next: الخطوة الجاية إن وجدت (مثل: إرسال المخطط بالواتساب) أو فاضي.
+علامة [📷 صورة n] في النص تعني أن خلود صوّرت تسعيرة المنتج في هذي اللحظة: كلمات مثل «هذا» أو «ذا الكنب» القريبة منها تقصد المنتج اللي في الصورة، فاربطها بكوده. إذا قالت مثلًا «تبغى من ذا الكنب ثنائي وثلاثي ومفرد» اكتب في القصة والاهتمام القطع مع كود الطقم.\nلا تخترع معلومات غير موجودة. الحقول التي عبّأتها خلود بنفسها صحيحة: احتفظ بها كما هي إلا إذا كانت فاضية.`;
+const FKEYS=['who','cat','interest','story','codes','source','name','phone','outcome','obstacle','next'];
+async function aiStory(v){
+  const key=localStorage.getItem(KKEY);
+  const raw=(v.transcript||'').trim();
+  if(!raw){toast('ما فيه حوار مسجّل لهذي الزيارة');return}
+  if(!key){const was=cur;cur=v;smartFill(raw,false);cur=was;if(cur===v)fill();
+    toast('تعبّت الخانات الأساسية. للقصة الكاملة: أضيفي مفتاح Claude من «المزيد»، أو انسخي القصص وأرسليها في المحادثة',6000);return}
+  const btn=$('aiBtn');btn.disabled=true;btn.textContent='⏳ أكتب القصة...';
+  try{
+    const known={};FKEYS.forEach(k=>{if(v[k]&&k!=='story')known[k]=v[k]});
+    const codesList=catalog.map(m=>m.code+(m.skus.length?' ('+m.skus.join(' ')+')':'')).join('، ');
+    const user='وقت الدخول: '+t12(v.in)+(v.out?' — الخروج: '+t12(v.out):'')+'\nالحقول اللي عبّأتها خلود: '+JSON.stringify(known)+'\nقائمة الأكواد في الكتالوج: '+(codesList||'غير متاحة')+'\n\nنص الحوار:\n'+raw;
+    const pc=v.photoCodes?Object.entries(v.photoCodes).map(([n,c])=>'صورة '+n+': '+(c||'بدون كود')).join('، '):'';
+    const props={};FKEYS.forEach(k=>props[k]={type:'string'});
+    const o=await claude({max_tokens:4000,system:SYS,output_config:{effort:'low',format:{type:'json_schema',schema:{type:'object',properties:props,required:FKEYS,additionalProperties:false}}},messages:[{role:'user',content:user+(pc?'\n\nالأكواد المقروءة من الصور اللي صورتها خلود أثناء الحوار (علامة [📷 صورة n] في النص تبيّن لحظة التصوير): '+pc:'')}]});
+    FKEYS.forEach(k=>{const val=(o[k]||'').trim();if(!val)return;if(k==='story'||k==='interest'||!v[k])v[k]=val});
+    v.ai=1;save();if(cur===v)fill();toast('✨ انكتبت القصة وتعبّت الخانات',3500);
+  }catch(e){toast('ما قدرت أكتب القصة: '+e.message,6000)}
+  finally{btn.disabled=false;btn.textContent='✨ اكتب القصة ورتّبها'}
+}
+$('aiBtn').onclick=()=>{if(recId===cur.id&&recState!=='off')recStop();aiStory(cur)};
+$('kSave').onclick=()=>{const k=$('kIn').value.trim();if(k)localStorage.setItem(KKEY,k);else localStorage.removeItem(KKEY);toast(k?'🔑 انحفظ المفتاح':'انحذف المفتاح')};
 
 const AR_DIG={'٠':0,'١':1,'٢':2,'٣':3,'٤':4,'٥':5,'٦':6,'٧':7,'٨':8,'٩':9,'۰':0,'۱':1,'۲':2,'۳':3,'۴':4,'۵':5,'۶':6,'۷':7,'۸':8,'۹':9};
-function smartFill(raw){
+function smartFill(raw,appendInterest){
   let t=raw.replace(/[٠-٩۰-۹]/g,c=>AR_DIG[c]);const got=[];
   // phone: 05xxxxxxxx / 5xxxxxxxx / 9665xxxxxxxx, digits may be spaced
   const pm=t.match(/(?:\+?966|0)?\s*5(?:[\s-]?\d){8}/);
@@ -389,8 +510,8 @@ function smartFill(raw){
   // name: "اسمه ..." / "اسمها ..."
   if(!cur.name){const n=raw.match(/(?:اسمه|اسمها|الاسم)\s+([؀-ۿ]+(?:\s+[؀-ۿ]+)?)/);if(n){cur.name=n[1].replace(/\s+(رقمه|رقمها|جواله|جوالها|و)$/,'');got.push('الاسم')}}
   // the whole story goes to interest
-  cur.interest=(cur.interest?cur.interest.trim()+' — ':'')+raw.trim();got.push('الاهتمام');
-  save();fill();toast('✨ تعبّت تلقائيًا: '+got.join('، '),3500);
+  if(appendInterest){cur.interest=(cur.interest?cur.interest.trim()+' — ':'')+raw.trim();got.push('الاهتمام')}
+  save();fill();if(appendInterest!==false)toast('✨ تعبّت تلقائيًا: '+got.join('، '),3500);
 }
 
 /* ---------- export ---------- */
@@ -401,16 +522,17 @@ function stories(ds){
     L.push('قصة '+(i+1)+':');
     L.push('الدخول: '+t12(v.in)+(v.out?' — الخروج: '+t12(v.out)+' ('+mins(v.in,v.out)+' دقيقة)':' — لم يُسجَّل الخروج'));
     const add=(k,x)=>{if(x&&String(x).trim())L.push(k+': '+String(x).trim())};
-    add('مين',v.who);add('القسم',v.cat);add('الاهتمام',v.interest);add('الأكواد',v.codes);add('المصدر',v.source);
+    add('مين',v.who);add('القسم',v.cat);add('الاهتمام',v.interest);add('القصة',v.story);add('الأكواد',v.codes);add('المصدر',v.source);
     add('الاسم',v.name);add('الجوال',v.phone);add('النتيجة',v.outcome);add('العائق',v.obstacle);add('الخطوة الجاية',v.next);
     if((v.photos||[]).length)L.push('الصور: '+v.photos.length);
+    if(v.transcript&&!v.story)L.push('نص الحوار (رتّبه كقصة): '+v.transcript);
     L.push('');
   });
   return L.join('\n').trim();
 }
 async function copyTxt(s){try{await navigator.clipboard.writeText(s);return true}catch(e){const ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();return ok}}
 $('copyBtn').onclick=async()=>{const s=stories(day);if(!s){toast('ما فيه زيارات في هذا اليوم');return}toast(await copyTxt(s)?'✅ انسخت القصص، الصقيها في المحادثة':'ما قدرت أنسخ، استخدمي «مشاركة»')};
-$('moreBtn').onclick=()=>{$('mDay').textContent=dayName(day)+' '+day;$('mTxt').textContent=stories(day)||'ما فيه زيارات في هذا اليوم';$('more').classList.add('on')};
+$('moreBtn').onclick=()=>{$('mDay').textContent=dayName(day)+' '+day;$('mTxt').textContent=stories(day)||'ما فيه زيارات في هذا اليوم';$('kIn').value=localStorage.getItem(KKEY)||'';$('more').classList.add('on')};
 $('mClose').onclick=()=>$('more').classList.remove('on');
 $('more').onclick=e=>{if(e.target.id==='more')$('more').classList.remove('on')};
 $('mCopy').onclick=$('copyBtn').onclick;
