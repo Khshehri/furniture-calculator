@@ -123,6 +123,8 @@ input[type=number],input[type=text],input[type=tel],input[type=search],select,te
 .seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 .f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .f2 label{font-size:13px;color:var(--mut);display:grid;gap:4px}
+body.booting #calc,body.booting #bar{visibility:hidden}body.booting::after{content:"جاري التحميل...";position:fixed;top:45%;left:0;right:0;text-align:center;color:var(--mut);font-size:16px}
+body:not(.admin) .gc.add{display:none!important}
 body:not(.admin) .adm,body:not(.admin) #openAdd,body:not(.admin) #openAdd2,body:not(.admin) #openImp,body:not(.admin) #edChips,body:not(.admin) #ed,body:not(.admin) #bkRem,body.admin .stf{display:none!important}
 .ncw{margin-top:10px}.ncl{font-size:13px;color:var(--mut);margin-bottom:6px}.ncl small{font-size:12px}.ncat{display:flex;flex-wrap:wrap;gap:8px}.ncat button{min-height:40px;padding:4px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.ncat button.on{background:var(--band);color:#fff;border-color:var(--band)}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -214,7 +216,7 @@ details.sd{background:#fff;border:1px solid var(--line);border-radius:12px;paddi
 textarea{width:100%;min-height:110px;font-size:13px;direction:ltr}
 .toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;z-index:20;font-weight:700}
 @media(max-width:600px){.row{grid-template-columns:auto 44px minmax(0,1fr);}.ic{width:44px}.qty{grid-column:1/-1;justify-content:flex-end}.lt{grid-column:1/-1;text-align:start}}
-</style></head><body>
+</style></head><body class="booting">
 <header><div class="wrap">
  <div class="top"><h1>حاسبة الاثاث<small>أشلي · سمبل سيتي · فرع منطقة عسير - خميس مشيط</small></h1>
   <div style="display:flex;gap:8px"><button class="hbtn" id="openGal">🏠 كل المنتجات</button><button class="hbtn" id="undo">↶ تراجع</button><button class="hbtn" id="openEd"><span class="adm">الأسعار والموديلات</span><span class="stf">⚙️ الإعدادات</span></button><button class="hbtn pri" id="openAdd">+ منتج جديد</button><button class="hbtn" id="instBtn" hidden>تثبيت كتطبيق</button></div>
@@ -958,7 +960,7 @@ async function boot(){
  if(DEF_MODELS.length)mergeCat();
  try{await IDB.open();Object.assign(UIMG,await IDB.all());await migrateImgs()}catch(e){console.warn('idb',e)}
  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
- save();syncInputs();render();showGal(true);
+ save();syncInputs();render();showGal(true);document.body.classList.remove('booting');
 }
 if(BETA){document.body.insertAdjacentHTML('afterbegin','<div class="betab">نسخة تجريبية: بياناتها منفصلة عن النسخة الأساسية، جرّبي براحتك</div>');document.title='حاسبة الاثاث (تجريبي)'}
 boot();
