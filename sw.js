@@ -1,4 +1,4 @@
-const C='fc-v4';
+const C='fc-v5';
 const FILES=['./','index.html','manifest.webmanifest','fonts/fonts.css','icons/icon-192.png','icons/icon-512.png',
 'fonts/Iura6YBj_oCad4k1nzGBCw.woff2','fonts/Iura6YBj_oCad4k1nzSBC45I.woff2','fonts/Iurf6YBj_oCad4k1l4qkHrFpiQ.woff2','fonts/Iurf6YBj_oCad4k1l4qkHrRpiYlJ.woff2','fonts/Iurf6YBj_oCad4k1l5anHrFpiQ.woff2','fonts/Iurf6YBj_oCad4k1l5anHrRpiYlJ.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting()});
