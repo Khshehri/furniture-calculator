@@ -586,7 +586,7 @@
   {
    "id": "w37373",
    "name": "W37373",
-   "sku": "كنب",
+   "sku": "طقم 3+2+1",
    "img": "img/w37373.jpg",
    "hero": "img/hero/w37373.jpg",
    "pieces": [
@@ -786,6 +786,250 @@
      "shape": "both",
      "before": 3290,
      "after": 2160
+    }
+   ]
+  },
+  {
+   "id": "w17870",
+   "name": "W17870",
+   "sku": "طقم 3+2+1 + اوتمان",
+   "img": "img/w17870.jpg",
+   "hero": "img/hero/w17870.jpg",
+   "pieces": [
+    {
+     "id": "vb3",
+     "name": "كنبة ثلاثية",
+     "sku": "LI-0008504-13",
+     "w": 232,
+     "d": 102,
+     "shape": "both",
+     "before": 5170,
+     "after": 3380
+    },
+    {
+     "id": "vb2",
+     "name": "كنبة ثنائية",
+     "sku": "LI-0008503-13",
+     "w": 166,
+     "d": 102,
+     "shape": "both",
+     "before": 3920,
+     "after": 2560
+    },
+    {
+     "id": "vb1",
+     "name": "كرسي ونص",
+     "sku": "LI-0008502-13",
+     "w": 118,
+     "d": 102,
+     "shape": "both",
+     "before": 3120,
+     "after": 2040
+    },
+    {
+     "id": "vbo",
+     "name": "اوتمان",
+     "sku": "LI-0008501-13",
+     "w": 107,
+     "d": 57,
+     "shape": "ott",
+     "before": 1320,
+     "after": 860
+    }
+   ]
+  },
+  {
+   "id": "w43671",
+   "name": "W43671",
+   "sku": "طقم 3+2+1 + اوتمان",
+   "img": "img/w43671.jpg",
+   "hero": "img/hero/w43671.jpg",
+   "pieces": [
+    {
+     "id": "ln3",
+     "name": "كنبة ثلاثية",
+     "sku": "LI-0008752",
+     "w": 246,
+     "d": 102,
+     "shape": "both",
+     "before": 4990,
+     "after": 3330
+    },
+    {
+     "id": "ln2",
+     "name": "كنبة ثنائية",
+     "sku": "LI-0008751",
+     "w": 183,
+     "d": 102,
+     "shape": "both",
+     "before": 3990,
+     "after": 2660
+    },
+    {
+     "id": "ln1",
+     "name": "كرسي ونص",
+     "sku": "LI-0008750",
+     "w": 132,
+     "d": 102,
+     "shape": "both",
+     "before": 2980,
+     "after": 1990
+    },
+    {
+     "id": "lno",
+     "name": "اوتمان",
+     "sku": "LI-0008749",
+     "w": 112,
+     "d": 61,
+     "shape": "ott",
+     "before": 1330,
+     "after": 890
+    }
+   ]
+  },
+  {
+   "id": "w20190",
+   "name": "W20190",
+   "sku": "طقم 3+2",
+   "img": "img/w20190.jpg",
+   "hero": "img/hero/w20190.jpg",
+   "pieces": [
+    {
+     "id": "wn3",
+     "name": "كنبة ثلاثية",
+     "sku": "W2019038",
+     "w": 249,
+     "d": 102,
+     "shape": "both",
+     "before": 4890,
+     "after": 3160
+    },
+    {
+     "id": "wn2",
+     "name": "كنبة ثنائية",
+     "sku": "W2019035",
+     "w": 180,
+     "d": 102,
+     "shape": "both",
+     "before": 3690,
+     "after": 2400
+    },
+    {
+     "id": "wn1",
+     "name": "كرسي مفرد",
+     "sku": "",
+     "w": 114,
+     "d": 102,
+     "shape": "both",
+     "before": 0,
+     "after": 0
+    },
+    {
+     "id": "wno",
+     "name": "اوتمان",
+     "sku": "",
+     "w": 112,
+     "d": 58,
+     "shape": "ott",
+     "before": 0,
+     "after": 0
+    }
+   ]
+  },
+  {
+   "id": "wk17478",
+   "name": "WK17478",
+   "sku": "زاوية 3 قطع",
+   "img": "img/wk17478.jpg",
+   "hero": "img/hero/wk17478.jpg",
+   "pieces": [
+    {
+     "id": "wk1",
+     "name": "كنبة ثنائية يسار بذراع",
+     "sku": "WK1747855",
+     "w": 157,
+     "d": 112,
+     "shape": "armL",
+     "before": 3300,
+     "after": 2130
+    },
+    {
+     "id": "wk2",
+     "name": "كنبة ثنائية يمين بذراع",
+     "sku": "WK1747856",
+     "w": 157,
+     "d": 112,
+     "shape": "armR",
+     "before": 3300,
+     "after": 2130
+    },
+    {
+     "id": "wk3",
+     "name": "زاوية",
+     "sku": "WK1747877",
+     "w": 112,
+     "d": 112,
+     "shape": "wedge",
+     "before": 2650,
+     "after": 1720
+    }
+   ]
+  },
+  {
+   "id": "w79271",
+   "name": "W79271",
+   "sku": "زاوية 3 قطع",
+   "img": "img/w79271.jpg",
+   "hero": "img/hero/w79271.jpg",
+   "pieces": [
+    {
+     "id": "rx1",
+     "name": "كنبة يسار بذراع",
+     "sku": "LI-0009885",
+     "w": 188,
+     "d": 97,
+     "shape": "armL",
+     "before": 3920,
+     "after": 2560
+    },
+    {
+     "id": "rx2",
+     "name": "كنبة يمين بذراع",
+     "sku": "LI-0009886",
+     "w": 188,
+     "d": 97,
+     "shape": "armR",
+     "before": 3920,
+     "after": 2560
+    },
+    {
+     "id": "rx3",
+     "name": "زاوية",
+     "sku": "LI-0009887",
+     "w": 97,
+     "d": 97,
+     "shape": "wedge",
+     "before": 2090,
+     "after": 1360
+    }
+   ]
+  },
+  {
+   "id": "w22370",
+   "name": "W22370",
+   "sku": "كنب مودولار",
+   "img": "img/w22370.jpg",
+   "hero": "img/hero/w22370.jpg",
+   "pieces": [
+    {
+     "id": "fl1",
+     "name": "كرسي مودولار بدون ذراع",
+     "sku": "LI-0009745",
+     "w": 99,
+     "d": 99,
+     "shape": "none",
+     "before": 1840,
+     "after": 1190
     }
    ]
   },
