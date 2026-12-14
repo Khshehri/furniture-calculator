@@ -264,7 +264,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
     <input class="inp" id="eIn" type="password" dir="ltr" placeholder="sk_..." autocomplete="off">
     <button class="btn" id="kSave">حفظ المفاتيح</button></div>
   <button class="btn" id="mClose">إغلاق</button>
-  <div class="hint" style="text-align:center">نسخة الأداة: 14 ديسمبر · 8:15 م</div>
+  <div class="hint" style="text-align:center">نسخة الأداة: 14 ديسمبر · 8:30 م</div>
 </div></div>
 
 <div class="lb" id="lb"><img id="lbImg" alt=""></div>
@@ -394,10 +394,11 @@ let ocrW=null;
 function loadScript(src){return new Promise((r,j)=>{const e=document.createElement('script');e.src=src;e.onload=r;e.onerror=j;document.head.appendChild(e)})}
 async function ocrText(canvas,psm){
   if(!window.Tesseract)await loadScript('vendor/ocr/tesseract.min.js');
-  if(!ocrW){ocrW=await Tesseract.createWorker('eng',1,{workerPath:new URL('vendor/ocr/worker.min.js',location.href).href,corePath:new URL('vendor/ocr/',location.href).href,langPath:new URL('vendor/ocr',location.href).href,gzip:true});await ocrW.setParameters({tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',tessedit_pageseg_mode:'11'})}
+  if(!ocrW){ocrW=await Tesseract.createWorker('eng',1,{workerPath:new URL('vendor/ocr/worker.min.js',location.href).href,corePath:new URL('vendor/ocr/',location.href).href,langPath:new URL('vendor/ocr',location.href).href,gzip:true});await ocrW.setParameters({tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-',tessedit_pageseg_mode:'11'})}
   await ocrW.setParameters({tessedit_pageseg_mode:psm||'11'});const {data}=await ocrW.recognize(canvas);return (data.text||'').toUpperCase()}
 // model code only (96440, U6133G, W20170), not LI- numbers, 7-digit SKUs or prices
 function modelCands(t){t=' '+t.replace(/LI[\s-]*\d+/g,' ')+' ';const c=[];
+  t=t.replace(/([A-Z]{2})[\s-]?(\d{7})/g,(m,a,b)=>{c.push({c:a+'-'+b,p:2});return ' '});
   (t.match(/\d{7}/g)||[]).forEach(x=>c.push({c:x.slice(0,5),p:2}));
   (t.match(/[A-Z]\d{7}/g)||[]).forEach(x=>c.push({c:x.slice(0,6),p:2}));
   (t.match(/(?<=\s)[A-Z]\d{4}[A-Z](?=\s)|(?<=\s)[A-Z]{1,2}\d{5}(?=\s)/g)||[]).forEach(x=>c.push({c:x,p:3}));
@@ -410,7 +411,7 @@ function cropAt(bmp,fx,fy,w,h,red){const W=bmp.width,H=bmp.height,bw=W*w,bh=W*h,
   for(let i=0;i<d.length;i+=4){const g=red?d[i]:(d[i]*.3+d[i+1]*.59+d[i+2]*.11);d[i]=g;if(g<lo)lo=g;if(g>hi)hi=g}
   const r=255/Math.max(1,hi-lo);for(let i=0;i<d.length;i+=4){const g=(d[i]-lo)*r;d[i]=d[i+1]=d[i+2]=g}ctx.putImageData(id,0,0);return cv}
 // she taps the code on the photo; we read only that spot (works far better than the whole photo)
-function tapCode(v,file,n){return new Promise(res=>{const ov=$('tapOv'),img=$('tapImg');const u=URL.createObjectURL(file);img.src=u;ov.classList.add('on');$('tapMsg').textContent='اضغطي على الكود في الصورة 👆';
+function tapCode(v,file,n,onCode){return new Promise(res=>{const ov=$('tapOv'),img=$('tapImg');const u=URL.createObjectURL(file);img.src=u;ov.classList.add('on');$('tapMsg').textContent='اضغطي على الكود في الصورة 👆';$('tapSkip').textContent='تخطي';
   const done=c=>{ov.classList.remove('on');img.onclick=null;URL.revokeObjectURL(u);res(c)};
   $('tapSkip').onclick=()=>done('');
   img.onclick=async e=>{const r=img.getBoundingClientRect();const fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;
@@ -418,12 +419,12 @@ function tapCode(v,file,n){return new Promise(res=>{const ov=$('tapOv'),img=$('t
     try{const bmp=await createImageBitmap(file);let best='';
       const score={};for(const [w,h,red] of [[0.3,0.12],[0.24,0.1],[0.18,0.07],[0.12,0.05],[0.1,0.04],[0.24,0.1,1],[0.12,0.05,1]])for(const psm of ['11','6']){modelCands(await ocrText(cropAt(bmp,fx,fy,w,h,red),psm)).forEach(x=>score[x.c]=(score[x.c]||0)+x.p+2)}
       best=Object.keys(score).sort((a,b)=>score[b]-score[a])[0]||'';
-      dot.hidden=true;if(best){done(best)}else{$('tapMsg').textContent='ما قدرت أقرأه، اضغطي على الكود بالضبط مرة ثانية أو «تخطي»'}}
+      dot.hidden=true;if(best){onCode(best);$('tapMsg').textContent='✅ انضاف '+best+'. اضغطي على كود ثاني أو «تم»';$('tapSkip').textContent='تم ✔'}else{$('tapMsg').textContent='ما قدرت أقرأه، اضغطي على الكود بالضبط مرة ثانية أو «تخطي»'}}
     catch(_){dot.hidden=true;$('tapMsg').textContent='صار خطأ، جربي مرة ثانية أو «تخطي»'}}})}
-async function readCodeOCR(v,blob,n,file){const c=await tapCode(v,file||blob,n);if(!c)return;
-  v.photoCodes=v.photoCodes||{};v.photoCodes[n]=c;const have=codesOf(v.codes);
-  if(!have.includes(c)){v.codes=have.concat([c]).join(' ، ');if(cur===v)$('fCodes').value=v.codes;toast('🏷 انضاف الكود '+c+' (تقدرين تعدلينه)',3000);if(navigator.vibrate)navigator.vibrate(25)}
-  save();render()}
+async function readCodeOCR(v,blob,n,file){await tapCode(v,file||blob,n,c=>{
+  v.photoCodes=v.photoCodes||{};v.photoCodes[n]=((v.photoCodes[n]||'')+' '+c).trim();const have=codesOf(v.codes);
+  if(!have.includes(c)){v.codes=have.concat([c]).join(' ، ');if(cur===v)$('fCodes').value=v.codes;if(navigator.vibrate)navigator.vibrate(25)}
+  save();render()})}
 async function readCode(v,blob,n,file){if(!localStorage.getItem(KKEY))return readCodeOCR(v,blob,n,file);
   try{const o=await claude({max_tokens:1000,output_config:{effort:'low',format:{type:'json_schema',schema:{type:'object',properties:{codes:{type:'array',items:{type:'string'}}},required:['codes'],additionalProperties:false}}},
       messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:await b64(blob)}},{type:'text',text:'هذي صورة تسعيرة أو منتج في معرض أثاث آشلي. استخرج كود/أكواد المنتج المكتوبة (مثل W20170 أو W2007055 أو LI-0008752). إذا ما فيه كود واضح رجّع قائمة فاضية.'+(catalog.length?' أكواد الكتالوج للمطابقة: '+catalog.map(m=>m.code).join(' '):'')}]}]});
