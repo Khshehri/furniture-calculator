@@ -155,10 +155,13 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
       <button class="mic" id="recBtn">🎙 ابدأ تسجيل الحوار</button>
       <div class="rctl" id="recCtl" hidden><button class="btn pz" id="pauseBtn">⏸ إيقاف مؤقت</button><button class="btn" id="stopBtn">⏹ إنهاء</button></div>
       <div class="rstat" id="rStat"></div>
-      <div class="live-t" id="liveT"></div>
+      <div id="audBox" class="mt"></div>
+      <button class="btn mt" id="impAud" style="width:100%">📎 إضافة تسجيل من «المذكرات الصوتية»</button>
+      <input type="file" id="impIn" accept="audio/*,.m4a,.mp3,.wav,.aac" hidden>
+      <button class="btn mt" id="shareAud" hidden style="width:100%">📤 أرسلي التسجيل (للمحادثة)</button>
       <details><summary>نص الحوار المسجّل (تقدرين تعدلينه)</summary><textarea id="fTranscript" style="min-height:120px"></textarea></details>
       <button class="big ai" id="aiBtn">✨ اكتب القصة ورتّبها</button>
-      <div class="hint">شغّليه أول ما تبدين مع العميل وخليه يسجل، وصوّري عادي. إذا صار هدوء اضغطي ⏸ وكمّلي بعدين. لما يطلع العميل تنكتب القصة وتتعبّى الخانات تلقائيًا.</div>
+      <div class="hint">على الآيفون: لا تقفلين الشاشة والتسجيل شغال هنا (الشاشة تبقى صاحية تلقائيًا). ولو تبين تقفلينها، سجّلي من تطبيق «المذكرات الصوتية» وبعدها اضغطي «📎 إضافة تسجيل». صوّري عادي. إذا صار هدوء اضغطي ⏸. لما يطلع العميل يتحول الصوت لنص وتنكتب القصة تلقائيًا.</div>
     </div>
 
     <div class="sec">
@@ -240,7 +243,9 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
   <div class="sec" style="margin-top:12px"><label class="h">🔑 مفتاح Claude (للقصة الذكية)</label>
     <input class="inp" id="kIn" type="password" dir="ltr" placeholder="sk-ant-..." autocomplete="off">
     <div class="hint">ينحفظ على هذا الجهاز فقط. بدونه تقدرين تنسخين القصص (مع نص الحوار) وترسلينها في محادثة Claude وهو يرتبها.</div>
-    <button class="btn" id="kSave">حفظ المفتاح</button></div>
+    <label class="h mt">🎧 مفتاح ElevenLabs (تحويل الصوت لنص)</label>
+    <input class="inp" id="eIn" type="password" dir="ltr" placeholder="sk_..." autocomplete="off">
+    <button class="btn" id="kSave">حفظ المفاتيح</button></div>
   <button class="btn" id="mClose">إغلاق</button>
 </div></div>
 
@@ -337,7 +342,7 @@ function syncChips(){
 const FIELDS={fIn:'in',fOut:'out',fWho:'who',fInterest:'interest',fCodes:'codes',fName:'name',fPhone:'phone',fOutcome:'outcome',fObstacle:'obstacle',fNext:'next',fStory:'story',fTranscript:'transcript'};
 Object.entries(FIELDS).forEach(([id,f])=>{$(id).addEventListener('input',()=>{if(!cur)return;cur[f]=$(id).value;if(['who','outcome','obstacle'].includes(f))syncChips();save()})});
 function fill(){Object.entries(FIELDS).forEach(([id,f])=>$(id).value=cur[f]||'');syncChips();renderPhotos();
-  $('edTitle').textContent='زيارة '+t12(cur.in)+' · '+dayName(cur.date);$('edOut').style.display=cur.out?'none':'';recUi()}
+  $('edTitle').textContent='زيارة '+t12(cur.in)+' · '+dayName(cur.date);$('edOut').style.display=cur.out?'none':'';recUi();renderAudio()}
 function openEd(id,focusOutcome){cur=V.find(v=>v.id===id);if(!cur)return;fill();$('catGrid').hidden=true;$('ed').classList.add('on');$('ed').scrollTop=0;
   history.pushState({ed:1},'');if(focusOutcome)setTimeout(()=>$('cOut').scrollIntoView({block:'center'}),150)}
 function closeEd(){$('ed').classList.remove('on');cur=null;render();recUi()}
@@ -345,13 +350,13 @@ $('edClose').onclick=()=>history.back();
 window.addEventListener('popstate',()=>{if($('lb').classList.contains('on')){$('lb').classList.remove('on');return}if($('ed').classList.contains('on'))closeEd()});
 $('edOut').onclick=()=>{const v=cur;afterOut(v);cur.out=nowT();$('fOut').value=cur.out;save();$('edOut').style.display='none';toast('🚪 خرج '+t12(cur.out)+' — '+mins(cur.in,cur.out)+' دقيقة');$('cOut').scrollIntoView({block:'center'})};
 document.querySelectorAll('[data-now]').forEach(b=>b.onclick=()=>{const f=b.dataset.now;cur[f]=nowT();$(f==='in'?'fIn':'fOut').value=cur[f];save();if(f==='out')$('edOut').style.display='none'});
-$('edDel').onclick=async()=>{if(!confirm('حذف هذي الزيارة؟'))return;if(recId===cur.id)recStop();for(const k of cur.photos||[])await phDel(k);V=V.filter(v=>v!==cur);save();history.back()};
+$('edDel').onclick=async()=>{if(!confirm('حذف هذي الزيارة؟'))return;if(recId===cur.id)await recStop();for(const k of cur.photos||[])await phDel(k);for(const p of cur.audio||[])await phDel(p.k);V=V.filter(v=>v!==cur);save();history.back()};
 
 /* ---------- photos ---------- */
 $('camBtn').onclick=()=>$('camIn').click();
 $('galLink').onclick=e=>{e.preventDefault();$('galIn').click()};
 async function addFiles(files){const v=cur;for(const f of files){const b=await shrink(f);const k=v.id+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);await phPut(k,b);(v.photos=v.photos||[]).push(k);
-    const n=v.photos.length;if(recId===v.id&&recState!=='off'){v.transcript=((v.transcript||'')+' [📷 صورة '+n+']').trim();if(cur===v)$('fTranscript').value=v.transcript}
+    const n=v.photos.length;(v.photoTs=v.photoTs||{})[n]=Date.now();if(recId===v.id&&recState!=='off'){(v.photoAt=v.photoAt||{})[n]=Math.round(recSecs())}
     readCode(v,b,n)}
   save();if(cur===v)renderPhotos();toast('📷 انحفظت الصورة')}
 function b64(blob){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(blob)})}
@@ -387,48 +392,95 @@ $('catGrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c
   cur.codes=have.join(' ، ');$('fCodes').value=cur.codes;save()};
 function codesOf(s){return (s||'').split(/[،,\s]+/).map(x=>x.trim().toUpperCase()).filter(Boolean)}
 
-/* ---------- conversation recording ---------- */
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-let rec=null,recState='off',recId=null,recRunning=false,interim='',segStart=0;
+/* ---------- conversation recording (audio, keeps going with the screen locked on Android) ---------- */
+let mr=null,stream=null,chunks=[],recState='off',recId=null,segStart=0,wl=null;
 function recV(){return V.find(v=>v.id===recId)}
 function fmtS(x){x=Math.round(x||0);return Math.floor(x/60)+':'+pad(x%60)}
+function audioSec(v){return (v.audio||[]).reduce((a,p)=>a+(p.sec||0),0)}
 function recSecs(){const v=recV();return ((v&&v.recSec)||0)+(recState==='on'&&segStart?(Date.now()-segStart)/1000:0)}
 function bank(){const v=recV();if(v&&segStart){v.recSec=(v.recSec||0)+(Date.now()-segStart)/1000;segStart=0;save()}}
-function startEngine(){if(recRunning)return;rec=new SR();rec.lang='ar-SA';rec.continuous=true;rec.interimResults=true;
-  rec.onresult=e=>{interim='';const v=recV();for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];
-      if(r.isFinal){if(v){v.transcript=((v.transcript||'')+' '+r[0].transcript).trim();liveCodes(r[0].transcript,v);save();if(cur===v)$('fTranscript').value=v.transcript}}else interim+=r[0].transcript}
-    showLive()};
-  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){toast('اسمحي للمتصفح باستخدام المايك',4000);bank();recState='off';recUi()}
-    else if(e.error==='network')toast('التسجيل الصوتي يحتاج إنترنت',3000)};
-  rec.onend=()=>{recRunning=false;if(recState==='on'&&document.visibilityState==='visible')setTimeout(()=>{if(recState==='on'&&!recRunning)try{startEngine()}catch(_){}} ,250)};
-  rec.start();recRunning=true}
-function showLive(){const v=recV();if(cur&&v===cur){const t=(v.transcript||'');$('liveT').textContent=(t.length>160?'…'+t.slice(-160):t)+(interim?' '+interim:'')}}
-function recStart(v){if(!SR){toast('التسجيل الصوتي غير مدعوم هنا، افتحي الرابط في Chrome. أو استخدمي مايك الكيبورد داخل خانة نص الحوار',5000);return}
-  if(recState!=='off'&&recId!==v.id)recStop();recId=v.id;recState='on';segStart=Date.now();
-  try{startEngine()}catch(e){toast('ما قدرت أشغل المايك');recState='off'}recUi();if(navigator.vibrate)navigator.vibrate(30)}
-function recPause(){if(recState!=='on')return;bank();recState='paused';interim='';try{rec&&rec.stop()}catch(_){}recUi();if(navigator.vibrate)navigator.vibrate([20,40,20])}
-function recResume(){if(recState!=='paused')return;recState='on';segStart=Date.now();try{startEngine()}catch(_){}recUi()}
-function recStop(){if(recState==='off')return;bank();recState='off';interim='';try{rec&&rec.stop()}catch(_){}recUi()}
+function pickType(){const t=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'];return t.find(x=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(x))||''}
+async function recStart(v){
+  if(!navigator.mediaDevices||!window.MediaRecorder){toast('التسجيل غير مدعوم في هذا المتصفح، افتحي الرابط في Chrome',5000);return}
+  if(recState!=='off'&&recId!==v.id)await recStop();
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){toast('اسمحي للمتصفح باستخدام المايك',4000);return}
+  recId=v.id;v.recSec=audioSec(v);chunks=[];const type=pickType();
+  mr=new MediaRecorder(stream,type?{mimeType:type,audioBitsPerSecond:32000}:undefined);
+  mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  mr.start(5000);try{if(navigator.wakeLock)wl=await navigator.wakeLock.request('screen')}catch(_){}
+  recState='on';segStart=Date.now();recUi();if(navigator.vibrate)navigator.vibrate(30)}
+function recPause(){if(recState!=='on'||!mr)return;bank();try{mr.pause()}catch(_){}recState='paused';recUi();if(navigator.vibrate)navigator.vibrate([20,40,20])}
+function recResume(){if(recState!=='paused'||!mr)return;try{mr.resume()}catch(_){}recState='on';segStart=Date.now();recUi()}
+function recStop(){return new Promise(res=>{if(recState==='off'||!mr){res(null);return}
+  const v=recV();bank();recState='off';recUi();try{wl&&wl.release()}catch(_){}wl=null;
+  mr.onstop=async()=>{try{stream.getTracks().forEach(t=>t.stop())}catch(_){}
+    const blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});chunks=[];mr=null;stream=null;
+    if(v&&blob.size>0){const k=v.id+'-a'+Date.now().toString(36);await phPut(k,blob);
+      const prev=audioSec(v);(v.audio=v.audio||[]).push({k,sec:Math.max(0,(v.recSec||0)-prev),type:blob.type});save();if(cur===v)renderAudio()}
+    res(v)};
+  try{mr.stop()}catch(_){res(null)}})}
 function recUi(){
   const mine=cur&&recId===cur.id&&recState!=='off';
   if(cur){$('recBtn').hidden=!!mine;$('recCtl').hidden=!mine;
-    $('recBtn').textContent=(cur.transcript?'🎙 كمّلي تسجيل الحوار':'🎙 ابدأ تسجيل الحوار');
+    $('recBtn').textContent=((cur.audio||[]).length?'🎙 كمّلي تسجيل الحوار':'🎙 ابدأ تسجيل الحوار');
     $('pauseBtn').textContent=recState==='paused'?'▶️ استكمال':'⏸ إيقاف مؤقت';
     const st=$('rStat');st.className='rstat'+(mine?(recState==='on'?' on':' pa'):'');
-    st.textContent=mine?(recState==='on'?'🔴 يسجّل الآن · '+fmtS(recSecs()):'⏸ متوقف مؤقتًا · '+fmtS(recSecs())):(cur.recSec?'سُجّل '+fmtS(cur.recSec)+' دقيقة':'');
-    if(!mine)$('liveT').textContent='';}
+    st.textContent=mine?(recState==='on'?'🔴 يسجّل الآن · '+fmtS(recSecs()):'⏸ متوقف مؤقتًا · '+fmtS(recSecs())):(audioSec(cur)?'🎧 تسجيل '+fmtS(audioSec(cur))+(cur.transcript?' · تم تحويله لنص':''):'')}
   const f=$('recFloat'),v=recV();const show=recState!=='off'&&v&&!(cur&&cur===v);
   f.classList.toggle('on',!!show);
   if(show){$('fTxt').textContent=(recState==='on'?'يسجّل حوار ':'متوقف مؤقتًا · ')+t12(v.in)+' · '+fmtS(recSecs());$('fPause').textContent=recState==='on'?'⏸':'▶️';$('fDot').style.animationPlayState=recState==='on'?'running':'paused';$('fDot').style.background=recState==='on'?'':'#F26B21'}
 }
 setInterval(()=>{if(recState!=='off')recUi()},1000);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&recState==='on'&&!recRunning){try{startEngine()}catch(_){}}});
+document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&recState!=='off'&&!wl&&navigator.wakeLock){try{wl=await navigator.wakeLock.request('screen')}catch(_){}}});
+const aurls={};
+async function renderAudio(){const box=$('audBox');box.innerHTML='';for(const p of cur.audio||[]){const b=await phGet(p.k);if(!b)continue;aurls[p.k]=aurls[p.k]||URL.createObjectURL(b);
+  const a=document.createElement('audio');a.controls=true;a.src=aurls[p.k];a.style.width='100%';box.appendChild(a)}
+  $('shareAud').hidden=!(cur.audio||[]).length||!!localStorage.getItem(EKEY)}
+// after recording: audio -> text (ElevenLabs) -> story (Claude)
+async function finishRec(v){if(!v)return;await transcribe(v);if(v.transcript)await aiStory(v)}
 $('recBtn').onclick=()=>recStart(cur);
 $('pauseBtn').onclick=()=>recState==='on'?recPause():recResume();
-$('stopBtn').onclick=()=>{recStop();if(cur&&cur.transcript)aiStory(cur)};
+$('stopBtn').onclick=async()=>{const v=await recStop();finishRec(v)};
 $('fPause').onclick=()=>recState==='on'?recPause():recResume();
 $('fOpen').onclick=()=>{if(recId)openEd(recId)};
-function afterOut(v){if(recId===v.id&&recState!=='off'){recStop();if(v.transcript)setTimeout(()=>aiStory(v),300)}}
+function afterOut(v){if(recId===v.id&&recState!=='off'){recStop().then(finishRec)}}
+
+/* ---------- speech to text (ElevenLabs Scribe, key on this device only) ---------- */
+const EKEY='fv-el-key';
+async function transcribe(v){
+  const key=localStorage.getItem(EKEY);const parts=(v.audio||[]).filter(p=>!p.done);
+  if(!parts.length)return;
+  if(!key){toast('انحفظ التسجيل 🎧. لتحويله لنص تلقائيًا أضيفي مفتاح ElevenLabs من «المزيد»، أو اضغطي «📤 أرسلي التسجيل» وأرسليه في المحادثة',7000);if(cur===v)renderAudio();return}
+  const btn=$('aiBtn');btn.disabled=true;btn.textContent='⏳ أحوّل الصوت لنص...';
+  try{let offset=0;for(const p of v.audio){if(p.done){offset+=p.sec||0;continue}
+      const b=await phGet(p.k);if(!b)continue;const fd=new FormData();
+      fd.append('model_id','scribe_v2');fd.append('language_code','ara');fd.append('diarize','true');fd.append('timestamps_granularity','word');
+      fd.append('file',b,'visit.'+((p.type||'').includes('mp4')?'m4a':'webm'));
+      const r=await fetch('https://api.elevenlabs.io/v1/speech-to-text',{method:'POST',headers:{'xi-api-key':key},body:fd});
+      const d=await r.json().catch(()=>({}));
+      if(!r.ok)throw new Error((d.detail&&(d.detail.message||d.detail))||('HTTP '+r.status));
+      const txt=buildTranscript(d,v,offset,p);v.transcript=((v.transcript||'')+'\n'+txt).trim();p.done=1;offset+=p.sec||0;liveCodes(txt,v);save()}
+    if(cur===v){$('fTranscript').value=v.transcript;recUi()}
+  }catch(e){toast('ما قدرت أحوّل الصوت لنص: '+e.message,6000)}
+  finally{btn.disabled=false;btn.textContent='✨ اكتب القصة ورتّبها'}}
+// speaker turns + photo markers placed at the moment each photo was taken
+function buildTranscript(d,v,offset,part){const words=(d.words||[]).filter(w=>w.type!=='spacing');
+  if(!words.length)return d.text||'';
+  const marks=(part&&part.startTs?Object.entries(v.photoTs||{}).map(([n,t])=>({n:+n,t:(t-part.startTs)/1000})).filter(m=>m.t<=(part.sec||0)+5):Object.entries(v.photoAt||{}).map(([n,t])=>({n:+n,t:t-offset}))).filter(m=>m.t>=0).sort((a,b)=>a.t-b.t);
+  const names={};let out='',spk=null,mi=0;
+  for(const w of words){while(mi<marks.length&&marks[mi].t<=w.start){out+=' [📷 صورة '+marks[mi].n+']';mi++}
+    if(w.speaker_id!==undefined&&w.speaker_id!==spk){spk=w.speaker_id;names[spk]=names[spk]||('متكلم '+(Object.keys(names).length+1));out+='\n'+names[spk]+': '}
+    out+=(w.type==='audio_event'?'('+w.text+')':w.text)+' '}
+  while(mi<marks.length){out+=' [📷 صورة '+marks[mi].n+']';mi++}
+  return out.trim()}
+$('impAud').onclick=()=>$('impIn').click();
+$('impIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const v=cur;
+  const sec=await new Promise(r=>{const a=new Audio();a.preload='metadata';a.onloadedmetadata=()=>r(isFinite(a.duration)?a.duration:0);a.onerror=()=>r(0);a.src=URL.createObjectURL(f)});
+  const k=v.id+'-a'+Date.now().toString(36);await phPut(k,f);
+  (v.audio=v.audio||[]).push({k,sec,type:f.type||'audio/mp4',startTs:f.lastModified&&sec?f.lastModified-sec*1000:0});save();renderAudio();recUi();
+  toast('🎧 انضاف التسجيل ('+fmtS(sec)+')');await transcribe(v);if(v.transcript)aiStory(v)};
+$('shareAud').onclick=async()=>{const files=[];let i=0;for(const p of cur.audio||[]){const b=await phGet(p.k);if(b)files.push(new File([b],'زيارة-'+t12(cur.in).replace(':','-')+(++i>1?'-'+i:'')+'.'+((p.type||'').includes('mp4')?'m4a':'webm'),{type:b.type||'audio/webm'}))}
+  if(!files.length)return;if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files})}catch(_){}}else{const a=document.createElement('a');a.href=URL.createObjectURL(files[0]);a.download=files[0].name;a.click()}};
 
 function findCodes(t){t=t.replace(/[٠-٩۰-۹]/g,c=>AR_DIG[c]);t=t.replace(/(?:\+?966|0)?\s*5(?:[\s-]?\d){8}/g,' ');const out=[];
   (t.match(/\b[A-Za-z]{1,3}[\s-]?\d{3,8}[A-Za-z0-9]*\b/g)||[]).forEach(c=>out.push(c.replace(/\s/g,'').toUpperCase()));
@@ -441,7 +493,7 @@ function liveCodes(t,v){const have=codesOf(v.codes);const add=findCodes(t).filte
 
 /* ---------- AI story (Claude API, key stored on this device only) ---------- */
 const KKEY='fv-claude-key';
-const SYS=`أنت مساعد خلود، موظفة مبيعات في معرض آشلي (سمبل سيتي) للأثاث في خميس مشيط. تستقبل نص حوار مسجّل بالصوت بينها وبين عميل (لهجة سعودية، النص من تحويل الصوت لكتابة فقد يحتوي أخطاء، ولا يوضح من المتكلم: استنتج من السياق). اكتب سجل الزيارة بالعربي.
+const SYS=`أنت مساعد خلود، موظفة مبيعات في معرض آشلي (سمبل سيتي) للأثاث في خميس مشيط. تستقبل نص حوار مسجّل بالصوت بينها وبين عميل (لهجة سعودية، النص من تحويل الصوت لكتابة فقد يحتوي أخطاء، والمتكلمون مرقّمون «متكلم 1/2…» تلقائيًا: استنتج من سياق الكلام مين خلود ومين العميل). اكتب سجل الزيارة بالعربي.
 الحقول:
 - who: مين جاء بصيغة مثل «عميل»، «عميلة»، «عميل مع زوجته»، «عميلة مع بنتها»، «عائلة».
 - cat: واحد فقط من: كنب، طاولات طعام، غرف نوم، كونسول وطاولات، إكسسوارات ولوحات ومخدات، أثاث بيت كامل. فاضي إذا غير واضح.
@@ -462,7 +514,7 @@ const FKEYS=['who','cat','interest','story','codes','source','name','phone','out
 async function aiStory(v){
   const key=localStorage.getItem(KKEY);
   const raw=(v.transcript||'').trim();
-  if(!raw){toast('ما فيه حوار مسجّل لهذي الزيارة');return}
+  if(!raw){if(!(v.audio||[]).length)toast('ما فيه حوار مسجّل لهذي الزيارة');return}
   if(!key){const was=cur;cur=v;smartFill(raw,false);cur=was;if(cur===v)fill();
     toast('تعبّت الخانات الأساسية. للقصة الكاملة: أضيفي مفتاح Claude من «المزيد»، أو انسخي القصص وأرسليها في المحادثة',6000);return}
   const btn=$('aiBtn');btn.disabled=true;btn.textContent='⏳ أكتب القصة...';
@@ -478,8 +530,8 @@ async function aiStory(v){
   }catch(e){toast('ما قدرت أكتب القصة: '+e.message,6000)}
   finally{btn.disabled=false;btn.textContent='✨ اكتب القصة ورتّبها'}
 }
-$('aiBtn').onclick=()=>{if(recId===cur.id&&recState!=='off')recStop();aiStory(cur)};
-$('kSave').onclick=()=>{const k=$('kIn').value.trim();if(k)localStorage.setItem(KKEY,k);else localStorage.removeItem(KKEY);toast(k?'🔑 انحفظ المفتاح':'انحذف المفتاح')};
+$('aiBtn').onclick=async()=>{const v=cur;if(recId===v.id&&recState!=='off')await recStop();await transcribe(v);aiStory(v)};
+$('kSave').onclick=()=>{[[KKEY,'kIn'],[EKEY,'eIn']].forEach(([K,id])=>{const k=$(id).value.trim();if(k)localStorage.setItem(K,k);else localStorage.removeItem(K)});toast('🔑 انحفظت المفاتيح')};
 
 const AR_DIG={'٠':0,'١':1,'٢':2,'٣':3,'٤':4,'٥':5,'٦':6,'٧':7,'٨':8,'٩':9,'۰':0,'۱':1,'۲':2,'۳':3,'۴':4,'۵':5,'۶':6,'۷':7,'۸':8,'۹':9};
 function smartFill(raw,appendInterest){
@@ -530,13 +582,14 @@ function stories(ds){
     add('الاسم',v.name);add('الجوال',v.phone);add('النتيجة',v.outcome);add('العائق',v.obstacle);add('الخطوة الجاية',v.next);
     if((v.photos||[]).length)L.push('الصور: '+v.photos.length);
     if(v.transcript&&!v.story)L.push('نص الحوار (رتّبه كقصة): '+v.transcript);
+    else if((v.audio||[]).length&&!v.transcript)L.push('فيه تسجيل صوتي '+fmtS(audioSec(v))+' (بأرسله)');
     L.push('');
   });
   return L.join('\n').trim();
 }
 async function copyTxt(s){try{await navigator.clipboard.writeText(s);return true}catch(e){const ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();return ok}}
 $('copyBtn').onclick=async()=>{const s=stories(day);if(!s){toast('ما فيه زيارات في هذا اليوم');return}toast(await copyTxt(s)?'✅ انسخت القصص، الصقيها في المحادثة':'ما قدرت أنسخ، استخدمي «مشاركة»')};
-$('moreBtn').onclick=()=>{$('mDay').textContent=dayName(day)+' '+day;$('mTxt').textContent=stories(day)||'ما فيه زيارات في هذا اليوم';$('kIn').value=localStorage.getItem(KKEY)||'';$('more').classList.add('on')};
+$('moreBtn').onclick=()=>{$('mDay').textContent=dayName(day)+' '+day;$('mTxt').textContent=stories(day)||'ما فيه زيارات في هذا اليوم';$('kIn').value=localStorage.getItem(KKEY)||'';$('eIn').value=localStorage.getItem(EKEY)||'';$('more').classList.add('on')};
 $('mClose').onclick=()=>$('more').classList.remove('on');
 $('more').onclick=e=>{if(e.target.id==='more')$('more').classList.remove('on')};
 $('mCopy').onclick=$('copyBtn').onclick;
