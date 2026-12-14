@@ -266,7 +266,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
     <input class="inp" id="eIn" type="password" dir="ltr" placeholder="sk_..." autocomplete="off">
     <button class="btn" id="kSave">حفظ المفاتيح</button></div>
   <button class="btn" id="mClose">إغلاق</button>
-  <div class="hint" style="text-align:center">نسخة الأداة: 14 ديسمبر · 8:55 م</div>
+  <div class="hint" style="text-align:center">نسخة الأداة: 14 ديسمبر · 9:05 م</div>
 </div></div>
 
 <div class="lb" id="lb"><img id="lbImg" alt=""></div>
@@ -377,7 +377,11 @@ $('edClose').onclick=()=>history.back();
 window.addEventListener('popstate',()=>{if($('lb').classList.contains('on')){$('lb').classList.remove('on');return}if($('ed').classList.contains('on'))closeEd()});
 $('edOut').onclick=()=>{const v=cur;afterOut(v);cur.out=nowT();$('fOut').value=cur.out;withTimes(cur);$('fStory').value=cur.story||'';save();$('edOut').style.display='none';toast('🚪 خرج '+t12(cur.out)+' — '+mins(cur.in,cur.out)+' دقيقة. كمّلي الخيارات واضغطي «📲 أرسل القصة»',4000);$('cOut').scrollIntoView({block:'center'})};
 document.querySelectorAll('[data-now]').forEach(b=>b.onclick=()=>{const f=b.dataset.now;cur[f]=nowT();$(f==='in'?'fIn':'fOut').value=cur[f];save();if(f==='out')$('edOut').style.display='none'});
-$('edDel').onclick=async()=>{if(!confirm('حذف هذي الزيارة؟'))return;if(recId===cur.id)await recStop();for(const k of cur.photos||[])await phDel(k);for(const p of cur.audio||[])await phDel(p.k);V=V.filter(v=>v!==cur);save();history.back()};
+// delete first, close right away, clean photos after (iPhone could hang on the photo store before)
+$('edDel').onclick=()=>{const v=cur;if(!v)return;if(!confirm('حذف هذي الزيارة؟'))return;const id=v.id;
+  V=V.filter(x=>x.id!==id);save();if(recId===id)recStop().catch(()=>{});closeEd();toast('🗑 انحذفت الزيارة');
+  if(history.state&&history.state.ed)history.back();
+  setTimeout(async()=>{try{for(const k of v.photos||[])await phDel(k);for(const p of v.audio||[])await phDel(p.k)}catch(_){}},300)};
 
 /* ---------- photos ---------- */
 $('camBtn').onclick=()=>$('camIn').click();
