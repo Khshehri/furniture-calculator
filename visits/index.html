@@ -377,7 +377,23 @@ async function claude(body){const key=localStorage.getItem(KKEY);if(!key)return 
   const d=await r.json();if(!r.ok)throw new Error((d.error&&d.error.message)||('HTTP '+r.status));if(d.stop_reason==='refusal')throw new Error('رفض الطلب');
   const tb=(d.content||[]).find(x=>x.type==='text');if(!tb)throw new Error('رد فاضي');return JSON.parse(tb.text)}
 // read the product code from a price-tag photo right away and add it
-async function readCode(v,blob,n){if(!localStorage.getItem(KKEY))return;
+let ocrW=null;
+function loadScript(src){return new Promise((r,j)=>{const e=document.createElement('script');e.src=src;e.onload=r;e.onerror=j;document.head.appendChild(e)})}
+async function ocrCodes(blob){
+  if(!window.Tesseract)await loadScript('vendor/ocr/tesseract.min.js');
+  if(!ocrW)ocrW=await Tesseract.createWorker('eng',1,{workerPath:new URL('vendor/ocr/worker.min.js',location.href).href,corePath:new URL('vendor/ocr/',location.href).href,langPath:new URL('vendor/ocr',location.href).href,gzip:true});
+  const {data}=await ocrW.recognize(blob);const t=(data.text||'').toUpperCase().replace(/[O](?=\d)/g,'0');
+  const out=[];
+  (t.match(/\b[A-Z]{1,3}[\s-]?\d{4,8}(?:[-\s]?\d{2,3})?[A-Z0-9]*\b/g)||[]).forEach(c=>{c=c.replace(/\s/g,'');if(!/^(SAR|SR|RS|VAT)/.test(c))out.push(c)});
+  (t.match(/\b\d{5,7}\b/g)||[]).forEach(n=>{const hit=catalog.find(m=>m.code.replace(/\D/g,'')===n);if(hit)out.push(hit.code.toUpperCase());else{const pc=catalog.find(m=>m.skus.some(s=>s.replace(/\D/g,'')===n));if(pc)out.push(pc.skus.find(s=>s.replace(/\D/g,'')===n).toUpperCase())}});
+  return [...new Set(out)]}
+async function readCodeOCR(v,blob,n){try{toast('🔎 أقرأ الكود من الصورة...',2500);const codes=await ocrCodes(blob);
+    v.photoCodes=v.photoCodes||{};v.photoCodes[n]=codes.join(' ');
+    const have=codesOf(v.codes);const add=codes.filter(c=>!have.includes(c));
+    if(add.length){v.codes=have.concat(add).join(' ، ');if(cur===v)$('fCodes').value=v.codes;toast('🏷 من الصورة '+n+': '+add.join('، '),3000);if(navigator.vibrate)navigator.vibrate(25)}
+    else toast('ما لقيت كود واضح في الصورة، اكتبيه أو صوّري أقرب',3500);
+    save();render()}catch(e){toast('ما قدرت أقرأ الصورة',3000)}}
+async function readCode(v,blob,n){if(!localStorage.getItem(KKEY))return readCodeOCR(v,blob,n);
   try{const o=await claude({max_tokens:1000,output_config:{effort:'low',format:{type:'json_schema',schema:{type:'object',properties:{codes:{type:'array',items:{type:'string'}}},required:['codes'],additionalProperties:false}}},
       messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:await b64(blob)}},{type:'text',text:'هذي صورة تسعيرة أو منتج في معرض أثاث آشلي. استخرج كود/أكواد المنتج المكتوبة (مثل W20170 أو W2007055 أو LI-0008752). إذا ما فيه كود واضح رجّع قائمة فاضية.'+(catalog.length?' أكواد الكتالوج للمطابقة: '+catalog.map(m=>m.code).join(' '):'')}]}]});
     const have=codesOf(v.codes);const add=(o.codes||[]).map(c=>c.replace(/\s/g,'').toUpperCase()).filter(c=>c&&!have.includes(c));
@@ -510,7 +526,7 @@ const SYS=`أنت مساعد خلود، موظفة مبيعات في معرض آ
 - who: مين جاء بصيغة مثل «عميل»، «عميلة»، «عميل مع زوجته»، «عميلة مع بنتها»، «عائلة».
 - cat: واحد فقط من: كنب، طاولات طعام، غرف نوم، كونسول وطاولات، إكسسوارات ولوحات ومخدات، أثاث بيت كامل. فاضي إذا غير واضح.
 - interest: وش يبغى العميل باختصار (جملة أو جملتين).
-- story: القصة كاملة بصيغة الغائب وبالفعل الماضي، مرتبة حسب ما صار، بأسلوب تقرير مختصر وواضح. حوّل الكلام إلى أفعال، مثلًا «أهلا حياكم حابين أساعدكم في شي» تصير «تم الترحيب بالعميل وعرض المساعدة عليه». اذكر ما عُرض عليه، أسئلته، الأسعار أو العروض إذا ذُكرت، رد فعله، وكيف انتهت الزيارة. لا تنقل الكلام حرفيًا ولا تكتب أسماء المنتجات، فقط الأكواد.\nأمثلة على الأسلوب المطلوب:
+- story: القصة بدون أوقات الدخول والخروج وبدون الاسم والجوال وبدون الخطوة الجاية (هذي تنكتب لحالها). إذا فيه أكواد اذكر داخل القصة جملة «العميل مهتم بالمنتجات التالية: <الأكواد>». القصة كاملة بصيغة الغائب وبالفعل الماضي، مرتبة حسب ما صار، بأسلوب تقرير مختصر وواضح. حوّل الكلام إلى أفعال، مثلًا «أهلا حياكم حابين أساعدكم في شي» تصير «تم الترحيب بالعميل وعرض المساعدة عليه». اذكر ما عُرض عليه، أسئلته، الأسعار أو العروض إذا ذُكرت، رد فعله، وكيف انتهت الزيارة. لا تنقل الكلام حرفيًا ولا تكتب أسماء المنتجات، فقط الأكواد.\nأمثلة على الأسلوب المطلوب:
 • «أهلًا حياكم، حابين أساعدكم في شي؟» ← «تم الترحيب بالعميل وعرض المساعدة عليه».
 • «طاولات الخدمة تنباع مع طاولة القهوة كمجموعة» ← «كان العميل مهتمًا بطاولة القهوة، وتم توضيح أن الطاولات تُباع كمجموعة».
 • «الكنب هذا فخم والأعلى مبيعًا والأعلى طلبًا، وحاب أسوي لك مخطط» (ثم سُوّي المخطط) ← «تم توضيح المميزات والأسعار، وتم عمل مخطط للعميل».
@@ -585,11 +601,12 @@ function smartFill(raw,appendInterest){
 function localStory(v){
   const who=(v.who||'عميل').trim();const fem=/^عميلة|^زبونة/.test(who);const pl=/مع|عائلة/.test(who);
   const g=(m,f,p)=>pl?p:fem?f:m;
+  const subj=pl?(/عائلة/.test(who)&&!/مع/.test(who)?'العائلة':'العملاء'):fem?'العميلة':'العميل';
   const S=[];
-  const hf=/^عميلة|^زبونة|^عائلة/.test(who);S.push('دخل'+(hf?'ت':'')+' '+who+(v.in?' الساعة '+t12(v.in):'')+'، وتم الترحيب '+g('به','بها','بهم')+' وعرض المساعدة '+g('عليه','عليها','عليهم')+(/رفض المساعدة/.test(v.outcome||'')?'، لكن'+g('ه رفض المساعدة وفضّل يتجول لوحده','ها رفضت المساعدة وفضّلت تتجول لوحدها','هم رفضوا المساعدة وفضّلوا يتجولون لوحدهم'):'')+'.');
+  const hf=/^عميلة|^زبونة|^عائلة/.test(who);S.push('دخل'+(hf?'ت':'')+' '+who+'، وتم الترحيب '+g('به','بها','بهم')+' وعرض المساعدة '+g('عليه','عليها','عليهم')+(/رفض المساعدة/.test(v.outcome||'')?'، لكن'+g('ه رفض المساعدة وفضّل يتجول لوحده','ها رفضت المساعدة وفضّلت تتجول لوحدها','هم رفضوا المساعدة وفضّلوا يتجولون لوحدهم'):'')+'.');
   const want=[v.interest&&v.interest.trim(),v.cat&&!(v.interest||'').includes(v.cat)?'قسم '+v.cat:''].filter(Boolean);
   if(want.length)S.push(g('كان مهتمًا','كانت مهتمة','كانوا مهتمين')+' ب'+want.join(' في ')+'.');
-  if(v.codes)S.push('تم عرض '+(v.codes.includes('،')?'المنتجات':'المنتج')+' '+v.codes+' '+g('عليه','عليها','عليهم')+' وتوضيح المميزات والأسعار.');
+  if(v.codes)S.push(subj+' '+g('مهتم','مهتمة','مهتمين')+' بالمنتجات التالية: '+v.codes+'، وتم توضيح المميزات والأسعار.');
   if(v.story&&v.story.trim()&&!v._auto)S.push(v.story.trim().replace(/[.。]?$/,'.'));
   if(v.source)S.push(v.source==='منافس'?g('جاء','جاءت','جاؤوا')+' بعد زيارة منافس.':g('عرف','عرفت','عرفوا')+' عن المعرض عن طريق '+(v.source==='اللافتة'?'لافتة المعرض':v.source)+'.');
   const o=(v.outcome||'').trim().replace(/رفض المساعدة.*/,'');
@@ -598,14 +615,15 @@ function localStory(v){
   else if(/يفكر|ترجع|يرجع/.test(o))S.push(g('سيفكر ويرجع','ستفكر وترجع','سيفكرون ويرجعون')+'.');
   else if(o)S.push('النتيجة: '+o+'.');
   if(v.obstacle)S.push('العائق: '+v.obstacle+'.');
-  if(v.phone||v.name)S.push('تم أخذ '+(v.name?'الاسم ('+v.name+')':'')+(v.name&&v.phone?' و':'')+(v.phone?'رقم الجوال':'')+' للمتابعة.');
-  if(v.next)S.push('الخطوة الجاية: '+v.next+'.');
-  if(v.out){const m=mins(v.in,v.out);S.push('خرج'+g('','ت','وا')+' الساعة '+t12(v.out)+' بعد '+(m===1?'دقيقة':m===2?'دقيقتين':m+(m>=3&&m<=10?' دقائق':' دقيقة'))+(v.phone||v.name?'':' بدون ترك بيانات')+'.')}
+  if(v.out&&!v.phone&&!v.name)S.push('خرج'+g('','ت','وا')+' بدون ترك بيانات.');
   return S.join(' ').replace(/\.\./g,'.');
 }
-async function makeStory(v){if(!v)return;
-  if(v.story&&!v._auto&&!confirm('فيه قصة مكتوبة. أكتب وحدة جديدة مكانها؟'))return;
-  if(localStorage.getItem(KKEY))await aiStory(v);else{v.story=localStory(v);save();if(cur===v)fill();toast('✨ انكتبت القصة',2000)}
+// the message she gets on WhatsApp: times, story, then name/phone (next step stays in the app only)
+function waBlock(v,i){
+  return [(i?'قصة '+i+':\n':''),'الدخول: '+(t12(v.in)||'—'),'الخروج: '+(v.out?t12(v.out):'—'),'',(v.story||localStory(v)).trim(),'','الاسم: '+(v.name||'—'),'رقم الجوال: '+(v.phone||'—')].join('\n').replace(/^\n/,'')}
+async function makeStory(v,quiet){if(!v)return;
+  if(!quiet&&v.story&&!v._auto&&!confirm('فيه قصة مكتوبة. أكتب وحدة جديدة مكانها؟'))return;
+  if(localStorage.getItem(KKEY))await aiStory(v);else{v.story=localStory(v);save();if(cur===v)fill();if(!quiet)toast('✨ انكتبت القصة',2000)}
   v._auto=1;save()}
 $('mkStory').onclick=()=>makeStory(cur);
 $('fStory').addEventListener('input',()=>{if(cur){delete cur._auto;save()}});
@@ -621,9 +639,10 @@ function storyBlock(v,i){
   if((v.photos||[]).length)L.push('الصور: '+v.photos.length);
   if(v.transcript&&!v.story)L.push('نص الحوار (رتّبه كقصة): '+v.transcript);
   return L.join('\n')}
-$('waBtn').onclick=async()=>{const v=cur;if(!v.story)await makeStory(v);waOpen(storyBlock(v,0))};
+$('waBtn').onclick=async()=>{const v=cur;if(!v.story||v._auto)await makeStory(v,true);waOpen(waBlock(v,0))};
 $('mWa').onclick=async()=>{const list=dayVisits(day);if(!list.length){toast('ما فيه زيارات في هذا اليوم');return}
-  for(const v of list)if(!v.story){v.story=localStory(v);v._auto=1}save();waOpen(stories(day))};
+  for(const v of list)if(!v.story||(v._auto&&!localStorage.getItem(KKEY))){v.story=localStory(v);v._auto=1}save();
+  waOpen(['قصص '+dayName(day)+' '+day+' ('+list.length+' زيارة)',''].concat(list.map((v,i)=>waBlock(v,i+1)+'\n')).join('\n').trim())};
 function stories(ds){
   const list=dayVisits(ds);if(!list.length)return'';
   const L=['قصص '+dayName(ds)+' '+ds+' ('+list.length+' زيارة)',''];
