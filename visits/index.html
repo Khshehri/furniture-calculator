@@ -174,6 +174,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
     <div class="sec">
       <label class="h">🛋 القسم</label>
       <div class="chips" id="cCat"></div>
+      <input class="inp mt" id="fCat" placeholder="أو اكتبي قسم جديد...">
     </div>
 
     <div class="sec">
@@ -204,6 +205,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
     <div class="sec">
       <label class="h">📍 كيف عرف عنا</label>
       <div class="chips" id="cSrc"></div>
+      <input class="inp mt" id="fSource" placeholder="أو اكتبي مصدر جديد...">
     </div>
 
     <div class="sec">
@@ -263,7 +265,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
 const $=id=>document.getElementById(id);
 const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const WHO=['عميل','عميلة','عميل مع زوجته','عميلة مع زوجها','عميلة مع بنتها','عميلة مع أختها','عميلة مع أمها','عميل مع أمه','عميلة مع أبنائها','عميل مع صديقه','عميل مع عائلته','عائلة'];
-const CATS=['كنب','طاولات طعام','غرف نوم','كونسول وطاولات','إكسسوارات ولوحات ومخدات','أثاث بيت كامل'];
+const CATS=['كنب','كراسي مفردة','طاولات طعام','غرف نوم','كونسول وطاولات','إكسسوارات ولوحات ومخدات','أثاث بيت كامل'];
 const SRCS=['منافس','اللافتة','صديق','عميل سابق','سوشال ميديا'];
 const OUTS=['تم البيع','مهتم - متابعة','يفكر ويرجع','اطلع على الخيارات','لم يعجبه السعر','لم يقتنع','خرج بدون بيانات'];
 const OBS=['السعر','المقاسات','اللون','يشاور الأهل','غير متوفر'];
@@ -336,6 +338,10 @@ function shiftDay(n){const[y,m,d]=day.split('-').map(Number);const x=new Date(y,
 $('dPrev').onclick=()=>shiftDay(-1);$('dNext').onclick=()=>{if(day<today())shiftDay(1)};
 
 /* ---------- editor ---------- */
+const CHIPDEF={cWho:[WHO,'who','fWho'],cCat:[CATS,'cat','fCat'],cSrc:[SRCS,'source','fSource'],cOut:[OUTS,'outcome','fOutcome'],cObs:[OBS,'obstacle','fObstacle']};
+function learned(field,defs){const c={};V.forEach(v=>{const x=(v[field]||'').trim();if(x&&x.length<=40&&!defs.includes(x))c[x]=(c[x]||0)+1});
+  return Object.keys(c).filter(k=>c[k]>=2).sort((a,b)=>c[b]-c[a])}
+function allChips(){Object.entries(CHIPDEF).forEach(([box,[defs,field,input]])=>chips(box,defs.concat(learned(field,defs)),field,input))}
 function chips(box,opts,field,input,multi){
   const el=$(box);el.innerHTML=opts.map(o=>'<button class="chip" data-v="'+esc(o)+'">'+esc(o)+'</button>').join('');
   el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const val=b.dataset.v;
@@ -345,11 +351,11 @@ function syncChips(){
   [['cWho','who'],['cCat','cat'],['cSrc','source'],['cOut','outcome'],['cObs','obstacle']].forEach(([b,f])=>{
     $(b).querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.v===cur[f]))});
 }
-const FIELDS={fIn:'in',fOut:'out',fWho:'who',fInterest:'interest',fCodes:'codes',fName:'name',fPhone:'phone',fOutcome:'outcome',fObstacle:'obstacle',fNext:'next',fStory:'story',fTranscript:'transcript'};
-Object.entries(FIELDS).forEach(([id,f])=>{$(id).addEventListener('input',()=>{if(!cur)return;cur[f]=$(id).value;if(['who','outcome','obstacle'].includes(f))syncChips();save()})});
+const FIELDS={fIn:'in',fOut:'out',fWho:'who',fInterest:'interest',fCodes:'codes',fName:'name',fPhone:'phone',fOutcome:'outcome',fCat:'cat',fSource:'source',fObstacle:'obstacle',fNext:'next',fStory:'story',fTranscript:'transcript'};
+Object.entries(FIELDS).forEach(([id,f])=>{$(id).addEventListener('input',()=>{if(!cur)return;cur[f]=$(id).value;if(['who','outcome','obstacle','cat','source'].includes(f))syncChips();save()})});
 function fill(){Object.entries(FIELDS).forEach(([id,f])=>$(id).value=cur[f]||'');syncChips();renderPhotos();
   $('edTitle').textContent='زيارة '+t12(cur.in)+' · '+dayName(cur.date);$('edOut').style.display=cur.out?'none':'';recUi();renderAudio()}
-function openEd(id,focusOutcome){cur=V.find(v=>v.id===id);if(!cur)return;fill();$('catGrid').hidden=true;$('ed').classList.add('on');$('ed').scrollTop=0;
+function openEd(id,focusOutcome){cur=V.find(v=>v.id===id);if(!cur)return;allChips();fill();$('catGrid').hidden=true;$('ed').classList.add('on');$('ed').scrollTop=0;
   history.pushState({ed:1},'');if(focusOutcome)setTimeout(()=>$('cOut').scrollIntoView({block:'center'}),150)}
 function closeEd(){$('ed').classList.remove('on');cur=null;render();recUi()}
 $('edClose').onclick=()=>history.back();
@@ -645,7 +651,7 @@ $('restoreIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if
   for(const[k,u]of Object.entries(d.photos||{})){if(!(await phGet(k))){const b=await (await fetch(u)).blob();await phPut(k,b)}}
   save();render();toast('♻️ انضافت '+n+' زيارة')}catch(_){toast('الملف غير صالح')}};
 
-chips('cWho',WHO,'who','fWho');chips('cCat',CATS,'cat');chips('cSrc',SRCS,'source');chips('cOut',OUTS,'outcome','fOutcome');chips('cObs',OBS,'obstacle','fObstacle');
+allChips();
 render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
