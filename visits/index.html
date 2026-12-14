@@ -266,7 +266,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
     <input class="inp" id="eIn" type="password" dir="ltr" placeholder="sk_..." autocomplete="off">
     <button class="btn" id="kSave">حفظ المفاتيح</button></div>
   <button class="btn" id="mClose">إغلاق</button>
-  <div class="hint" style="text-align:center">نسخة الأداة: 14 ديسمبر · 9:05 م</div>
+  <div class="hint" style="text-align:center">نسخة الأداة: 14 ديسمبر · 9:15 م</div>
 </div></div>
 
 <div class="lb" id="lb"><img id="lbImg" alt=""></div>
@@ -659,22 +659,22 @@ function localStory(v){
   else if(/خرج بدون بيانات/.test(o)){}
   else S.push(o+'.')});
   const ob=parts(v.obstacle).filter(x=>x&&!/^(غير متوفر|لا يوجد|ما فيه|—|-)$/.test(x.trim()));if(ob.length)S.push((ob.length>1?'العوائق: ':'العائق: ')+ob.join(' و')+'.');
-  if(v.out&&!v.phone&&!v.name)S.push('خرج'+g('','ت','وا')+' بدون ترك بيانات.');
   return S.join('\n').replace(/\.\./g,'.');
 }
 // the message she gets on WhatsApp: times, story, then name/phone (next step stays in the app only)
 // the story box always starts with the in/out times (kept fresh), then the story
-function storyBody(s){return String(s||'').replace(/^\s*الدخول:[^\n]*\n\s*الخروج:[^\n]*\n*/,'').trim()}
+function storyBody(s){let t=String(s||'').replace(/^\s*الدخول:[^\n]*\n\s*الخروج:[^\n]*\n*/,'');let p;do{p=t;t=t.replace(/\n*(الاسم:[^\n]*|رقم الجوال:[^\n]*|خرج[^\n]* بدون (ترك )?بيانات\.?)\s*$/,'')}while(t!==p);return t.trim()}
+function storyTail(v){return v.phone?'الاسم: '+(v.name||'—')+'\nرقم الجوال: '+v.phone:'خرج بدون بيانات'}
 function timesHead(v){return 'الدخول: '+(t12(v.in)||'—')+'\nالخروج: '+(v.out?t12(v.out):'—')}
-function withTimes(v){if(v&&v.story)v.story=timesHead(v)+'\n\n'+storyBody(v.story)}
+function withTimes(v){if(v&&v.story)v.story=timesHead(v)+'\n\n'+storyBody(v.story)+'\n\n'+storyTail(v)}
 function waBlock(v,i){
-  return [(i?'قصة '+i+':':''),timesHead(v),'',storyBody(v.story||localStory(v)),'','الاسم: '+(v.name||'—'),'رقم الجوال: '+(v.phone||'—')].join('\n').replace(/^\n/,'')}
+  return [(i?'قصة '+i+':':''),timesHead(v),'',storyBody(v.story||localStory(v)),'',storyTail(v)].join('\n').replace(/^\n/,'')}
 async function makeStory(v,quiet){if(!v)return;
   if(!quiet&&v.story&&!v._auto&&!confirm('فيه قصة مكتوبة. أكتب وحدة جديدة مكانها؟'))return;
   if(localStorage.getItem(KKEY))await aiStory(v);else{v.story=localStory(v);save();if(cur===v)fill();if(!quiet)toast('✨ انكتبت القصة',2000)}
   v._auto=1;save()}
 $('mkStory').onclick=()=>makeStory(cur);
-['fIn','fOut'].forEach(id=>$(id).addEventListener('change',()=>{if(cur&&cur.story){withTimes(cur);$('fStory').value=cur.story;save()}}));
+['fIn','fOut','fName','fPhone'].forEach(id=>$(id).addEventListener('change',()=>{if(cur&&cur.story){withTimes(cur);$('fStory').value=cur.story;save()}}));
 $('fStory').addEventListener('input',()=>{if(cur){delete cur._auto;save()}});
 const WKEY='fv-wa';
 function waNum(){let n=(localStorage.getItem(WKEY)||'').replace(/\D/g,'');if(n.startsWith('00'))n=n.slice(2);if(n.startsWith('0'))n='966'+n.slice(1);if(n.length===9&&n.startsWith('5'))n='966'+n;return n}
