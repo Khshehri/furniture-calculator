@@ -129,7 +129,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
   <div id="doneBox"></div>
 </div>
 
-<div class="recfloat" id="recFloat"><span class="dot" id="fDot"></span><span class="grow" id="fTxt"></span><button class="btn" id="fPause">⏸</button><button class="btn" id="fOpen">فتح</button></div>
+<div class="recfloat" id="recFloat" hidden><span class="dot" id="fDot"></span><span class="grow" id="fTxt"></span><button class="btn" id="fPause">⏸</button><button class="btn" id="fOpen">فتح</button></div>
 <div class="foot">
   <button class="btn g" id="copyBtn">📋 نسخ قصص اليوم</button>
   <button class="btn" id="moreBtn">📤 مشاركة / المزيد</button>
@@ -150,7 +150,8 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
       </div>
     </div>
 
-    <div class="sec">
+    <!-- recording turned off for now (Mohammed, 2026-12-14); remove hidden to bring it back -->
+    <div class="sec" id="recSec" hidden>
       <label class="h">🎙 تسجيل الحوار مع العميل</label>
       <button class="mic" id="recBtn">🎙 ابدأ تسجيل الحوار</button>
       <div class="rctl" id="recCtl" hidden><button class="btn pz" id="pauseBtn">⏸ إيقاف مؤقت</button><button class="btn" id="stopBtn">⏹ إنهاء</button></div>
@@ -182,7 +183,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
 
     <div class="sec">
       <label class="h">📖 القصة</label>
-      <textarea id="fStory" style="min-height:110px" placeholder="تنكتب تلقائيًا من الحوار، مثل: تم الترحيب بالعميل وعرض المساعدة عليه، ثم..."></textarea>
+      <textarea id="fStory" style="min-height:110px" placeholder="مثال: تم الترحيب بالعميل وعرض المساعدة عليه، ثم..."></textarea>
     </div>
 
     <div class="sec">
