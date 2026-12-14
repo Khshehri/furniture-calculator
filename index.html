@@ -66,16 +66,18 @@ main{display:grid;gap:18px;padding:18px 16px 120px}
  header>.wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
  header .top{display:contents}header h1{order:0}#curM{order:1;margin:0}header .top>div{order:2;margin-inline-start:auto}header .logos{order:3}
  .curm{gap:8px}.curm img{width:56px;height:38px;border-radius:7px}.curm b{font-size:17px}.curm small{display:none}.curm .hbtn{padding:6px 12px;min-height:40px}
- #planBox{position:static;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);grid-template-areas:"ph" "tl" "ovw" "plan";overflow:hidden;min-height:0;height:100%;padding:12px}
+ #planBox{position:static;display:grid;grid-template-columns:minmax(0,1fr) 96px;grid-template-rows:auto auto auto auto minmax(0,1fr);grid-template-areas:"ph ph" "ovw ovw" "plan tl" "plan sel" "plan clr";column-gap:8px;overflow:hidden;min-height:0;height:100%;padding:12px}
  #planBox .ph{grid-area:ph;margin-bottom:8px}#ovw{grid-area:ovw}
  #plan{grid-area:plan;width:100%;height:100%;min-height:0}
+ #selbar{grid-area:sel;flex-direction:column;align-items:stretch;margin:0;gap:8px}#selbar .t{flex:none;font-size:14px;line-height:1.4}#selbar .b{padding:0 8px}
+ #planBox .btns{grid-area:clr;align-self:end;margin:0}#planBox .btns .b{width:100%;padding:0 8px}
  #sz{display:none}#planBox .hint{display:none}
- #ptools{grid-area:tl;margin:0 0 8px}#ptools .b{min-height:36px;font-size:13px;border-radius:9px;padding:0 10px}.pc0{width:26px;height:26px}.pud .b{font-size:18px;min-width:40px}
+ #ptools{grid-area:tl;flex-direction:column;align-items:stretch;margin:0 0 8px;gap:6px}#ptools>.b,#ptools .pud{width:100%}#ptools .b{min-height:34px;font-size:12px;border-radius:9px;padding:0 4px}.pcols{justify-content:space-between}.pc0{width:26px;height:26px}.pud .b{flex:1;font-size:18px}
+ #selbar .b,#planBox .btns .b{min-height:34px;font-size:12px;border-radius:9px;padding:0 4px}#selbar .t{font-size:12px}#selbar{gap:6px}
  .zm .b{min-height:34px;min-width:0;font-size:12px;padding:0 10px}#planBox .ph h2{font-size:16px}.room{font-size:12px}.room input{min-height:34px;width:64px;font-size:14px}
 }
 @media(min-width:900px) and (max-width:1279px){.logos img{height:22px}.logos i{height:22px}header .hbtn{padding:6px 9px;font-size:13px}}
 @media(max-width:899px){
- .tsep{display:none}
  header{padding:10px 12px 10px}header .top{flex-wrap:wrap;gap:8px}h1{font-size:19px;white-space:nowrap;flex:none}h1 small{display:none}.logos{order:-1;width:100%;justify-content:center}.logos img{height:28px}
  header .top>div:not(.logos){order:3;width:100%}.gg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gc b{font-size:17px}#gq{width:100%}
  header .top>div{overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;min-width:0;flex:1 1 auto}header .top>div::-webkit-scrollbar{display:none}
@@ -123,7 +125,6 @@ input[type=number],input[type=text],input[type=tel],input[type=search],select,te
 .seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 .f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .f2 label{font-size:13px;color:var(--mut);display:grid;gap:4px}
-body.pfull #planBox #selbar{z-index:3;margin:8px;min-height:0;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.15);padding:6px 8px;gap:6px;max-width:calc(100% - 16px)}body.pfull #planBox #selbar:empty{display:none}body.pfull #selbar .t{flex:none;font-size:14px}body.pfull #selbar .b{min-height:36px;font-size:13px;padding:0 12px;border-radius:9px}
 #pclose{display:none}body.pfull #pclose{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;font-size:15px;font-weight:800;margin-inline-end:10px;flex:none}
 body.booting #calc,body.booting #bar{visibility:hidden}body.booting::after{content:"جاري التحميل...";position:fixed;top:45%;left:0;right:0;text-align:center;color:var(--mut);font-size:16px}
 body:not(.admin) .gc.add{display:none!important}
@@ -170,16 +171,13 @@ body.pfull #planBox .ph h2{margin-inline-end:auto}body.pfull #planBox .ph{justif
 #plan.inking,#plan.inking .pc{touch-action:none;cursor:crosshair}
 .ink path{fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 body.pfull{overflow:hidden}body.pfull #bar{display:none}
-body.pfull #planBox{position:fixed!important;inset:0;z-index:30;border-radius:0;border:0;margin:0;height:100vh;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);grid-template-areas:"ph" "tl" "ovw" "plan";padding:10px;overflow:hidden}
+body.pfull #planBox{position:fixed!important;inset:0;z-index:30;border-radius:0;border:0;margin:0;height:100vh;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) 96px;grid-template-rows:auto auto auto auto minmax(0,1fr);grid-template-areas:"ph ph" "ovw ovw" "plan tl" "plan sel" "plan clr";column-gap:8px;padding:10px;overflow:hidden}
 body.pfull #planBox .ph{grid-area:ph;margin-bottom:8px}body.pfull #ovw{grid-area:ovw}body.pfull #plan{grid-area:plan;min-height:0}
-body.pfull #ptools{grid-area:tl;margin:0 0 8px}
+body.pfull #ptools,body.pfull #selbar{flex-direction:column;align-items:stretch;margin:0;gap:6px}body.pfull #ptools{grid-area:tl;margin-bottom:8px}body.pfull #selbar{grid-area:sel}
+body.pfull #planBox .btns{grid-area:clr;align-self:end;margin:0}body.pfull #planBox .btns .b{width:100%}
 body.pfull #sz,body.pfull #planBox .hint{display:none}
-body.pfull #ptools .b{min-height:36px;font-size:13px;border-radius:9px;padding:0 10px}body.pfull .pc0{width:26px;height:26px}body.pfull .pud .b{font-size:18px;min-width:40px}
-.tsep{width:1px;align-self:stretch;background:var(--line);margin:2px 2px}
-body.pfull #selbar{grid-area:plan}
-@media(min-width:900px){#planBox #selbar{grid-area:plan}}
-#planBox #selbar{align-self:start;justify-self:start}
-@media(min-width:900px){#planBox #selbar,body.pfull #planBox #selbar{z-index:3;margin:8px;min-height:0;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.15);padding:6px 8px;gap:6px;flex-wrap:nowrap}#planBox #selbar:empty{display:none}#selbar .t{flex:none;font-size:14px}#selbar .b{min-height:36px;font-size:13px;padding:0 12px;border-radius:9px}}
+body.pfull #selbar .b,body.pfull #planBox .btns .b,body.pfull #ptools .b{min-height:34px;font-size:12px;border-radius:9px;padding:0 4px}body.pfull #selbar .t{font-size:12px}
+body.pfull #ptools>.b{width:100%}body.pfull .pcols{justify-content:space-between}body.pfull .pc0{width:26px;height:26px}body.pfull .pud .b{flex:1;font-size:18px}
 #bar{position:fixed;inset-inline:0;bottom:0;background:var(--band);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:5}
 #bar .wrap{display:flex;align-items:center;gap:10px;justify-content:space-between}
 #bar .v{font-size:22px;font-weight:800}
@@ -246,9 +244,10 @@ textarea{width:100%;min-height:110px;font-size:13px;direction:ltr}
  </div>
  <section class="box" id="planBox">
   <div class="ph"><button class="b dk" id="pclose">→ رجوع</button><h2>المخطط (منظر من الأعلى)</h2><div class="cntw"><button class="b" id="pcnt">القطع ▾</button><div id="cntPop" hidden></div></div>
-      <div class="room">الغرفة <input type="number" id="rw" inputmode="numeric" aria-label="عرض الغرفة"> × <input type="number" id="rd" inputmode="numeric" aria-label="طول الغرفة"> سم</div></div>
+   <div class="zm"><button class="b" id="zfit">ملء</button></div>
+   <div class="room">الغرفة <input type="number" id="rw" inputmode="numeric" aria-label="عرض الغرفة"> × <input type="number" id="rd" inputmode="numeric" aria-label="طول الغرفة"> سم</div></div>
   <svg id="plan" xmlns="http://www.w3.org/2000/svg"></svg>
-  <div id="sz" style="font-weight:800;font-size:17px;margin-top:10px"></div><div id="ovw"></div><div id="ptools"><button class="b" id="pfull">⛶ تكبير</button><button class="b dk" id="zfit" title="يرجّع المخطط لحجمه الطبيعي بعد التكبير بالأصابع" style="display:none">↺ رجوع للحجم الطبيعي</button><i class="tsep"></i><button class="b" id="pen">✏️ قلم</button><div class="pcols"><button class="pc0 on" data-ink="#111111" style="background:#111111" aria-label="أسود"></button><button class="pc0" data-ink="#F26B21" style="background:#F26B21" aria-label="برتقالي"></button><button class="pc0" data-ink="#1E6FD9" style="background:#1E6FD9" aria-label="أزرق"></button></div><div class="pud"><button class="b" id="pundo" aria-label="رجوع">↶</button><button class="b" id="predo" aria-label="عكس الرجوع">↷</button></div><button class="b rd" id="inkClr">مسح الرسم</button><i class="tsep"></i><button class="b rd" id="clearPlan">مسح المخطط كامل</button></div><div class="selbar" id="selbar"></div>
+  <div id="sz" style="font-weight:800;font-size:17px;margin-top:10px"></div><div id="ovw"></div><div id="ptools"><button class="b" id="pfull">⛶ تكبير</button><button class="b" id="pen">✏️ قلم</button><div class="pcols"><button class="pc0 on" data-ink="#111111" style="background:#111111" aria-label="أسود"></button><button class="pc0" data-ink="#F26B21" style="background:#F26B21" aria-label="برتقالي"></button><button class="pc0" data-ink="#1E6FD9" style="background:#1E6FD9" aria-label="أزرق"></button></div><div class="pud"><button class="b" id="pundo" aria-label="رجوع">↶</button><button class="b" id="predo" aria-label="عكس الرجوع">↷</button></div><button class="b rd" id="inkClr">مسح الرسم</button></div><div class="selbar" id="selbar"></div><div class="btns"><button class="b rd" id="clearPlan">مسح المخطط كامل</button></div>
   <p class="hint">اسحبي القطعة لتحريكها، وتلتصق تلقائيًا بالقطع المجاورة. اضغطي على قطعة لتدويرها أو حذفها. الأرقام في المخطط هي أرقام القطع في القائمة، والمقاسات بالسنتيمتر.</p>
  </section>
 </main>
@@ -557,7 +556,6 @@ function setVB(){svg.setAttribute('viewBox',`${VB[0]+VX} ${VB[1]+VY} ${VB[2]} ${
 function zoom(f){VZ=Math.min(5,Math.max(1,VZ*f));if(VZ===1){VX=0;VY=0}renderPlan()}
 function renderPlan(){
  if(!S)return;
- {const z=$('#zfit');if(z)z.style.display=(Math.abs(VZ-1)<.01&&Math.abs(VX)<1&&Math.abs(VY)<1)?'none':''}
  const pm=PM(),its=S.quote.items.filter(i=>pm.has(i.pid));
  let W=+S.set.rw||400,H=+S.set.rd||300;
  its.forEach(it=>{const[w,h]=bb(it,pm.get(it.pid).p);W=Math.max(W,it.x+w);H=Math.max(H,it.y+h)});
