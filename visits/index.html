@@ -255,6 +255,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
     <input class="inp" id="eIn" type="password" dir="ltr" placeholder="sk_..." autocomplete="off">
     <button class="btn" id="kSave">حفظ المفاتيح</button></div>
   <button class="btn" id="mClose">إغلاق</button>
+  <div class="hint" style="text-align:center">نسخة الأداة: 14 ديسمبر · 7:35 م</div>
 </div></div>
 
 <div class="lb" id="lb"><img id="lbImg" alt=""></div>
@@ -355,7 +356,7 @@ const FIELDS={fIn:'in',fOut:'out',fWho:'who',fInterest:'interest',fCodes:'codes'
 Object.entries(FIELDS).forEach(([id,f])=>{$(id).addEventListener('input',()=>{if(!cur)return;cur[f]=$(id).value;if(['who','outcome','obstacle','cat','source'].includes(f))syncChips();save()})});
 function fill(){Object.entries(FIELDS).forEach(([id,f])=>$(id).value=cur[f]||'');syncChips();renderPhotos();
   $('edTitle').textContent='زيارة '+t12(cur.in)+' · '+dayName(cur.date);$('edOut').style.display=cur.out?'none':'';recUi();renderAudio()}
-function openEd(id,focusOutcome){cur=V.find(v=>v.id===id);if(!cur)return;allChips();fill();$('catGrid').hidden=true;$('ed').classList.add('on');$('ed').scrollTop=0;
+function openEd(id,focusOutcome){cur=V.find(v=>v.id===id);if(!cur)return;if(cur.story&&cur._auto&&!localStorage.getItem(KKEY)){cur.story=localStory(cur);save()}allChips();fill();$('catGrid').hidden=true;$('ed').classList.add('on');$('ed').scrollTop=0;
   history.pushState({ed:1},'');if(focusOutcome)setTimeout(()=>$('cOut').scrollIntoView({block:'center'}),150)}
 function closeEd(){$('ed').classList.remove('on');cur=null;render();recUi()}
 $('edClose').onclick=()=>history.back();
@@ -620,7 +621,7 @@ function localStory(v){
 }
 // the message she gets on WhatsApp: times, story, then name/phone (next step stays in the app only)
 function waBlock(v,i){
-  return [(i?'قصة '+i+':\n':''),'الدخول: '+(t12(v.in)||'—'),'الخروج: '+(v.out?t12(v.out):'—'),'',(v.story||localStory(v)).trim(),'','الاسم: '+(v.name||'—'),'رقم الجوال: '+(v.phone||'—')].join('\n').replace(/^\n/,'')}
+  return [(i?'قصة '+i+':':''),'الدخول: '+(t12(v.in)||'—'),'الخروج: '+(v.out?t12(v.out):'—'),'',(v.story||localStory(v)).trim(),'','الاسم: '+(v.name||'—'),'رقم الجوال: '+(v.phone||'—')].join('\n').replace(/^\n/,'')}
 async function makeStory(v,quiet){if(!v)return;
   if(!quiet&&v.story&&!v._auto&&!confirm('فيه قصة مكتوبة. أكتب وحدة جديدة مكانها؟'))return;
   if(localStorage.getItem(KKEY))await aiStory(v);else{v.story=localStory(v);save();if(cur===v)fill();if(!quiet)toast('✨ انكتبت القصة',2000)}
@@ -646,7 +647,8 @@ $('mWa').onclick=async()=>{const list=dayVisits(day);if(!list.length){toast('م�
 function stories(ds){
   const list=dayVisits(ds);if(!list.length)return'';
   const L=['قصص '+dayName(ds)+' '+ds+' ('+list.length+' زيارة)',''];
-  list.forEach((v,i)=>{L.push(storyBlock(v,i+1));L.push('')});
+  const nokey=!localStorage.getItem(KKEY);
+  list.forEach((v,i)=>{if(!v.story||(v._auto&&nokey)){v.story=localStory(v);v._auto=1}L.push(waBlock(v,i+1)+(v.next?'\nالخطوة الجاية: '+v.next:'')+(v.transcript&&!v.story?'\nنص الحوار (رتّبه كقصة): '+v.transcript:''));L.push('')});save();
   return L.join('\n').trim();
 }
 async function copyTxt(s){try{await navigator.clipboard.writeText(s);return true}catch(e){const ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();return ok}}
@@ -671,7 +673,8 @@ $('restoreIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if
 
 allChips();
 render();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&recState==='off'&&!$('ed').classList.contains('on')&&!sessionStorage.getItem('fv-rl')){sessionStorage.setItem('fv-rl','1');location.reload()}})}
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 </script>
 </body>
