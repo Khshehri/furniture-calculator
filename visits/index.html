@@ -103,6 +103,14 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
 .lb{position:fixed;inset:0;background:#000;z-index:40;display:none;align-items:center;justify-content:center}
 .lb.on{display:flex}
 .lb img{max-width:100%;max-height:100%}
+.tapov{position:fixed;inset:0;background:#000;z-index:45;display:none;flex-direction:column}
+.tapov.on{display:flex}
+.tbar{display:flex;align-items:center;gap:8px;padding:12px;background:#2E2F30;color:#fff;font-weight:800;font-size:17px}
+.tbar span{flex:1}
+.tbar .btn{color:#2E2F30}
+.twrap{flex:1;overflow:auto;position:relative}
+.twrap img{width:100%;display:block}
+.tdot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:3px solid #F26B21;border-radius:50%;pointer-events:none;animation:pl 1s infinite}
 </style>
 </head>
 <body>
@@ -191,6 +199,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
     <div class="sec">
       <label class="h">🏷 الأكواد</label>
       <input class="inp" id="fCodes" placeholder="W20170 ، W43670" dir="ltr" autocapitalize="characters">
+      <div class="hint">بعد ما تصوّرين، اضغطي على كود الموديل في الصورة وينضاف لحاله. أو اضغطي مطوّل على الخانة واختاري «مسح النص» من الآيفون.</div>
       <div class="cam mt">
         <button class="btn" id="camBtn">📷 صوّري التسعيرة / المنتج</button>
         <button class="btn" id="pickBtn">🔎 من الكتالوج</button>
@@ -255,10 +264,11 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
     <input class="inp" id="eIn" type="password" dir="ltr" placeholder="sk_..." autocomplete="off">
     <button class="btn" id="kSave">حفظ المفاتيح</button></div>
   <button class="btn" id="mClose">إغلاق</button>
-  <div class="hint" style="text-align:center">نسخة الأداة: 14 ديسمبر · 7:35 م</div>
+  <div class="hint" style="text-align:center">نسخة الأداة: 14 ديسمبر · 8:15 م</div>
 </div></div>
 
 <div class="lb" id="lb"><img id="lbImg" alt=""></div>
+<div class="tapov" id="tapOv"><div class="tbar"><span id="tapMsg"></span><button class="btn" id="tapSkip">تخطي</button></div><div class="twrap"><img id="tapImg" alt=""><span class="tdot" id="tapDot" hidden></span></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -340,17 +350,19 @@ $('dPrev').onclick=()=>shiftDay(-1);$('dNext').onclick=()=>{if(day<today())shift
 
 /* ---------- editor ---------- */
 const CHIPDEF={cWho:[WHO,'who','fWho'],cCat:[CATS,'cat','fCat'],cSrc:[SRCS,'source','fSource'],cOut:[OUTS,'outcome','fOutcome'],cObs:[OBS,'obstacle','fObstacle']};
-function learned(field,defs){const c={};V.forEach(v=>{const x=(v[field]||'').trim();if(x&&x.length<=40&&!defs.includes(x))c[x]=(c[x]||0)+1});
+function learned(field,defs){const c={};V.forEach(v=>parts(v[field]).forEach(x=>{if(x.length<=40&&!defs.includes(x))c[x]=(c[x]||0)+1}));
   return Object.keys(c).filter(k=>c[k]>=2).sort((a,b)=>c[b]-c[a])}
 function allChips(){Object.entries(CHIPDEF).forEach(([box,[defs,field,input]])=>chips(box,defs.concat(learned(field,defs)),field,input))}
+function parts(x){return (x||'').split(/\s*[،,]\s*/).map(t=>t.trim()).filter(Boolean)}
 function chips(box,opts,field,input,multi){
   const el=$(box);el.innerHTML=opts.map(o=>'<button class="chip" data-v="'+esc(o)+'">'+esc(o)+'</button>').join('');
   el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const val=b.dataset.v;
-    cur[field]=cur[field]===val?'':val;if(input)$(input).value=cur[field];syncChips();save()};
+    const L=parts(cur[field]);const i=L.indexOf(val);if(i>=0)L.splice(i,1);else L.push(val);
+    cur[field]=L.join('، ');if(input)$(input).value=cur[field];syncChips();save()};
 }
 function syncChips(){
   [['cWho','who'],['cCat','cat'],['cSrc','source'],['cOut','outcome'],['cObs','obstacle']].forEach(([b,f])=>{
-    $(b).querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.v===cur[f]))});
+    const L=parts(cur[f]);$(b).querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',L.includes(c.dataset.v)))});
 }
 const FIELDS={fIn:'in',fOut:'out',fWho:'who',fInterest:'interest',fCodes:'codes',fName:'name',fPhone:'phone',fOutcome:'outcome',fCat:'cat',fSource:'source',fObstacle:'obstacle',fNext:'next',fStory:'story',fTranscript:'transcript'};
 Object.entries(FIELDS).forEach(([id,f])=>{$(id).addEventListener('input',()=>{if(!cur)return;cur[f]=$(id).value;if(['who','outcome','obstacle','cat','source'].includes(f))syncChips();save()})});
@@ -370,7 +382,7 @@ $('camBtn').onclick=()=>$('camIn').click();
 $('galLink').onclick=e=>{e.preventDefault();$('galIn').click()};
 async function addFiles(files){const v=cur;for(const f of files){const b=await shrink(f);const k=v.id+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);await phPut(k,b);(v.photos=v.photos||[]).push(k);
     const n=v.photos.length;(v.photoTs=v.photoTs||{})[n]=Date.now();if(recId===v.id&&recState!=='off'){(v.photoAt=v.photoAt||{})[n]=Math.round(recSecs())}
-    readCode(v,b,n)}
+    readCode(v,b,n,f)}
   save();if(cur===v)renderPhotos();toast('📷 انحفظت الصورة')}
 function b64(blob){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(blob)})}
 async function claude(body){const key=localStorage.getItem(KKEY);if(!key)return null;
@@ -380,21 +392,39 @@ async function claude(body){const key=localStorage.getItem(KKEY);if(!key)return 
 // read the product code from a price-tag photo right away and add it
 let ocrW=null;
 function loadScript(src){return new Promise((r,j)=>{const e=document.createElement('script');e.src=src;e.onload=r;e.onerror=j;document.head.appendChild(e)})}
-async function ocrCodes(blob){
+async function ocrText(canvas,psm){
   if(!window.Tesseract)await loadScript('vendor/ocr/tesseract.min.js');
-  if(!ocrW)ocrW=await Tesseract.createWorker('eng',1,{workerPath:new URL('vendor/ocr/worker.min.js',location.href).href,corePath:new URL('vendor/ocr/',location.href).href,langPath:new URL('vendor/ocr',location.href).href,gzip:true});
-  const {data}=await ocrW.recognize(blob);const t=(data.text||'').toUpperCase().replace(/[O](?=\d)/g,'0');
-  const out=[];
-  (t.match(/\b[A-Z]{1,3}[\s-]?\d{4,8}(?:[-\s]?\d{2,3})?[A-Z0-9]*\b/g)||[]).forEach(c=>{c=c.replace(/\s/g,'');if(!/^(SAR|SR|RS|VAT)/.test(c))out.push(c)});
-  (t.match(/\b\d{5,7}\b/g)||[]).forEach(n=>{const hit=catalog.find(m=>m.code.replace(/\D/g,'')===n);if(hit)out.push(hit.code.toUpperCase());else{const pc=catalog.find(m=>m.skus.some(s=>s.replace(/\D/g,'')===n));if(pc)out.push(pc.skus.find(s=>s.replace(/\D/g,'')===n).toUpperCase())}});
-  return [...new Set(out)]}
-async function readCodeOCR(v,blob,n){try{toast('🔎 أقرأ الكود من الصورة...',2500);const codes=await ocrCodes(blob);
-    v.photoCodes=v.photoCodes||{};v.photoCodes[n]=codes.join(' ');
-    const have=codesOf(v.codes);const add=codes.filter(c=>!have.includes(c));
-    if(add.length){v.codes=have.concat(add).join(' ، ');if(cur===v)$('fCodes').value=v.codes;toast('🏷 من الصورة '+n+': '+add.join('، '),3000);if(navigator.vibrate)navigator.vibrate(25)}
-    else toast('ما لقيت كود واضح في الصورة، اكتبيه أو صوّري أقرب',3500);
-    save();render()}catch(e){toast('ما قدرت أقرأ الصورة',3000)}}
-async function readCode(v,blob,n){if(!localStorage.getItem(KKEY))return readCodeOCR(v,blob,n);
+  if(!ocrW){ocrW=await Tesseract.createWorker('eng',1,{workerPath:new URL('vendor/ocr/worker.min.js',location.href).href,corePath:new URL('vendor/ocr/',location.href).href,langPath:new URL('vendor/ocr',location.href).href,gzip:true});await ocrW.setParameters({tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',tessedit_pageseg_mode:'11'})}
+  await ocrW.setParameters({tessedit_pageseg_mode:psm||'11'});const {data}=await ocrW.recognize(canvas);return (data.text||'').toUpperCase()}
+// model code only (96440, U6133G, W20170), not LI- numbers, 7-digit SKUs or prices
+function modelCands(t){t=' '+t.replace(/LI[\s-]*\d+/g,' ')+' ';const c=[];
+  (t.match(/\d{7}/g)||[]).forEach(x=>c.push({c:x.slice(0,5),p:2}));
+  (t.match(/[A-Z]\d{7}/g)||[]).forEach(x=>c.push({c:x.slice(0,6),p:2}));
+  (t.match(/(?<=\s)[A-Z]\d{4}[A-Z](?=\s)|(?<=\s)[A-Z]{1,2}\d{5}(?=\s)/g)||[]).forEach(x=>c.push({c:x,p:3}));
+  (t.match(/(?<![\d,.])\d{5}(?![\d,.])/g)||[]).forEach(x=>c.push({c:x,p:1}));
+  c.forEach(x=>{if(catalog.some(m=>m.code.toUpperCase()===x.c||m.code.replace(/\D/g,'')===x.c))x.p+=5});
+  return c}
+function cropAt(bmp,fx,fy,w,h,red){const W=bmp.width,H=bmp.height,bw=W*w,bh=W*h,x=Math.max(0,fx*W-bw/2),y=Math.max(0,fy*H-bh/2);
+  const sc=Math.max(1,900/bw),cv=document.createElement('canvas');cv.width=Math.round(bw*sc);cv.height=Math.round(bh*sc);const ctx=cv.getContext('2d');
+  ctx.drawImage(bmp,x,y,bw,bh,0,0,cv.width,cv.height);const id=ctx.getImageData(0,0,cv.width,cv.height),d=id.data;let lo=255,hi=0;
+  for(let i=0;i<d.length;i+=4){const g=red?d[i]:(d[i]*.3+d[i+1]*.59+d[i+2]*.11);d[i]=g;if(g<lo)lo=g;if(g>hi)hi=g}
+  const r=255/Math.max(1,hi-lo);for(let i=0;i<d.length;i+=4){const g=(d[i]-lo)*r;d[i]=d[i+1]=d[i+2]=g}ctx.putImageData(id,0,0);return cv}
+// she taps the code on the photo; we read only that spot (works far better than the whole photo)
+function tapCode(v,file,n){return new Promise(res=>{const ov=$('tapOv'),img=$('tapImg');const u=URL.createObjectURL(file);img.src=u;ov.classList.add('on');$('tapMsg').textContent='اضغطي على الكود في الصورة 👆';
+  const done=c=>{ov.classList.remove('on');img.onclick=null;URL.revokeObjectURL(u);res(c)};
+  $('tapSkip').onclick=()=>done('');
+  img.onclick=async e=>{const r=img.getBoundingClientRect();const fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;
+    $('tapMsg').textContent='⏳ أقرأ الكود...';const dot=$('tapDot');dot.style.left=(e.clientX-r.left)+'px';dot.style.top=(e.clientY-r.top+img.offsetTop)+'px';dot.hidden=false;
+    try{const bmp=await createImageBitmap(file);let best='';
+      const score={};for(const [w,h,red] of [[0.3,0.12],[0.24,0.1],[0.18,0.07],[0.12,0.05],[0.1,0.04],[0.24,0.1,1],[0.12,0.05,1]])for(const psm of ['11','6']){modelCands(await ocrText(cropAt(bmp,fx,fy,w,h,red),psm)).forEach(x=>score[x.c]=(score[x.c]||0)+x.p+2)}
+      best=Object.keys(score).sort((a,b)=>score[b]-score[a])[0]||'';
+      dot.hidden=true;if(best){done(best)}else{$('tapMsg').textContent='ما قدرت أقرأه، اضغطي على الكود بالضبط مرة ثانية أو «تخطي»'}}
+    catch(_){dot.hidden=true;$('tapMsg').textContent='صار خطأ، جربي مرة ثانية أو «تخطي»'}}})}
+async function readCodeOCR(v,blob,n,file){const c=await tapCode(v,file||blob,n);if(!c)return;
+  v.photoCodes=v.photoCodes||{};v.photoCodes[n]=c;const have=codesOf(v.codes);
+  if(!have.includes(c)){v.codes=have.concat([c]).join(' ، ');if(cur===v)$('fCodes').value=v.codes;toast('🏷 انضاف الكود '+c+' (تقدرين تعدلينه)',3000);if(navigator.vibrate)navigator.vibrate(25)}
+  save();render()}
+async function readCode(v,blob,n,file){if(!localStorage.getItem(KKEY))return readCodeOCR(v,blob,n,file);
   try{const o=await claude({max_tokens:1000,output_config:{effort:'low',format:{type:'json_schema',schema:{type:'object',properties:{codes:{type:'array',items:{type:'string'}}},required:['codes'],additionalProperties:false}}},
       messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:await b64(blob)}},{type:'text',text:'هذي صورة تسعيرة أو منتج في معرض أثاث آشلي. استخرج كود/أكواد المنتج المكتوبة (مثل W20170 أو W2007055 أو LI-0008752). إذا ما فيه كود واضح رجّع قائمة فاضية.'+(catalog.length?' أكواد الكتالوج للمطابقة: '+catalog.map(m=>m.code).join(' '):'')}]}]});
     const have=codesOf(v.codes);const add=(o.codes||[]).map(c=>c.replace(/\s/g,'').toUpperCase()).filter(c=>c&&!have.includes(c));
@@ -600,22 +630,27 @@ function smartFill(raw,appendInterest){
 /* ---------- export ---------- */
 // story written on the device from the chosen options and typed notes (no key needed)
 function localStory(v){
-  const who=(v.who||'عميل').trim();const fem=/^عميلة|^زبونة/.test(who);const pl=/مع|عائلة/.test(who);
+  const who=parts(v.who).join(' و')||'عميل';const fem=/^عميلة|^زبونة/.test(who);const pl=/مع|عائلة/.test(who)||parts(v.who).length>1;
   const g=(m,f,p)=>pl?p:fem?f:m;
   const subj=pl?(/عائلة/.test(who)&&!/مع/.test(who)?'العائلة':'العملاء'):fem?'العميلة':'العميل';
   const S=[];
   const hf=/^عميلة|^زبونة|^عائلة/.test(who);S.push('دخل'+(hf?'ت':'')+' '+who+'، وتم الترحيب '+g('به','بها','بهم')+' وعرض المساعدة '+g('عليه','عليها','عليهم')+(/رفض المساعدة/.test(v.outcome||'')?'، لكن'+g('ه رفض المساعدة وفضّل يتجول لوحده','ها رفضت المساعدة وفضّلت تتجول لوحدها','هم رفضوا المساعدة وفضّلوا يتجولون لوحدهم'):'')+'.');
-  const want=[v.interest&&v.interest.trim(),v.cat&&!(v.interest||'').includes(v.cat)?'قسم '+v.cat:''].filter(Boolean);
+  const want=[v.interest&&v.interest.trim(),v.cat?(()=>{const c=parts(v.cat).filter(x=>!(v.interest||'').includes(x));return c.length?(c.length>1?'أقسام ':'قسم ')+c.join(' و'):''})():''].filter(Boolean);
   if(want.length)S.push(g('كان مهتمًا','كانت مهتمة','كانوا مهتمين')+' ب'+want.join(' في ')+'.');
   if(v.codes)S.push(subj+' '+g('مهتم','مهتمة','مهتمين')+' بالمنتجات التالية: '+v.codes+'، وتم توضيح المميزات والأسعار.');
   if(v.story&&v.story.trim()&&!v._auto)S.push(v.story.trim().replace(/[.。]?$/,'.'));
-  if(v.source)S.push(v.source==='منافس'?g('جاء','جاءت','جاؤوا')+' بعد زيارة منافس.':g('عرف','عرفت','عرفوا')+' عن المعرض عن طريق '+(v.source==='اللافتة'?'لافتة المعرض':v.source)+'.');
-  const o=(v.outcome||'').trim().replace(/رفض المساعدة.*/,'');
+  const src=parts(v.source),oth=src.filter(x=>x!=='منافس').map(x=>x==='اللافتة'?'لافتة المعرض':x);
+  if(src.includes('منافس'))S.push(g('جاء','جاءت','جاؤوا')+' بعد زيارة منافس.');
+  if(oth.length)S.push(g('عرف','عرفت','عرفوا')+' عن المعرض عن طريق '+oth.join(' و')+'.');
+  parts(v.outcome).filter(o=>!/رفض المساعدة/.test(o)).forEach(o=>{
   if(/تم البيع/.test(o))S.push('وتمت عملية البيع ✅.');
   else if(/لم يعجب|السعر/.test(o))S.push('لم '+g('يعجبه','يعجبها','يعجبهم')+' السعر.');
   else if(/يفكر|ترجع|يرجع/.test(o))S.push(g('سيفكر ويرجع','ستفكر وترجع','سيفكرون ويرجعون')+'.');
-  else if(o)S.push('النتيجة: '+o+'.');
-  if(v.obstacle)S.push('العائق: '+v.obstacle+'.');
+  else if(/مهتم - متابعة/.test(o))S.push(g('مهتم وبتتم متابعته','مهتمة وبتتم متابعتها','مهتمين وبتتم متابعتهم')+'.');
+  else if(/اطلع على الخيارات/.test(o))S.push(g('اطلع على الخيارات','اطلعت على الخيارات','اطلعوا على الخيارات')+'.');
+  else if(/خرج بدون بيانات/.test(o)){}
+  else S.push(o+'.')});
+  if(v.obstacle)S.push((parts(v.obstacle).length>1?'العوائق: ':'العائق: ')+parts(v.obstacle).join(' و')+'.');
   if(v.out&&!v.phone&&!v.name)S.push('خرج'+g('','ت','وا')+' بدون ترك بيانات.');
   return S.join(' ').replace(/\.\./g,'.');
 }
