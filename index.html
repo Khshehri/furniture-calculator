@@ -299,7 +299,7 @@ textarea{width:100%;min-height:110px;font-size:13px;direction:ltr}
   <section class="box" style="margin-top:18px"><h2>قواعد العرض والإعدادات</h2><p class="hint" style="margin:-6px 0 10px">كل قواعد الحساب في مكان واحد هنا. الخصم الإضافي يُكتب لكل عرض في صفحة الحاسبة، وبدون حد أعلى.</p>
    <div class="f2">
     <label>اسم المعرض في الرسالة<input type="text" id="sStore"></label>
-    <label>أخصائية المبيعات<input type="text" id="sRep"></label>
+    <label style="grid-column:1/-1">اسم موظف المبيعات<span style="display:flex;gap:6px"><select id="sRepT" style="flex:none;width:auto"><option value="أخصائية">أخصائية</option><option value="أخصائي">أخصائي</option></select><input type="text" id="sRep" style="flex:1;min-width:0"></span></label>
     <label style="grid-column:1/-1">الجملة الترحيبية في الرسالة<input type="text" id="sGreet"></label>
     <label class="adm">الضريبة<select id="sVat"><option value="1">إظهار «الأسعار شاملة الضريبة»</option><option value="0">إخفاء</option></select></label>
     <label class="adm">عرض القسيمة<select id="sOffer"><option value="1">مفعّل</option><option value="0">موقوف</option></select></label>
@@ -437,7 +437,7 @@ function msg(){
  if(S.set.vat!==false)L.push('الأسعار شاملة ضريبة القيمة المضافة');
  if(c.save>0)L.push(`قيمة التوفير: ${fmt(c.save)} ريال`);
  if(c.vouch>0)L.push('',`هدية: قسيمة مجانية بقيمة ${fmt(c.vouch)} ريال (على كل ${fmt(S.set.thr)} ريال قسيمة ${fmt(S.set.val)} ريال)`);
- if((S.set.rep||'').trim())L.push('',`أخصائية المبيعات: ${S.set.rep.trim()}`);
+ if((S.set.rep||'').trim())L.push('',`${S.set.repT||'أخصائية'} المبيعات: ${S.set.rep.trim()}`);
  return L.join('\n');
 }
 function waLink(txt=true){
@@ -546,7 +546,7 @@ function renderTotals(){
  $('#barV').textContent=fmt(c.fin);
  {const n=c.lines.reduce((a,l)=>a+l.q,0);$('#barX').innerHTML=`عدد القطع: <b>${n}</b> · قبل الخصم: <b>${fmt(c.before)}</b> · بعد الخصم: <b>${fmt(c.after)}</b>`}
  $('#prev').textContent=msg();
- $('#repHint').innerHTML=(S.set.rep||'').trim()?'':'<div class="mix" style="margin:8px 0 0">اكتب اسمك في «⚙️ الإعدادات ← أخصائية المبيعات» عشان يظهر في العرض.</div>';
+ $('#repHint').innerHTML=(S.set.rep||'').trim()?'':'<div class="mix" style="margin:8px 0 0">اكتب اسمك في «⚙️ الإعدادات ← اسم موظف المبيعات» عشان يظهر في العرض.</div>';
 }
 const svg=$('#plan');
 let VZ=1,VX=0,VY=0,VB=[0,0,100,100];
@@ -709,7 +709,7 @@ $('#cust').addEventListener('input',e=>{S.quote.cust=e.target.value;save();rende
 $('#phone').addEventListener('input',e=>{S.quote.phone=e.target.value;save();renderTotals()});
 ['rw','rd'].forEach(k=>$('#'+k).addEventListener('input',e=>{const v=+e.target.value;if(v>=50){S.set[k]=v;save();renderPlan()}}));
 function syncInputs(){$('#dv').value=+S.quote.disc.v||'';$('#cust').value=S.quote.cust||'';$('#phone').value=S.quote.phone||'';$('#rw').value=S.set.rw;$('#rd').value=S.set.rd;
- $('#sStore').value=S.set.store;$('#sRep').value=S.set.rep||'';$('#sGreet').value=S.set.greet||'';$('#sOffer').value=S.set.offer?'1':'0';$('#sVat').value=S.set.vat===false?'0':'1';$('#sThr').value=S.set.thr;$('#sVal').value=S.set.val}
+ $('#sStore').value=S.set.store;$('#sRep').value=S.set.rep||'';$('#sRepT').value=S.set.repT||'أخصائية';$('#sGreet').value=S.set.greet||'';$('#sOffer').value=S.set.offer?'1':'0';$('#sVat').value=S.set.vat===false?'0':'1';$('#sThr').value=S.set.thr;$('#sVal').value=S.set.val}
 
 /* ---------- quote image ---------- */
 const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
@@ -765,7 +765,7 @@ async function makeImg(){
  if(c.save>0)R('قيمة التوفير',`${fmt(c.save)} ريال`,28,'#8A6A45','700');
  if(c.vouch>0){x.strokeStyle='#C62828';x.lineWidth=4;x.strokeRect(pad+24,y-14,W-pad*2-48,86);T(`قسيمة مجانية بقيمة ${fmt(c.vouch)} ريال`,W/2,y+42,34,'#C62828','800','center');y+=110}
  y+=30;
- if((S.set.rep||'').trim())T(`أخصائية المبيعات: ${S.set.rep.trim()}`,W-pad,y+20,30,'#58595B','700');
+ if((S.set.rep||'').trim())T(`${S.set.repT||'أخصائية'} المبيعات: ${S.set.rep.trim()}`,W-pad,y+20,30,'#58595B','700');
  const out=document.createElement('canvas');out.width=W;out.height=Math.min(H,y+70);out.getContext('2d').drawImage(cv,0,0);cv.remove();
  const url=out.toDataURL('image/jpeg',.88);$('#qImg').src=url;{const l=waLink(false),a=$('#wa3');if(l)a.setAttribute('href',l);else a.removeAttribute('href');a.textContent=l?'فتح محادثة العميل في واتساب':'مشاركة الصورة في واتساب'}
  const blob=await new Promise(r=>out.toBlob(r,'image/png'));lastBlob=blob;
@@ -855,7 +855,7 @@ $('#sheet').addEventListener('input',e=>{
  const t=e.target,m=S.models.find(x=>x.id===edModel);
  if(t.dataset.mf){m[t.dataset.mf]=t.value;S.ed[m.id+'.'+t.dataset.mf]=1;save();if(t.dataset.mf==='name')$('#edChips').querySelector(`[data-m="${CSS.escape(m.id)}"]`).textContent=t.value;return}
  if(t.dataset.f){const p=m.pieces.find(x=>x.id===t.closest('.pcard').dataset.pid);const f=t.dataset.f;p[f]=['before','after','w','d'].includes(f)?(t.value===''?0:Math.max(0,+t.value||0)):t.value;S.ed[p.id+'.'+f]=1;save();const pw=t.closest('.pcard').querySelector('.warnt');if(pw)pw.textContent=pwarn(p);return}
- const sv={sStore:['store',v=>v],sRep:['rep',v=>v],sGreet:['greet',v=>v],sOffer:['offer',v=>v==='1'],sVat:['vat',v=>v==='1'],sThr:['thr',v=>+v],sVal:['val',v=>+v]}[t.id];
+ const sv={sStore:['store',v=>v],sRep:['rep',v=>v],sRepT:['repT',v=>v],sGreet:['greet',v=>v],sOffer:['offer',v=>v==='1'],sVat:['vat',v=>v==='1'],sThr:['thr',v=>+v],sVal:['val',v=>+v]}[t.id];
  if(sv){S.set[sv[0]]=sv[1](t.value);save()}
 });
 $('#sheet').addEventListener('change',e=>{if(e.target.id==='sOffer'){S.set.offer=e.target.value==='1';save()}if(e.target.id==='sVat'){S.set.vat=e.target.value==='1';save()}});
