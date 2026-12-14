@@ -266,7 +266,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
     <input class="inp" id="eIn" type="password" dir="ltr" placeholder="sk_..." autocomplete="off">
     <button class="btn" id="kSave">حفظ المفاتيح</button></div>
   <button class="btn" id="mClose">إغلاق</button>
-  <div class="hint" style="text-align:center">نسخة الأداة: 14 ديسمبر · 8:45 م</div>
+  <div class="hint" style="text-align:center">نسخة الأداة: 14 ديسمبر · 8:50 م</div>
 </div></div>
 
 <div class="lb" id="lb"><img id="lbImg" alt=""></div>
@@ -368,14 +368,14 @@ function syncChips(){
 }
 const FIELDS={fIn:'in',fOut:'out',fWho:'who',fInterest:'interest',fCodes:'codes',fName:'name',fPhone:'phone',fOutcome:'outcome',fCat:'cat',fSource:'source',fObstacle:'obstacle',fNext:'next',fStory:'story',fTranscript:'transcript'};
 Object.entries(FIELDS).forEach(([id,f])=>{$(id).addEventListener('input',()=>{if(!cur)return;cur[f]=$(id).value;if(['who','outcome','obstacle','cat','source'].includes(f))syncChips();save()})});
-function fill(){Object.entries(FIELDS).forEach(([id,f])=>$(id).value=cur[f]||'');syncChips();renderPhotos();
+function fill(){withTimes(cur);Object.entries(FIELDS).forEach(([id,f])=>$(id).value=cur[f]||'');syncChips();renderPhotos();
   $('edTitle').textContent='زيارة '+t12(cur.in)+' · '+dayName(cur.date);$('edOut').style.display=cur.out?'none':'';recUi();renderAudio()}
 function openEd(id,focusOutcome){cur=V.find(v=>v.id===id);if(!cur)return;if(cur.story&&cur._auto&&!localStorage.getItem(KKEY)){cur.story=localStory(cur);save()}allChips();fill();$('catGrid').hidden=true;$('ed').classList.add('on');$('ed').scrollTop=0;
   history.pushState({ed:1},'');if(focusOutcome)setTimeout(()=>$('cOut').scrollIntoView({block:'center'}),150)}
 function closeEd(){$('ed').classList.remove('on');cur=null;render();recUi()}
 $('edClose').onclick=()=>history.back();
 window.addEventListener('popstate',()=>{if($('lb').classList.contains('on')){$('lb').classList.remove('on');return}if($('ed').classList.contains('on'))closeEd()});
-$('edOut').onclick=()=>{const v=cur;afterOut(v);cur.out=nowT();$('fOut').value=cur.out;save();$('edOut').style.display='none';toast('🚪 خرج '+t12(cur.out)+' — '+mins(cur.in,cur.out)+' دقيقة. كمّلي الخيارات واضغطي «📲 أرسل القصة»',4000);$('cOut').scrollIntoView({block:'center'})};
+$('edOut').onclick=()=>{const v=cur;afterOut(v);cur.out=nowT();$('fOut').value=cur.out;withTimes(cur);$('fStory').value=cur.story||'';save();$('edOut').style.display='none';toast('🚪 خرج '+t12(cur.out)+' — '+mins(cur.in,cur.out)+' دقيقة. كمّلي الخيارات واضغطي «📲 أرسل القصة»',4000);$('cOut').scrollIntoView({block:'center'})};
 document.querySelectorAll('[data-now]').forEach(b=>b.onclick=()=>{const f=b.dataset.now;cur[f]=nowT();$(f==='in'?'fIn':'fOut').value=cur[f];save();if(f==='out')$('edOut').style.display='none'});
 $('edDel').onclick=async()=>{if(!confirm('حذف هذي الزيارة؟'))return;if(recId===cur.id)await recStop();for(const k of cur.photos||[])await phDel(k);for(const p of cur.audio||[])await phDel(p.k);V=V.filter(v=>v!==cur);save();history.back()};
 
@@ -659,13 +659,18 @@ function localStory(v){
   return S.join(' ').replace(/\.\./g,'.');
 }
 // the message she gets on WhatsApp: times, story, then name/phone (next step stays in the app only)
+// the story box always starts with the in/out times (kept fresh), then the story
+function storyBody(s){return String(s||'').replace(/^\s*الدخول:[^\n]*\n\s*الخروج:[^\n]*\n*/,'').trim()}
+function timesHead(v){return 'الدخول: '+(t12(v.in)||'—')+'\nالخروج: '+(v.out?t12(v.out):'—')}
+function withTimes(v){if(v&&v.story)v.story=timesHead(v)+'\n\n'+storyBody(v.story)}
 function waBlock(v,i){
-  return [(i?'قصة '+i+':':''),'الدخول: '+(t12(v.in)||'—'),'الخروج: '+(v.out?t12(v.out):'—'),'',(v.story||localStory(v)).trim(),'','الاسم: '+(v.name||'—'),'رقم الجوال: '+(v.phone||'—')].join('\n').replace(/^\n/,'')}
+  return [(i?'قصة '+i+':':''),timesHead(v),'',storyBody(v.story||localStory(v)),'','الاسم: '+(v.name||'—'),'رقم الجوال: '+(v.phone||'—')].join('\n').replace(/^\n/,'')}
 async function makeStory(v,quiet){if(!v)return;
   if(!quiet&&v.story&&!v._auto&&!confirm('فيه قصة مكتوبة. أكتب وحدة جديدة مكانها؟'))return;
   if(localStorage.getItem(KKEY))await aiStory(v);else{v.story=localStory(v);save();if(cur===v)fill();if(!quiet)toast('✨ انكتبت القصة',2000)}
   v._auto=1;save()}
 $('mkStory').onclick=()=>makeStory(cur);
+['fIn','fOut'].forEach(id=>$(id).addEventListener('change',()=>{if(cur&&cur.story){withTimes(cur);$('fStory').value=cur.story;save()}}));
 $('fStory').addEventListener('input',()=>{if(cur){delete cur._auto;save()}});
 const WKEY='fv-wa';
 function waNum(){let n=(localStorage.getItem(WKEY)||'').replace(/\D/g,'');if(n.startsWith('00'))n=n.slice(2);if(n.startsWith('0'))n='966'+n.slice(1);if(n.length===9&&n.startsWith('5'))n='966'+n;return n}
