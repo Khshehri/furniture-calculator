@@ -87,6 +87,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
 .photos{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .ph{position:relative;width:84px;height:84px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
 .ph img{width:100%;height:100%;object-fit:cover}
+.ph button.rd{left:auto;right:2px;background:rgba(133,153,67,.9)}
 .ph button{position:absolute;top:2px;left:2px;border:0;border-radius:50%;width:24px;height:24px;background:rgba(0,0,0,.6);color:#fff;font-size:14px;line-height:24px;padding:0}
 .cam{display:flex;gap:8px}
 .cam .btn{flex:1}
@@ -249,6 +250,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
   <h3 style="margin:0 0 8px">قصص <span id="mDay"></span></h3>
   <pre id="mTxt"></pre>
   <button class="btn g" id="mCopy">📋 نسخ النص</button>
+  <button class="btn" id="mCodes">🏷 اقرأ الأكواد من صور هذا اليوم</button>
   <button class="btn" id="mWa" style="background:#25D366;border-color:#25D366;color:#fff">📲 أرسل قصص اليوم على واتسابي</button>
   <button class="btn" id="mShare">📤 مشاركة النص</button>
   <button class="btn" id="mShareP">🖼 مشاركة النص مع الصور</button>
@@ -264,11 +266,11 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
     <input class="inp" id="eIn" type="password" dir="ltr" placeholder="sk_..." autocomplete="off">
     <button class="btn" id="kSave">حفظ المفاتيح</button></div>
   <button class="btn" id="mClose">إغلاق</button>
-  <div class="hint" style="text-align:center">نسخة الأداة: 14 ديسمبر · 8:30 م</div>
+  <div class="hint" style="text-align:center">نسخة الأداة: 14 ديسمبر · 8:45 م</div>
 </div></div>
 
 <div class="lb" id="lb"><img id="lbImg" alt=""></div>
-<div class="tapov" id="tapOv"><div class="tbar"><span id="tapMsg"></span><button class="btn" id="tapSkip">تخطي</button></div><div class="twrap"><img id="tapImg" alt=""><span class="tdot" id="tapDot" hidden></span></div></div>
+<div class="tapov" id="tapOv"><div class="tbar"><span id="tapMsg"></span><button class="btn" id="tapSkip">تخطي</button><button class="btn" id="tapStop" hidden>إيقاف</button></div><div class="twrap"><img id="tapImg" alt=""><span class="tdot" id="tapDot" hidden></span></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -398,8 +400,8 @@ async function ocrText(canvas,psm){
   await ocrW.setParameters({tessedit_pageseg_mode:psm||'11'});const {data}=await ocrW.recognize(canvas);return (data.text||'').toUpperCase()}
 // model code only (96440, U6133G, W20170), not LI- numbers, 7-digit SKUs or prices
 function modelCands(t){t=' '+t.replace(/LI[\s-]*\d+/g,' ')+' ';const c=[];
-  t=t.replace(/([A-Z]{2})[\s-]?(\d{7})/g,(m,a,b)=>{c.push({c:a+'-'+b,p:2});return ' '});
-  (t.match(/\d{7}/g)||[]).forEach(x=>c.push({c:x.slice(0,5),p:2}));
+  t=t.replace(/([A-Z][A-Z01])[\s-]?(\d{7})/g,(m,a,b)=>{c.push({c:a.replace('1','I').replace('0','O')+'-'+b,p:3});return ' '});
+  (t.match(/(?<![\d-])\d{7}/g)||[]).forEach(x=>{if(!/^00/.test(x))c.push({c:x.slice(0,5),p:2})});
   (t.match(/[A-Z]\d{7}/g)||[]).forEach(x=>c.push({c:x.slice(0,6),p:2}));
   (t.match(/(?<=\s)[A-Z]\d{4}[A-Z](?=\s)|(?<=\s)[A-Z]{1,2}\d{5}(?=\s)/g)||[]).forEach(x=>c.push({c:x,p:3}));
   (t.match(/(?<![\d,.])\d{5}(?![\d,.])/g)||[]).forEach(x=>c.push({c:x,p:1}));
@@ -411,20 +413,20 @@ function cropAt(bmp,fx,fy,w,h,red){const W=bmp.width,H=bmp.height,bw=W*w,bh=W*h,
   for(let i=0;i<d.length;i+=4){const g=red?d[i]:(d[i]*.3+d[i+1]*.59+d[i+2]*.11);d[i]=g;if(g<lo)lo=g;if(g>hi)hi=g}
   const r=255/Math.max(1,hi-lo);for(let i=0;i<d.length;i+=4){const g=(d[i]-lo)*r;d[i]=d[i+1]=d[i+2]=g}ctx.putImageData(id,0,0);return cv}
 // she taps the code on the photo; we read only that spot (works far better than the whole photo)
-function tapCode(v,file,n,onCode){return new Promise(res=>{const ov=$('tapOv'),img=$('tapImg');const u=URL.createObjectURL(file);img.src=u;ov.classList.add('on');$('tapMsg').textContent='اضغطي على الكود في الصورة 👆';$('tapSkip').textContent='تخطي';
+function tapCode(v,file,n,onCode,title){return new Promise(res=>{const ov=$('tapOv'),img=$('tapImg');const u=URL.createObjectURL(file);img.src=u;ov.classList.add('on');const T=title?title+': ':'';$('tapMsg').textContent=T+'اضغطي على الكود في الصورة 👆';$('tapSkip').textContent=title?'الصورة الجاية ⬅':'تخطي';$('tapStop').hidden=!title;
   const done=c=>{ov.classList.remove('on');img.onclick=null;URL.revokeObjectURL(u);res(c)};
-  $('tapSkip').onclick=()=>done('');
+  $('tapSkip').onclick=()=>done('');$('tapStop').onclick=()=>done('STOP');
   img.onclick=async e=>{const r=img.getBoundingClientRect();const fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;
     $('tapMsg').textContent='⏳ أقرأ الكود...';const dot=$('tapDot');dot.style.left=(e.clientX-r.left)+'px';dot.style.top=(e.clientY-r.top+img.offsetTop)+'px';dot.hidden=false;
     try{const bmp=await createImageBitmap(file);let best='';
-      const score={};for(const [w,h,red] of [[0.3,0.12],[0.24,0.1],[0.18,0.07],[0.12,0.05],[0.1,0.04],[0.24,0.1,1],[0.12,0.05,1]])for(const psm of ['11','6']){modelCands(await ocrText(cropAt(bmp,fx,fy,w,h,red),psm)).forEach(x=>score[x.c]=(score[x.c]||0)+x.p+2)}
+      const score={};for(const [w,h,red] of [[0.3,0.12],[0.24,0.1],[0.18,0.07],[0.12,0.05],[0.1,0.04],[0.08,0.032],[0.07,0.03],[0.24,0.1,1],[0.12,0.05,1],[0.07,0.03,1]])for(const psm of ['11','6']){modelCands(await ocrText(cropAt(bmp,fx,fy,w,h,red),psm)).forEach(x=>score[x.c]=(score[x.c]||0)+x.p+2)}
       best=Object.keys(score).sort((a,b)=>score[b]-score[a])[0]||'';
-      dot.hidden=true;if(best){onCode(best);$('tapMsg').textContent='✅ انضاف '+best+'. اضغطي على كود ثاني أو «تم»';$('tapSkip').textContent='تم ✔'}else{$('tapMsg').textContent='ما قدرت أقرأه، اضغطي على الكود بالضبط مرة ثانية أو «تخطي»'}}
+      dot.hidden=true;if(best){onCode(best);$('tapMsg').textContent=T+'✅ انضاف '+best+'. اضغطي على كود ثاني أو «'+(title?'الصورة الجاية':'تم')+'»';$('tapSkip').textContent=title?'الصورة الجاية ⬅':'تم ✔'}else{$('tapMsg').textContent='ما قدرت أقرأه، اضغطي على الكود بالضبط مرة ثانية أو «تخطي»'}}
     catch(_){dot.hidden=true;$('tapMsg').textContent='صار خطأ، جربي مرة ثانية أو «تخطي»'}}})}
-async function readCodeOCR(v,blob,n,file){await tapCode(v,file||blob,n,c=>{
+async function readCodeOCR(v,blob,n,file,title){return await tapCode(v,file||blob,n,c=>{
   v.photoCodes=v.photoCodes||{};v.photoCodes[n]=((v.photoCodes[n]||'')+' '+c).trim();const have=codesOf(v.codes);
   if(!have.includes(c)){v.codes=have.concat([c]).join(' ، ');if(cur===v)$('fCodes').value=v.codes;if(navigator.vibrate)navigator.vibrate(25)}
-  save();render()})}
+  if(v._auto&&v.story&&!localStorage.getItem(KKEY))v.story=localStory(v);save();render()},title)}
 async function readCode(v,blob,n,file){if(!localStorage.getItem(KKEY))return readCodeOCR(v,blob,n,file);
   try{const o=await claude({max_tokens:1000,output_config:{effort:'low',format:{type:'json_schema',schema:{type:'object',properties:{codes:{type:'array',items:{type:'string'}}},required:['codes'],additionalProperties:false}}},
       messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:await b64(blob)}},{type:'text',text:'هذي صورة تسعيرة أو منتج في معرض أثاث آشلي. استخرج كود/أكواد المنتج المكتوبة (مثل W20170 أو W2007055 أو LI-0008752). إذا ما فيه كود واضح رجّع قائمة فاضية.'+(catalog.length?' أكواد الكتالوج للمطابقة: '+catalog.map(m=>m.code).join(' '):'')}]}]});
@@ -436,8 +438,9 @@ $('camIn').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
 $('galIn').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
 const urls={};
 async function renderPhotos(){const box=$('photos');box.innerHTML='';for(const k of cur.photos||[]){if(!urls[k]){const b=await phGet(k);if(!b)continue;urls[k]=URL.createObjectURL(b)}
-  const d=document.createElement('div');d.className='ph';d.innerHTML='<img src="'+urls[k]+'"><button data-k="'+k+'">✕</button>';box.appendChild(d)}}
-$('photos').onclick=async e=>{const b=e.target.closest('button');if(b){if(!confirm('حذف الصورة؟'))return;const k=b.dataset.k;cur.photos=cur.photos.filter(x=>x!==k);await phDel(k);save();renderPhotos();return}
+  const d=document.createElement('div');d.className='ph';d.innerHTML='<img src="'+urls[k]+'"><button data-k="'+k+'">✕</button><button class="rd" data-r="'+k+'">🏷</button>';box.appendChild(d)}}
+$('photos').onclick=async e=>{const b=e.target.closest('button');if(b&&b.dataset.r){const k=b.dataset.r,n=cur.photos.indexOf(k)+1,bl=await phGet(k);if(bl)await readCode(cur,bl,n,bl);return}
+  if(b){if(!confirm('حذف الصورة؟'))return;const k=b.dataset.k;cur.photos=cur.photos.filter(x=>x!==k);await phDel(k);save();renderPhotos();return}
   const i=e.target.closest('img');if(i){$('lbImg').src=i.src;$('lb').classList.add('on');history.pushState({lb:1},'')}};
 $('lb').onclick=()=>history.back();
 
@@ -693,6 +696,16 @@ $('moreBtn').onclick=()=>{$('mDay').textContent=dayName(day)+' '+day;$('mTxt').t
 $('mClose').onclick=()=>$('more').classList.remove('on');
 $('more').onclick=e=>{if(e.target.id==='more')$('more').classList.remove('on')};
 $('mCopy').onclick=$('copyBtn').onclick;
+// go through the day's saved photos that were never read and read their codes
+$('mCodes').onclick=async()=>{const list=dayVisits(day);const jobs=[];
+  list.forEach((v,i)=>(v.photos||[]).forEach((k,j)=>{if(!((v.photoDone||{})[j+1]||(v.photoCodes||{})[j+1]))jobs.push([v,i,k,j+1])}));
+  if(!jobs.length){toast('كل صور هذا اليوم انقرت أكوادها ✔',2500);return}
+  const key=localStorage.getItem(KKEY);let c=0;
+  for(const [v,i,k,n] of jobs){const bl=await phGet(k);if(!bl)continue;const before=v.codes;
+    if(key){toast('⏳ أقرأ صورة '+(++c)+' من '+jobs.length);await readCode(v,bl,n,bl)}
+    else{const r=await readCodeOCR(v,bl,n,bl,'قصة '+(i+1)+' · صورة '+n+' ('+(++c)+'/'+jobs.length+')');if(r==='STOP')break}
+    (v.photoDone=v.photoDone||{})[n]=1;save()}
+  render();$('mTxt').textContent=stories(day)||'';toast('✅ خلصت الصور، الأكواد انضافت للقصص',2500)};
 $('mShare').onclick=async()=>{const s=stories(day);if(!s)return;if(navigator.share){try{await navigator.share({text:s})}catch(_){}}else toast(await copyTxt(s)?'✅ انسخت':'')};
 $('mShareP').onclick=async()=>{const s=stories(day);if(!s)return;const files=[];const list=dayVisits(day);
   for(let i=0;i<list.length;i++){let j=0;for(const k of list[i].photos||[]){const b=await phGet(k);if(b)files.push(new File([b],'قصة'+(i+1)+'-'+(++j)+'.jpg',{type:'image/jpeg'}))}}
