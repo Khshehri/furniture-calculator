@@ -158,7 +158,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
       <div id="audBox" class="mt"></div>
       <button class="btn mt" id="impAud" style="width:100%">📎 إضافة تسجيل من «المذكرات الصوتية»</button>
       <input type="file" id="impIn" accept="audio/*,.m4a,.mp3,.wav,.aac" hidden>
-      <button class="btn mt" id="shareAud" hidden style="width:100%">📤 أرسلي التسجيل (للمحادثة)</button>
+      <button class="btn mt" id="shareAud" hidden style="width:100%">📤 حفظ التسجيل عشان ترسلينه لـ Claude (مو للعميل)</button>
       <details><summary>نص الحوار المسجّل (تقدرين تعدلينه)</summary><textarea id="fTranscript" style="min-height:120px"></textarea></details>
       <button class="big ai" id="aiBtn">✨ اكتب القصة ورتّبها</button>
       <div class="hint">على الآيفون: لا تقفلين الشاشة والتسجيل شغال هنا (الشاشة تبقى صاحية تلقائيًا). ولو تبين تقفلينها، سجّلي من تطبيق «المذكرات الصوتية» وبعدها اضغطي «📎 إضافة تسجيل». صوّري عادي. إذا صار هدوء اضغطي ⏸. لما يطلع العميل يتحول الصوت لنص وتنكتب القصة تلقائيًا.</div>
@@ -450,7 +450,7 @@ const EKEY='fv-el-key';
 async function transcribe(v){
   const key=localStorage.getItem(EKEY);const parts=(v.audio||[]).filter(p=>!p.done);
   if(!parts.length)return;
-  if(!key){toast('انحفظ التسجيل 🎧. لتحويله لنص تلقائيًا أضيفي مفتاح ElevenLabs من «المزيد»، أو اضغطي «📤 أرسلي التسجيل» وأرسليه في المحادثة',7000);if(cur===v)renderAudio();return}
+  if(!key){toast('انحفظ التسجيل 🎧. لتحويله لنص تلقائيًا أضيفي مفتاح ElevenLabs من «المزيد»، أو اضغطي «📤 حفظ التسجيل» وأرسليه لـ Claude في المحادثة',7000);if(cur===v)renderAudio();return}
   const btn=$('aiBtn');btn.disabled=true;btn.textContent='⏳ أحوّل الصوت لنص...';
   try{let offset=0;for(const p of v.audio){if(p.done){offset+=p.sec||0;continue}
       const b=await phGet(p.k);if(!b)continue;const fd=new FormData();
@@ -582,7 +582,7 @@ function stories(ds){
     add('الاسم',v.name);add('الجوال',v.phone);add('النتيجة',v.outcome);add('العائق',v.obstacle);add('الخطوة الجاية',v.next);
     if((v.photos||[]).length)L.push('الصور: '+v.photos.length);
     if(v.transcript&&!v.story)L.push('نص الحوار (رتّبه كقصة): '+v.transcript);
-    else if((v.audio||[]).length&&!v.transcript)L.push('فيه تسجيل صوتي '+fmtS(audioSec(v))+' (بأرسله)');
+    else if((v.audio||[]).length&&!v.transcript)L.push('فيه تسجيل صوتي '+fmtS(audioSec(v))+' (أرسلته لـ Claude)');
     L.push('');
   });
   return L.join('\n').trim();
