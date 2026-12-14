@@ -183,7 +183,8 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
 
     <div class="sec">
       <label class="h">📖 القصة</label>
-      <textarea id="fStory" style="min-height:110px" placeholder="مثال: تم الترحيب بالعميل وعرض المساعدة عليه، ثم..."></textarea>
+      <textarea id="fStory" style="min-height:110px" placeholder="تنكتب تلقائيًا من الخيارات والكلام اللي كتبتيه"></textarea>
+      <button class="btn g mt" id="mkStory" style="width:100%;font-size:17px;padding:13px">✨ اكتب القصة من الخيارات</button>
     </div>
 
     <div class="sec">
@@ -229,6 +230,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
     </div>
 
     <button class="big" id="edOut" style="background:var(--org)">🚪 خرج العميل الآن</button>
+    <button class="big mt" id="waBtn" style="background:#25D366;margin-top:10px">📲 أرسل القصة على واتسابي</button>
   </div>
 </div>
 
@@ -236,6 +238,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
   <h3 style="margin:0 0 8px">قصص <span id="mDay"></span></h3>
   <pre id="mTxt"></pre>
   <button class="btn g" id="mCopy">📋 نسخ النص</button>
+  <button class="btn" id="mWa" style="background:#25D366;border-color:#25D366;color:#fff">📲 أرسل قصص اليوم على واتسابي</button>
   <button class="btn" id="mShare">📤 مشاركة النص</button>
   <button class="btn" id="mShareP">🖼 مشاركة النص مع الصور</button>
   <button class="btn" id="mBackup">💾 تنزيل نسخة احتياطية (كل الأيام)</button>
@@ -244,6 +247,8 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
   <div class="sec" style="margin-top:12px"><label class="h">🔑 مفتاح Claude (للقصة الذكية)</label>
     <input class="inp" id="kIn" type="password" dir="ltr" placeholder="sk-ant-..." autocomplete="off">
     <div class="hint">ينحفظ على هذا الجهاز فقط. بدونه تقدرين تنسخين القصص (مع نص الحوار) وترسلينها في محادثة Claude وهو يرتبها.</div>
+    <label class="h mt">📲 رقم واتسابك (اللي تنرسل له القصص)</label>
+    <input class="inp" id="waIn" type="tel" dir="ltr" placeholder="05xxxxxxxx">
     <label class="h mt">🎧 مفتاح ElevenLabs (تحويل الصوت لنص)</label>
     <input class="inp" id="eIn" type="password" dir="ltr" placeholder="sk_..." autocomplete="off">
     <button class="btn" id="kSave">حفظ المفاتيح</button></div>
@@ -349,7 +354,7 @@ function openEd(id,focusOutcome){cur=V.find(v=>v.id===id);if(!cur)return;fill();
 function closeEd(){$('ed').classList.remove('on');cur=null;render();recUi()}
 $('edClose').onclick=()=>history.back();
 window.addEventListener('popstate',()=>{if($('lb').classList.contains('on')){$('lb').classList.remove('on');return}if($('ed').classList.contains('on'))closeEd()});
-$('edOut').onclick=()=>{const v=cur;afterOut(v);cur.out=nowT();$('fOut').value=cur.out;save();$('edOut').style.display='none';toast('🚪 خرج '+t12(cur.out)+' — '+mins(cur.in,cur.out)+' دقيقة');$('cOut').scrollIntoView({block:'center'})};
+$('edOut').onclick=()=>{const v=cur;afterOut(v);cur.out=nowT();$('fOut').value=cur.out;save();$('edOut').style.display='none';toast('🚪 خرج '+t12(cur.out)+' — '+mins(cur.in,cur.out)+' دقيقة. كمّلي الخيارات واضغطي «📲 أرسل القصة»',4000);$('cOut').scrollIntoView({block:'center'})};
 document.querySelectorAll('[data-now]').forEach(b=>b.onclick=()=>{const f=b.dataset.now;cur[f]=nowT();$(f==='in'?'fIn':'fOut').value=cur[f];save();if(f==='out')$('edOut').style.display='none'});
 $('edDel').onclick=async()=>{if(!confirm('حذف هذي الزيارة؟'))return;if(recId===cur.id)await recStop();for(const k of cur.photos||[])await phDel(k);for(const p of cur.audio||[])await phDel(p.k);V=V.filter(v=>v!==cur);save();history.back()};
 
@@ -452,7 +457,7 @@ async function transcribe(v){
   const key=localStorage.getItem(EKEY);const parts=(v.audio||[]).filter(p=>!p.done);
   if(!parts.length)return;
   if(!key){toast('انحفظ التسجيل 🎧. لتحويله لنص تلقائيًا أضيفي مفتاح ElevenLabs من «المزيد»، أو اضغطي «📤 حفظ التسجيل» وأرسليه لـ Claude في المحادثة',7000);if(cur===v)renderAudio();return}
-  const btn=$('aiBtn');btn.disabled=true;btn.textContent='⏳ أحوّل الصوت لنص...';
+  const btn=$('mkStory');btn.disabled=true;btn.textContent='⏳ أحوّل الصوت لنص...';
   try{let offset=0;for(const p of v.audio){if(p.done){offset+=p.sec||0;continue}
       const b=await phGet(p.k);if(!b)continue;const fd=new FormData();
       fd.append('model_id','scribe_v2');fd.append('language_code','ara');fd.append('diarize','true');fd.append('timestamps_granularity','word');
@@ -463,7 +468,7 @@ async function transcribe(v){
       const txt=buildTranscript(d,v,offset,p);v.transcript=((v.transcript||'')+'\n'+txt).trim();p.done=1;offset+=p.sec||0;liveCodes(txt,v);save()}
     if(cur===v){$('fTranscript').value=v.transcript;recUi()}
   }catch(e){toast('ما قدرت أحوّل الصوت لنص: '+e.message,6000)}
-  finally{btn.disabled=false;btn.textContent='✨ اكتب القصة ورتّبها'}}
+  finally{btn.disabled=false;btn.textContent='✨ اكتب القصة من الخيارات'}}
 // speaker turns + photo markers placed at the moment each photo was taken
 function buildTranscript(d,v,offset,part){const words=(d.words||[]).filter(w=>w.type!=='spacing');
   if(!words.length)return d.text||'';
@@ -515,24 +520,22 @@ const FKEYS=['who','cat','interest','story','codes','source','name','phone','out
 async function aiStory(v){
   const key=localStorage.getItem(KKEY);
   const raw=(v.transcript||'').trim();
-  if(!raw){if(!(v.audio||[]).length)toast('ما فيه حوار مسجّل لهذي الزيارة');return}
-  if(!key){const was=cur;cur=v;smartFill(raw,false);cur=was;if(cur===v)fill();
-    toast('تعبّت الخانات الأساسية. للقصة الكاملة: أضيفي مفتاح Claude من «المزيد»، أو انسخي القصص وأرسليها في المحادثة',6000);return}
-  const btn=$('aiBtn');btn.disabled=true;btn.textContent='⏳ أكتب القصة...';
+  if(!key){if(raw){const was=cur;cur=v;smartFill(raw,false);cur=was}v.story=localStory(v);save();if(cur===v)fill();toast('✨ انكتبت القصة',2500);return}
+  const btn=$('mkStory');btn.disabled=true;btn.textContent='⏳ أكتب القصة...';
   try{
     const known={};FKEYS.forEach(k=>{if(v[k]&&k!=='story')known[k]=v[k]});
     const codesList=catalog.map(m=>m.code+(m.skus.length?' ('+m.skus.join(' ')+')':'')).join('، ');
-    const user='وقت الدخول: '+t12(v.in)+(v.out?' — الخروج: '+t12(v.out):'')+'\nالحقول اللي عبّأتها خلود: '+JSON.stringify(known)+'\nقائمة الأكواد في الكتالوج: '+(codesList||'غير متاحة')+'\n\nنص الحوار:\n'+raw;
+    const user='وقت الدخول: '+t12(v.in)+(v.out?' — الخروج: '+t12(v.out):'')+'\nالحقول اللي عبّأتها خلود: '+JSON.stringify(known)+'\nقائمة الأكواد في الكتالوج: '+(codesList||'غير متاحة')+(raw?'\n\nنص الحوار:\n'+raw:'\n\nما فيه تسجيل: اكتب القصة من الحقول والملاحظات اللي كتبتها خلود (الاهتمام والقصة الحالية إن وجدت والخطوة الجاية)، واستنتج منها بدون اختراع.')+(v.story?'\nمسودة خلود للقصة: '+v.story:'');
     const pc=v.photoCodes?Object.entries(v.photoCodes).map(([n,c])=>'صورة '+n+': '+(c||'بدون كود')).join('، '):'';
     const props={};FKEYS.forEach(k=>props[k]={type:'string'});
     const o=await claude({max_tokens:4000,system:SYS,output_config:{effort:'low',format:{type:'json_schema',schema:{type:'object',properties:props,required:FKEYS,additionalProperties:false}}},messages:[{role:'user',content:user+(pc?'\n\nالأكواد المقروءة من الصور اللي صورتها خلود أثناء الحوار (علامة [📷 صورة n] في النص تبيّن لحظة التصوير): '+pc:'')}]});
     FKEYS.forEach(k=>{const val=(o[k]||'').trim();if(!val)return;if(k==='story'||k==='interest'||!v[k])v[k]=val});
     v.ai=1;save();if(cur===v)fill();toast('✨ انكتبت القصة وتعبّت الخانات',3500);
   }catch(e){toast('ما قدرت أكتب القصة: '+e.message,6000)}
-  finally{btn.disabled=false;btn.textContent='✨ اكتب القصة ورتّبها'}
+  finally{btn.disabled=false;btn.textContent='✨ اكتب القصة من الخيارات'}
 }
 $('aiBtn').onclick=async()=>{const v=cur;if(recId===v.id&&recState!=='off')await recStop();await transcribe(v);aiStory(v)};
-$('kSave').onclick=()=>{[[KKEY,'kIn'],[EKEY,'eIn']].forEach(([K,id])=>{const k=$(id).value.trim();if(k)localStorage.setItem(K,k);else localStorage.removeItem(K)});toast('🔑 انحفظت المفاتيح')};
+$('kSave').onclick=()=>{[[KKEY,'kIn'],[EKEY,'eIn']].forEach(([K,id])=>{const k=$(id).value.trim();if(k)localStorage.setItem(K,k);else localStorage.removeItem(K)});localStorage.setItem(WKEY,$('waIn').value.trim());toast('🔑 انحفظت الإعدادات')};
 
 const AR_DIG={'٠':0,'١':1,'٢':2,'٣':3,'٤':4,'٥':5,'٦':6,'٧':7,'٨':8,'٩':9,'۰':0,'۱':1,'۲':2,'۳':3,'۴':4,'۵':5,'۶':6,'۷':7,'۸':8,'۹':9};
 function smartFill(raw,appendInterest){
@@ -572,25 +575,59 @@ function smartFill(raw,appendInterest){
 }
 
 /* ---------- export ---------- */
+// story written on the device from the chosen options and typed notes (no key needed)
+function localStory(v){
+  const who=(v.who||'عميل').trim();const fem=/^عميلة|^زبونة/.test(who);const pl=/مع|عائلة/.test(who);
+  const g=(m,f,p)=>pl?p:fem?f:m;
+  const S=[];
+  const hf=/^عميلة|^زبونة|^عائلة/.test(who);S.push('دخل'+(hf?'ت':'')+' '+who+(v.in?' الساعة '+t12(v.in):'')+'، وتم الترحيب '+g('به','بها','بهم')+' وعرض المساعدة '+g('عليه','عليها','عليهم')+'.');
+  const want=[v.interest&&v.interest.trim(),v.cat&&!(v.interest||'').includes(v.cat)?'قسم '+v.cat:''].filter(Boolean);
+  if(want.length)S.push(g('كان مهتمًا','كانت مهتمة','كانوا مهتمين')+' ب'+want.join(' في ')+'.');
+  if(v.codes)S.push('تم عرض '+(v.codes.includes('،')?'المنتجات':'المنتج')+' '+v.codes+' '+g('عليه','عليها','عليهم')+' وتوضيح المميزات والأسعار.');
+  if(v.story&&v.story.trim()&&!v._auto)S.push(v.story.trim().replace(/[.。]?$/,'.'));
+  if(v.source)S.push(v.source==='منافس'?g('جاء','جاءت','جاؤوا')+' بعد زيارة منافس.':g('عرف','عرفت','عرفوا')+' عن المعرض عن طريق '+(v.source==='اللافتة'?'لافتة المعرض':v.source)+'.');
+  const o=(v.outcome||'').trim();
+  if(/تم البيع/.test(o))S.push('وتمت عملية البيع ✅.');
+  else if(/لم يعجب|السعر/.test(o))S.push('لم '+g('يعجبه','يعجبها','يعجبهم')+' السعر.');
+  else if(/يفكر|ترجع|يرجع/.test(o))S.push(g('سيفكر ويرجع','ستفكر وترجع','سيفكرون ويرجعون')+'.');
+  else if(o)S.push('النتيجة: '+o+'.');
+  if(v.obstacle)S.push('العائق: '+v.obstacle+'.');
+  if(v.phone||v.name)S.push('تم أخذ '+(v.name?'الاسم ('+v.name+')':'')+(v.name&&v.phone?' و':'')+(v.phone?'رقم الجوال':'')+' للمتابعة.');
+  else if(v.out)S.push('خرج'+g('','ت','وا')+' بدون ترك بيانات.');
+  if(v.next)S.push('الخطوة الجاية: '+v.next+'.');
+  if(v.out)S.push('خرج'+g('','ت','وا')+' الساعة '+t12(v.out)+' بعد '+mins(v.in,v.out)+' دقيقة.');
+  return S.join(' ').replace(/\.\./g,'.');
+}
+async function makeStory(v){if(!v)return;
+  if(v.story&&!v._auto&&!confirm('فيه قصة مكتوبة. أكتب وحدة جديدة مكانها؟'))return;
+  if(localStorage.getItem(KKEY))await aiStory(v);else{v.story=localStory(v);save();if(cur===v)fill();toast('✨ انكتبت القصة',2000)}
+  v._auto=1;save()}
+$('mkStory').onclick=()=>makeStory(cur);
+$('fStory').addEventListener('input',()=>{if(cur){delete cur._auto;save()}});
+const WKEY='fv-wa';
+function waNum(){let n=(localStorage.getItem(WKEY)||'').replace(/\D/g,'');if(n.startsWith('00'))n=n.slice(2);if(n.startsWith('0'))n='966'+n.slice(1);if(n.length===9&&n.startsWith('5'))n='966'+n;return n}
+function waOpen(text){if(!localStorage.getItem(WKEY)){const n=prompt('اكتبي رقم واتسابك (اللي تنرسل له القصص):','05');if(!n||n.replace(/\D/g,'').length<9)return;localStorage.setItem(WKEY,n.trim())}location.href='https://wa.me/'+waNum()+'?text='+encodeURIComponent(text)}
+function storyBlock(v,i){
+  const L=[(i?'قصة '+i+':':'قصة زيارة '+dayName(v.date)+' '+v.date+':')];
+  L.push('الدخول: '+t12(v.in)+(v.out?' — الخروج: '+t12(v.out)+' ('+mins(v.in,v.out)+' دقيقة)':' — لم يُسجَّل الخروج'));
+  const add=(k,x)=>{if(x&&String(x).trim())L.push(k+': '+String(x).trim())};
+  add('مين',v.who);add('القسم',v.cat);add('الاهتمام',v.interest);add('القصة',v.story);add('الأكواد',v.codes);add('المصدر',v.source);
+  add('الاسم',v.name);add('الجوال',v.phone);add('النتيجة',v.outcome);add('العائق',v.obstacle);add('الخطوة الجاية',v.next);
+  if((v.photos||[]).length)L.push('الصور: '+v.photos.length);
+  if(v.transcript&&!v.story)L.push('نص الحوار (رتّبه كقصة): '+v.transcript);
+  return L.join('\n')}
+$('waBtn').onclick=async()=>{const v=cur;if(!v.story)await makeStory(v);waOpen(storyBlock(v,0))};
+$('mWa').onclick=async()=>{const list=dayVisits(day);if(!list.length){toast('ما فيه زيارات في هذا اليوم');return}
+  for(const v of list)if(!v.story){v.story=localStory(v);v._auto=1}save();waOpen(stories(day))};
 function stories(ds){
   const list=dayVisits(ds);if(!list.length)return'';
   const L=['قصص '+dayName(ds)+' '+ds+' ('+list.length+' زيارة)',''];
-  list.forEach((v,i)=>{
-    L.push('قصة '+(i+1)+':');
-    L.push('الدخول: '+t12(v.in)+(v.out?' — الخروج: '+t12(v.out)+' ('+mins(v.in,v.out)+' دقيقة)':' — لم يُسجَّل الخروج'));
-    const add=(k,x)=>{if(x&&String(x).trim())L.push(k+': '+String(x).trim())};
-    add('مين',v.who);add('القسم',v.cat);add('الاهتمام',v.interest);add('القصة',v.story);add('الأكواد',v.codes);add('المصدر',v.source);
-    add('الاسم',v.name);add('الجوال',v.phone);add('النتيجة',v.outcome);add('العائق',v.obstacle);add('الخطوة الجاية',v.next);
-    if((v.photos||[]).length)L.push('الصور: '+v.photos.length);
-    if(v.transcript&&!v.story)L.push('نص الحوار (رتّبه كقصة): '+v.transcript);
-    else if((v.audio||[]).length&&!v.transcript)L.push('فيه تسجيل صوتي '+fmtS(audioSec(v))+' (أرسلته لـ Claude)');
-    L.push('');
-  });
+  list.forEach((v,i)=>{L.push(storyBlock(v,i+1));L.push('')});
   return L.join('\n').trim();
 }
 async function copyTxt(s){try{await navigator.clipboard.writeText(s);return true}catch(e){const ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();return ok}}
 $('copyBtn').onclick=async()=>{const s=stories(day);if(!s){toast('ما فيه زيارات في هذا اليوم');return}toast(await copyTxt(s)?'✅ انسخت القصص، الصقيها في المحادثة':'ما قدرت أنسخ، استخدمي «مشاركة»')};
-$('moreBtn').onclick=()=>{$('mDay').textContent=dayName(day)+' '+day;$('mTxt').textContent=stories(day)||'ما فيه زيارات في هذا اليوم';$('kIn').value=localStorage.getItem(KKEY)||'';$('eIn').value=localStorage.getItem(EKEY)||'';$('more').classList.add('on')};
+$('moreBtn').onclick=()=>{$('mDay').textContent=dayName(day)+' '+day;$('mTxt').textContent=stories(day)||'ما فيه زيارات في هذا اليوم';$('kIn').value=localStorage.getItem(KKEY)||'';$('waIn').value=localStorage.getItem(WKEY)||'';$('eIn').value=localStorage.getItem(EKEY)||'';$('more').classList.add('on')};
 $('mClose').onclick=()=>$('more').classList.remove('on');
 $('more').onclick=e=>{if(e.target.id==='more')$('more').classList.remove('on')};
 $('mCopy').onclick=$('copyBtn').onclick;
