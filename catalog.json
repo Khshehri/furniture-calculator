@@ -1612,7 +1612,8 @@
      "d": 100,
      "shape": "table",
      "before": 2280,
-     "after": 1420
+     "after": 1420,
+     "img": "img/dal_t.jpg?v=16d0af8a"
     },
     {
      "id": "dal_b",
@@ -1622,7 +1623,8 @@
      "d": 39,
      "shape": "buffet",
      "before": 1480,
-     "after": 980
+     "after": 980,
+     "img": "img/dal_b.jpg?v=d9e78b50"
     }
    ]
   },
@@ -1645,6 +1647,49 @@
      "shape": "table",
      "before": 2280,
      "after": 1420
+    }
+   ]
+  },
+  {
+   "id": "dtornio",
+   "name": "JL-08027 · لون 23",
+   "sku": "طاولة طعام + بوفيه",
+   "brand": "sc",
+   "info": "الخامة: خشب ميلامين\nالطاولة: 200×100، ارتفاع 76، قاعدة وسطية\nالبوفيه (JL-02030-SA1322): 160×39، ارتفاع 89، 4 أبواب\nالكراسي تنباع لحالها",
+   "sec": "dining",
+   "sets": [
+    {
+     "n": "طاولة + بوفيه",
+     "q": {
+      "dto_t": 1,
+      "dto_b": 1
+     }
+    }
+   ],
+   "img": "img/dtornio.jpg?v=e98d5bb0",
+   "hero": "img/hero/dtornio.jpg?v=6c3b7abe",
+   "pieces": [
+    {
+     "id": "dto_t",
+     "name": "طاولة طعام",
+     "sku": "DI-0002573",
+     "w": 200,
+     "d": 100,
+     "shape": "table",
+     "before": 2280,
+     "after": 1420,
+     "img": "img/dto_t.jpg?v=e98d5bb0"
+    },
+    {
+     "id": "dto_b",
+     "name": "بوفيه",
+     "sku": "DI-0002569",
+     "w": 160,
+     "d": 39,
+     "shape": "buffet",
+     "before": 1680,
+     "after": 1080,
+     "img": "img/dto_b.jpg?v=d2e32a05"
     }
    ]
   },
