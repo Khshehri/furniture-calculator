@@ -32,6 +32,8 @@ header h1{font-size:18px;margin:0;flex:1;text-align:center}
 .big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:18px;background:var(--btn);color:#fff;font-size:24px;font-weight:800;padding:22px;box-shadow:0 4px 14px rgba(107,133,38,.3)}
 .big:active{transform:scale(.98)}
 h2{font-size:15px;color:var(--mut);margin:18px 4px 8px;font-weight:700}
+.wkt{margin:18px 0 4px;font-weight:800;color:var(--mut,#6D6E70);border-top:1px solid var(--line);padding-top:12px}
+.wkd{cursor:pointer}.wkd small{font-weight:400;font-size:12px}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
 .card.live{border:2px solid var(--btn);background:var(--soft)}
 .row{display:flex;align-items:center;gap:8px}
@@ -136,6 +138,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
   <button class="big" id="inBtn">🟢 دخل عميل الآن</button>
   <div id="liveBox"></div>
   <div id="doneBox"></div>
+  <div id="weekBox"></div>
 </div>
 
 <div class="recfloat" id="recFloat" hidden><span class="dot" id="fDot"></span><span class="grow" id="fTxt"></span><button class="btn" id="fPause">⏸</button><button class="btn" id="fOpen">فتح</button></div>
@@ -266,7 +269,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
     <input class="inp" id="eIn" type="password" dir="ltr" placeholder="sk_..." autocomplete="off">
     <button class="btn" id="kSave">حفظ المفاتيح</button></div>
   <button class="btn" id="mClose">إغلاق</button>
-  <div class="hint" style="text-align:center">نسخة الأداة: 14 ديسمبر · 9:15 م</div>
+  <div class="hint" style="text-align:center">نسخة الأداة: 15 ديسمبر · 7:25 ص</div>
 </div></div>
 
 <div class="lb" id="lb"><img id="lbImg" alt=""></div>
@@ -318,6 +321,11 @@ function render(){
   const live=list.filter(v=>!v.out),done=list.filter(v=>v.out);
   $('liveBox').innerHTML=live.length?'<h2>👀 في المعرض الآن</h2>'+live.map(v=>card(v,true)).join(''):'';
   $('doneBox').innerHTML='<h2>📋 زيارات '+(isToday?'اليوم':dayName(day))+'</h2>'+(done.length?done.slice().reverse().map(v=>card(v,false)).join(''):'<div class="empty">ما فيه زيارات مكتملة بعد</div>');
+  // the 6 days before the shown day, newest first (tap a day title to open that day)
+  let wk='';const[y,m,d]=day.split('-').map(Number);
+  for(let k=1;k<=6;k++){const ds=iso(new Date(y,m-1,d-k)),L=dayVisits(ds);if(!L.length)continue;
+    wk+='<h2 class="wkd" data-day="'+ds+'">📅 '+dayName(ds)+' <small>'+ds+'</small> · '+L.length+' زيارة <span class="mut">فتح ‹</span></h2>'+L.slice().reverse().map(v=>card(v,false)).join('')}
+  $('weekBox').innerHTML=wk?'<div class="wkt">آخر أسبوع</div>'+wk:'';
   tick();
 }
 function card(v,live){
@@ -343,6 +351,7 @@ $('inBtn').onclick=()=>{
 };
 $('home').addEventListener('click',e=>{
   const o=e.target.closest('[data-out]');if(o){stampOut(o.dataset.out);return}
+  const w=e.target.closest('[data-day]');if(w){day=w.dataset.day;render();scrollTo(0,0);return}
   const p=e.target.closest('[data-open]');if(p)openEd(p.dataset.open);
 });
 function stampOut(id){const v=V.find(x=>x.id===id);if(!v)return;afterOut(v);v.out=nowT();save();render();toast('🚪 خرج '+t12(v.out)+' — '+mins(v.in,v.out)+' دقيقة');if(navigator.vibrate)navigator.vibrate(40);
