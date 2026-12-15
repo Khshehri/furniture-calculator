@@ -183,6 +183,7 @@ body.pfull #ptools>.b{width:100%}body.pfull .pcols{justify-content:space-between
 #bar .v{font-size:22px;font-weight:800}
 #bar .bx{font-size:13px;color:var(--hsub);margin-top:2px}#bar .bx b{color:#fff}
 #bar small{display:block;color:var(--hsub);font-size:13px}
+#infoW{margin:-4px 0 10px}#infoW .ib{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;min-height:30px;cursor:pointer}#infoW .ib.on{background:var(--band);color:#fff;border-color:var(--band)}#infoW .ibox{margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12.5px;line-height:1.9;color:var(--mut)}#infoW .ibox b{color:var(--ink)}#infoW .ibox .em{font-style:italic}#infoW textarea{width:100%;min-height:130px;font-size:14px;line-height:1.7}#infoW .btns{margin-top:8px}.gbr{display:flex;align-items:center;gap:10px;margin:26px 0 0;padding:8px 0 6px;border-bottom:3px solid var(--band);font-size:19px;font-weight:800;color:var(--ink)}.gbr img{height:26px}.gbr:first-child{margin-top:4px}
 .out .fr{stroke:var(--red);stroke-width:3;fill:#FDECEA}
 .warnt{color:var(--red);font-size:13px;font-weight:700;margin-top:6px}.warnt:empty{display:none}
 .gc .from{color:var(--acc);font-weight:800;font-size:14px;margin-top:-2px}
@@ -264,7 +265,7 @@ textarea{width:100%;min-height:110px;font-size:13px;direction:ltr}
  <div class="mh"><h2>إضافة منتج جديد</h2><button class="hbtn" id="addX">إلغاء</button></div>
  <div class="mb">
   <div class="stp"><i>1</i>بيانات المنتج</div>
-  <div class="f2"><label>رقم الموديل (يظهر في الصفحة الرئيسية)<input type="text" id="nmName" placeholder="مثال: W12345"></label>
+  <div class="f2"><label>رقم الموديل (يظهر في الصفحة الرئيسية)<input type="text" id="nmName" placeholder="مثال: W12345"></label><label>الماركة<select id="nmBrand"><option value="">آشلي</option><option value="sc">سمبل سيتي</option></select></label>
    </div>
   <div class="ncw"><div class="ncl">التصنيف <small>(يتحدد تلقائيًا من القطع، وتقدرين تغيرينه)</small></div><div class="ncat" id="nmCat"><button type="button" data-ncat="زاوية مودولار">زاوية مودولار</button><button type="button" data-ncat="طقم كنب">طقم كنب</button><button type="button" data-ncat="كنب">كنب</button><button type="button" data-ncat="كراسي">كراسي</button><button type="button" data-ncat="طاولات">طاولات</button><button type="button" data-ncat="">أخرى</button></div><input type="hidden" id="nmSku"></div>
   <datalist id="nmTypes"><option value="زاوية مودولار"><option value="طقم كنب"><option value="كنب"><option value="كراسي"><option value="طاولات"></datalist>
@@ -367,7 +368,7 @@ function mergeCat(){
  DEF_MODELS.forEach((d,di)=>{
   let m=S.models.find(x=>x.id===d.id);
   if(!m){if(S.del.includes(d.id))return;const pv=di?S.models.findIndex(x=>x.id===DEF_MODELS[di-1].id):-1;S.models.splice(pv<0?(di?S.models.length:0):pv+1,0,clone(d));return}
-  ['name','sku'].forEach(f=>{const k=d.id+'.'+f;if(String(m[f]??'')!==String(d[f]??'')){if(first&&!(HISTV[k]||[]).includes(String(m[f]??'')))S.ed[k]=1;else if(!S.ed[k])m[f]=d[f]}});
+  ['name','sku','info','brand'].forEach(f=>{const k=d.id+'.'+f;if(String(m[f]??'')!==String(d[f]??'')){if(first&&!(HISTV[k]||[]).includes(String(m[f]??'')))S.ed[k]=1;else if(!S.ed[k])m[f]=d[f]}});
   if(d.whole)m.whole=d.whole;else delete m.whole;
   d.pieces.forEach((dp,pi)=>{const p=m.pieces.find(x=>x.id===dp.id);
    if(!p){if(S.del.includes(dp.id))return;m.pieces.splice(Math.min(pi,m.pieces.length),0,clone(dp));return}
@@ -469,7 +470,7 @@ async function publishAll(btn){
    if(g.st===401||g.st===403)throw new Error('المفتاح مرفوض أو منتهي. سوّي مفتاح جديد واحفظيه.');
    if(!g.ok)throw new Error('ما قدرت أقرأ الكتالوج ('+g.st+')');
    const cat=JSON.parse(ub64(g.j.content||''));
-   DEF_MODELS=cat.models.map(m=>{if(m.img)IMG[m.id]=m.img;if(m.hero)HERO[m.id]=m.hero;return {id:m.id,name:m.name,sku:m.sku||'',...(m.whole?{whole:m.whole}:{}),pieces:m.pieces.map(p=>{if(p.img)IMG[p.id]=p.img;if(p.hero)HERO[p.id]=p.hero;const{img,hero,...q}=p;return q})}});
+   DEF_MODELS=cat.models.map(m=>{if(m.img)IMG[m.id]=m.img;if(m.hero)HERO[m.id]=m.hero;return {id:m.id,name:m.name,sku:m.sku||'',...(m.whole?{whole:m.whole}:{}),...(m.info?{info:m.info}:{}),...(m.brand?{brand:m.brand}:{}),pieces:m.pieces.map(p=>{if(p.img)IMG[p.id]=p.img;if(p.hero)HERO[p.id]=p.hero;const{img,hero,...q}=p;return q})}});
    DEFIDS=new Set(DEF_MODELS.map(m=>m.id));mergeCat();save();
    // 2) upload this device's own photos once
    const up=JSON.parse(localStorage.getItem('fc-up')||'{}');
@@ -478,7 +479,7 @@ async function publishAll(btn){
     const r=await gh(path,{method:'PUT',body:JSON.stringify({message:'صورة منتج من الحاسبة',content:m[2],branch:'main'})});
     if(!r.ok&&r.st!==422)throw new Error('ما قدرت أرفع صورة ('+r.st+')');up[k]=path;localStorage.setItem('fc-up',JSON.stringify(up));return path};
    const models=[];
-   for(const m of S.models){const o={id:m.id,name:m.name,sku:m.sku||''};if(m.whole)o.whole=m.whole;const im=m.img?await imgRef(m.img):IMG[m.id];if(im)o.img=im;if(!m.img&&HERO[m.id])o.hero=HERO[m.id];
+   for(const m of S.models){const o={id:m.id,name:m.name,sku:m.sku||''};if(m.whole)o.whole=m.whole;if(m.info)o.info=m.info;if(m.brand)o.brand=m.brand;const im=m.img?await imgRef(m.img):IMG[m.id];if(im)o.img=im;if(!m.img&&HERO[m.id])o.hero=HERO[m.id];
     o.pieces=[];for(const p of m.pieces){const q={id:p.id,name:p.name,sku:p.sku||'',w:+p.w||0,d:+p.d||0,shape:p.shape||'none',before:+p.before||0,after:+p.after||0};const pi=p.img?await imgRef(p.img):IMG[p.id];if(pi)q.img=pi;if(!p.img&&HERO[p.id])q.hero=HERO[p.id];o.pieces.push(q)}
     models.push(o)}
    const d=new Date(),out={app:'furniture-calculator',kind:'catalog',updated:d.toISOString().slice(0,10),models};
@@ -506,21 +507,33 @@ function renderChips(){
 function renderGal(){
  const m=cur(),q=($('#gq').value||'').trim().toLowerCase();
  const hit=x=>!q||[x.name,x.sku,...x.pieces.map(p=>p.sku+' '+p.name)].join(' ').toLowerCase().includes(q);
- const card=x=>`<button class="gc${x.id===m?.id?' on':''}" data-g="${esc(x.id)}">${MI(x)?`<img src="${MI(x)}" alt="" loading="lazy">`:'<div class="noimg"></div>'}<b>${esc(x.name)}</b><small>${x.sku?esc(x.sku):x.pieces.length+' قطع'}</small>${(()=>{const v=x.pieces.map(p=>+p.after).filter(v=>v>0);return v.length?`<small class="from">يبدأ من ${fmt(Math.min(...v))} ريال</small>`:''})()}</button>`;
+ const card=x=>`<button class="gc${x.id===m?.id?' on':''}" data-g="${esc(x.id)}">${MI(x)?`<img src="${MI(x)}" alt="" loading="lazy">`:'<div class="noimg"></div>'}<b>${esc(x.name)}</b><small>${x.sku?esc(x.sku):x.pieces.length+' قطع'}</small>${(()=>{const v=x.pieces.map(p=>+p.after).filter(v=>v>0);return v.length?(x.whole?`<small class="from">الطقم ${fmt(x.pieces.filter(p=>(p.sku||"")===(x.pieces[0].sku||"")).reduce((a,p)=>a+(+p.after||0)*(+p.sq||1),0))} ريال</small>`:`<small class="from">يبدأ من ${fmt(Math.min(...v))} ريال</small>`):''})()}</button>`;
  const ms0=S.models.filter(hit),grp=new Map(),catOf=x=>/زاوية/.test(x.sku)?'زوايا مودولار':/طقم/.test(x.sku)?'أطقم كنب':/كنب/.test(x.sku)?'كنب':/كرسي|كراسي/.test(x.sku+x.name)?'كراسي':(x.sku||'منتجات أخرى');
  const cats=new Map();ms0.forEach(x=>{const k=catOf(x);cats.set(k,(cats.get(k)||0)+1)});if(GC!=='all'&&!cats.has(GC))GC='all';
  $('#gcat').innerHTML=cats.size>1?[`<button data-gcat="all" class="${GC==='all'?'on':''}">الكل (${ms0.length})</button>`,...[...cats].map(([k,n])=>`<button data-gcat="${esc(k)}" class="${GC===k?'on':''}">${esc(k)} (${n})</button>`)].join(''):'';
  const ms=ms0.filter(x=>GC==='all'||catOf(x)===GC);
  {const own=S.models.some(m=>!DEFIDS.has(m.id))||Object.keys(S.ed||{}).length,days=(Date.now()-(S.set.lastBk||0))/864e5;$('#bkRem').innerHTML=own&&days>7?`<div class="mix">عندك منتجات أو أسعار معدّلة محفوظة على هذا الجهاز فقط${S.set.lastBk?`، وآخر نسخة احتياطية قبل ${Math.floor(days)} يوم`:'، وما أخذتي نسخة احتياطية'}.<button class="b" id="bkFile">تنزيل نسخة احتياطية</button></div>`:''}
- ms.forEach(x=>{const k=catOf(x);if(!grp.has(k))grp.set(k,[]);grp.get(k).push(x)});
+ const BN=x=>x.brand==='sc'?'سمبل سيتي':'آشلي',hasSC=ms.some(x=>x.brand==='sc');[...ms.filter(x=>x.brand!=='sc'),...ms.filter(x=>x.brand==='sc')].forEach(x=>{const k=BN(x)+'|'+catOf(x);if(!grp.has(k))grp.set(k,[]);grp.get(k).push(x)});
  const addC=`<button class="gc add" data-act="openAdd"><span class="pl">+</span><b>إضافة منتج جديد</b><small>صورة، قطع، أسعار</small></button>`;
- $('#galGrid').innerHTML=(ms.length?[...grp].map(([k,a],i)=>`<div class="gsec">${esc(k)} (${a.length})</div><div class="gg">${a.map(card).join('')}${i===grp.size-1?addC:''}</div>`).join(''):`<p class="hint">ما فيه نتائج لـ «${esc(q)}».</p><div class="gg">${addC}</div>`);
+ $('#galGrid').innerHTML=(ms.length?[...grp].map(([k0,a],i,G)=>{const [b,k]=k0.split('|'),pb=i?G[i-1][0].split('|')[0]:'';return (hasSC&&b!==pb?`<div class="gbr"><img src="img/logo-${b==='سمبل سيتي'?'simplecity':'ashley'}.png" alt="">${esc(b)}</div>`:'')+`<div class="gsec">${esc(k)} (${a.length})</div><div class="gg">${a.map(card).join('')}${i===grp.size-1?addC:''}</div>`}).join(''):`<p class="hint">ما فيه نتائج لـ «${esc(q)}».</p><div class="gg">${addC}</div>`);
 }
 function fit(){const R=document.documentElement.style;const pf=document.body.classList.contains('pfull');if(pf){const sv=$('#plan');sv.style.height='0px';const pb=$('#planBox').getBoundingClientRect(),tp=sv.getBoundingClientRect().top;sv.style.height=Math.max(200,pb.bottom-12-tp)+'px';return}if(innerWidth>=900){const h=innerHeight-document.querySelector('header').offsetHeight;R.setProperty('--mh',Math.max(420,h)+'px');const sd=$('#side').getBoundingClientRect();R.setProperty('--sw',sd.width+'px');R.setProperty('--sr',(innerWidth-sd.right)+'px');R.setProperty('--bh',$('#bar').offsetHeight+'px');const sv=$('#plan');sv.style.height='0px';const pb=$('#planBox').getBoundingClientRect(),tp=sv.getBoundingClientRect().top,szh=$('#sz').offsetHeight+4;sv.style.height=Math.max(200,pb.bottom-14-tp-szh)+'px'}else $('#plan').style.height=''}
 addEventListener('resize',()=>{fit();renderPlan()});
 function showGal(on){$('#openGal').classList.toggle('on',on);$('#gal').hidden=!on;$('#curM').hidden=on;$('#calc').hidden=on;$('#bar').hidden=on;window.scrollTo(0,0);if(!on){fit();renderPlan()}}
+let INFO_OPEN=false,INFO_ED=false;
+function infoHTML(m){const t=(m.info||'').trim();
+ const lines=t?t.split(/\n+/).map(l=>{const i=l.indexOf(':');return i>0&&i<30?`<div><b>${esc(l.slice(0,i))}:</b>${esc(l.slice(i+1))}</div>`:`<div>${esc(l)}</div>`}).join(''):'<div class="em">ما فيه معلومات لهذا المنتج بعد.</div>';
+ return `<button class="ib${INFO_OPEN?' on':''}" data-info="1">ℹ️ معلومات</button>`+(INFO_OPEN?(INFO_ED?`<div class="ibox"><textarea id="infoTx" placeholder="سطر لكل معلومة، مثال:\nالقماش: شانيل\nحشوة القعدة: بلش">${esc(m.info||'')}</textarea><div class="btns"><button class="b dk" data-infosave="1">حفظ</button><button class="b" data-infocancel="1">إلغاء</button></div></div>`:`<div class="ibox">${lines}<div class="btns adm"><button class="b" data-infoed="1">✏️ تعديل المعلومات</button></div></div>`):'')}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-info],[data-infoed],[data-infosave],[data-infocancel]');if(!t)return;const m=cur();if(!m)return;
+ if(t.dataset.info){INFO_OPEN=!INFO_OPEN;INFO_ED=false}
+ else if(t.dataset.infoed){INFO_ED=true}
+ else if(t.dataset.infosave){const v=($('#infoTx').value||'').trim();if(v)m.info=v;else delete m.info;S.ed=S.ed||{};S.ed[m.id+'.info']=1;save();INFO_ED=false;toast('تم حفظ المعلومات ✓')}
+ else INFO_ED=false;
+ $('#infoW').innerHTML=infoHTML(m);if(INFO_ED){const x=$('#infoTx');x&&x.focus()}});
+let INFO_M=null;
 function renderList(){
  const m=cur();if(!m){$('#list').innerHTML='';return}
+ {if(INFO_M!==m.id){INFO_M=m.id;INFO_ED=false}let ib=document.getElementById('infoW');if(!ib){ib=document.createElement('div');ib.id='infoW';$('#mTitle').after(ib)}if(!INFO_ED)ib.innerHTML=infoHTML(m)}
  $('#mTitle').textContent=`قطع ${m.name}${m.sku?' · '+m.sku:''}`;{let n=document.getElementById('wholeN');if(!n){n=document.createElement('div');n.id='wholeN';n.className='warn';n.style.marginBottom='10px';$('#mTitle').after(n)}n.hidden=!m.whole;n.textContent=m.whole?`⚠️ هذا الطقم يُباع كامل فقط (${m.whole})، ولا يُباع بالقطعة`:''}
  {const pm=PM(),o=new Map();S.quote.items.forEach(it=>{const q=pm.get(it.pid);if(q&&q.md.id!==m.id)o.set(q.md.name,(o.get(q.md.name)||0)+1)});
   $('#mix').innerHTML=o.size?`<div class="mix">العرض الحالي فيه أيضًا قطع من: <b>${[...o].map(([k,v])=>`${esc(k)} (${v})`).join('، ')}</b><button class="b" id="mixClr">حذفها من العرض</button></div>`:''}
@@ -837,7 +850,7 @@ function renderEd(){
  const opt=v=>Object.entries(SH).map(([k,s])=>`<option value="${k}"${k===v?' selected':''}>${s.n}</option>`).join('');
  $('#ed').innerHTML=`<section class="box" style="margin-top:14px"><div class="f2">
   <label>رقم الموديل<input type="text" data-mf="name" value="${esc(m.name)}"></label>
-  <label>التصنيف<input type="text" data-mf="sku" list="nmTypes" value="${esc(m.sku)}"></label></div>
+  <label>التصنيف<input type="text" data-mf="sku" list="nmTypes" value="${esc(m.sku)}"></label></div><div class="f2" style="margin-top:10px"><label>الماركة<select data-mf="brand"><option value=""${m.brand!=='sc'?' selected':''}>آشلي</option><option value="sc"${m.brand==='sc'?' selected':''}>سمبل سيتي</option></select></label></div><label style="display:block;margin-top:10px">معلومات المنتج (سطر لكل معلومة: القماش، الإسفنج، الظهر...)<textarea data-mf="info" rows="5" style="margin-top:6px">${esc(m.info||'')}</textarea></label>
   <div class="phbox" style="margin-top:12px"><div class="pv" style="${MI(m)?`background-image:url('${MI(m)}');border-style:solid`:''}">${MI(m)?'':'بدون صورة'}</div><div class="btns" style="margin:0"><label class="b dk" style="cursor:pointer">${MI(m)?'تغيير الصورة':'إضافة صورة'}<input type="file" id="edImg" accept="image/*" hidden></label>${m.img?'<button class="b rd" id="edImgX">إزالة الصورة</button>':''}</div></div>
   ${m.pieces.map((p,i)=>`<div class="pcard" data-pid="${esc(p.id)}"><div class="f2">
    <label class="wide">القطعة ${i+1}<input type="text" data-f="name" value="${esc(p.name)}"></label>
@@ -865,7 +878,7 @@ let NM={img:'',rows:[]},GC='all',PB=null,IMP=null;
 function download(txt,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
 function exportCatalog(){
  const d=new Date(),ds=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
- const models=S.models.map(m=>{const o={id:m.id,name:m.name,sku:m.sku||''};if(m.whole)o.whole=m.whole;const im=m.img?RI(m.img):IMG[m.id];if(im)o.img=im;if(!m.img&&HERO[m.id])o.hero=HERO[m.id];
+ const models=S.models.map(m=>{const o={id:m.id,name:m.name,sku:m.sku||''};if(m.whole)o.whole=m.whole;if(m.info)o.info=m.info;if(m.brand)o.brand=m.brand;const im=m.img?RI(m.img):IMG[m.id];if(im)o.img=im;if(!m.img&&HERO[m.id])o.hero=HERO[m.id];
   o.pieces=m.pieces.map(p=>{const q={id:p.id,name:p.name,sku:p.sku||'',w:+p.w||0,d:+p.d||0,shape:p.shape||'none',before:+p.before||0,after:+p.after||0};const pi=p.img?RI(p.img):IMG[p.id];if(pi)q.img=pi;if(!p.img&&HERO[p.id])q.hero=HERO[p.id];return q});return o});
  download(JSON.stringify({app:'furniture-calculator',kind:'catalog',updated:ds,models},null,1),'catalog.json','application/json');
  toast('تم تنزيل catalog.json، ارفعيه في GitHub');
@@ -979,7 +992,7 @@ const newRow=pr=>({id:'p'+uid(),name:pr?pr[0]:'',sku:'',w:pr?pr[1]:100,d:pr?pr[2
 function shrink(f){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const W=Math.min(720,i.width),H=Math.round(i.height*W/i.width),c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(i,0,0,W,H);res(c.toDataURL('image/jpeg',.8))};i.onerror=()=>res(null);i.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(f)})}
 function guessCat(rows){const n=rows.map(r=>r.name+' '+r.shape).join(' ');if(/زاوية|شيز|wedge|armL|armR|بذراع/.test(n))return 'زاوية مودولار';if(rows.length&&rows.every(r=>/كرسي|اوتمان/.test(r.name)))return 'كراسي';if(rows.length>1)return 'طقم كنب';return rows.length?'كنب':''}
 function nmCatSync(){const v=NM.cat!=null?NM.cat:guessCat(NM.rows);$('#nmSku').value=v;document.querySelectorAll('#nmCat button').forEach(b=>b.classList.toggle('on',b.dataset.ncat===v&&(NM.cat!=null||v!=='')))}
-function openAdd(){NM={img:'',rows:[],cat:null};$('#nmName').value='';$('#nmSku').value='';$('#nmPres').innerHTML=PRESETS.map((p,i)=>`<button data-pre="${i}">+ ${esc(p[0])}</button>`).join('');renderNM();$('#addM').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('#nmName').focus(),50)}
+function openAdd(){NM={img:'',rows:[],cat:null};$('#nmName').value='';$('#nmBrand').value='';$('#nmSku').value='';$('#nmPres').innerHTML=PRESETS.map((p,i)=>`<button data-pre="${i}">+ ${esc(p[0])}</button>`).join('');renderNM();$('#addM').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('#nmName').focus(),50)}
 function renderNM(focusLast){
  nmCatSync();const pv=$('#nmPv');pv.style.backgroundImage=NM.img?`url('${NM.img}')`:'';pv.style.borderStyle=NM.img?'solid':'';pv.textContent=NM.img?'':'بدون صورة';$('#nmImgX').hidden=!NM.img;
  const opt=v=>Object.entries(SH).map(([k,s])=>`<option value="${k}"${k===v?' selected':''}>${s.n}</option>`).join('');
@@ -991,7 +1004,7 @@ $('#nmImg').addEventListener('change',async e=>{const f=e.target.files[0];e.targ
 async function saveNM(){
  const name=$('#nmName').value.trim();if(!name){toast('اكتبي رقم الموديل');$('#nmName').focus();return}
  if(!NM.rows.length){toast('أضيفي قطعة واحدة على الأقل');return}
- const id='m'+uid(),md={id,name,sku:$('#nmSku').value.trim(),pieces:NM.rows.map(r=>({id:r.id,name:r.name.trim()||'قطعة',sku:r.sku.trim(),w:+r.w||100,d:+r.d||100,shape:r.shape,before:+r.before||0,after:+r.after||+r.before||0}))};
+ const id='m'+uid(),md={id,name,sku:$('#nmSku').value.trim(),...($('#nmBrand').value?{brand:$('#nmBrand').value}:{}),pieces:NM.rows.map(r=>({id:r.id,name:r.name.trim()||'قطعة',sku:r.sku.trim(),w:+r.w||100,d:+r.d||100,shape:r.shape,before:+r.before||0,after:+r.after||+r.before||0}))};
  if(NM.img)md.img=await storeImg(NM.img);
  S.models.push(md);S.quote.model=id;save();
  $('#addM').hidden=true;$('#sheet').hidden=true;document.body.style.overflow='';
@@ -1006,7 +1019,7 @@ async function boot(){
  else{try{cat=JSON.parse(localStorage.getItem('fc-cat'))}catch(e){}}
  if(cat&&Array.isArray(cat.models)){
   DEF_MODELS=cat.models.map(m=>{if(m.img)IMG[m.id]=m.img;if(m.hero)HERO[m.id]=m.hero;
-   return {id:m.id,name:m.name,sku:m.sku||'',...(m.whole?{whole:m.whole}:{}),pieces:m.pieces.map(p=>{if(p.img)IMG[p.id]=p.img;if(p.hero)HERO[p.id]=p.hero;const{img,hero,...q}=p;return q})}});
+   return {id:m.id,name:m.name,sku:m.sku||'',...(m.whole?{whole:m.whole}:{}),...(m.info?{info:m.info}:{}),...(m.brand?{brand:m.brand}:{}),pieces:m.pieces.map(p=>{if(p.img)IMG[p.id]=p.img;if(p.hero)HERO[p.id]=p.hero;const{img,hero,...q}=p;return q})}});
   DEFIDS=new Set(DEF_MODELS.map(m=>m.id));
  }
  if(!S||!Array.isArray(S.models)||!S.quote)S={models:clone(DEF_MODELS),quote:clone(DEF_QUOTE),set:{},ed:{},del:[]};
