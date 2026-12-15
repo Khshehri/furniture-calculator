@@ -1649,6 +1649,28 @@
    ]
   },
   {
+   "id": "dns2113",
+   "name": "NS2113 · لون 11",
+   "sku": "بوفيه",
+   "brand": "sc",
+   "info": "سيرفيس: بابين + 3 أدراج، سطح رخامي أسود\nالمقاس: 145×39، ارتفاع 75\nمو موجود في الموقع",
+   "sec": "dining",
+   "img": "img/dns2113.jpg?v=28e9cc40",
+   "hero": "img/hero/dns2113.jpg?v=c953b3a8",
+   "pieces": [
+    {
+     "id": "ns_b",
+     "name": "بوفيه",
+     "sku": "DI-0001362",
+     "w": 145,
+     "d": 39,
+     "shape": "buffet",
+     "before": 1780,
+     "after": 880
+    }
+   ]
+  },
+  {
    "id": "dalice",
    "name": "ALICE SPRING · لون 23",
    "sku": "طاولة طعام + بوفيه",
