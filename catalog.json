@@ -1584,6 +1584,516 @@
      "after": 1190
     }
    ]
+  },
+  {
+   "id": "dalisha",
+   "name": "JL-A-08027 · لون 13",
+   "sku": "طاولة طعام + بوفيه",
+   "brand": "sc",
+   "info": "الخامة: خشب ميلامين\nالطاولة: 200×100، ارتفاع 76، تكفي من 8 إلى 10 أشخاص\nالبوفيه (JL-02047): 160×39، ارتفاع 84، 4 أبواب\nالكراسي تنباع لحالها",
+   "sec": "dining",
+   "sets": [
+    {
+     "n": "طاولة + بوفيه",
+     "q": {
+      "dal_t": 1,
+      "dal_b": 1
+     }
+    }
+   ],
+   "img": "img/dalisha.jpg?v=16d0af8a",
+   "hero": "img/hero/dalisha.jpg?v=9f310665",
+   "pieces": [
+    {
+     "id": "dal_t",
+     "name": "طاولة طعام",
+     "sku": "DI-0002622",
+     "w": 200,
+     "d": 100,
+     "shape": "table",
+     "before": 2280,
+     "after": 1420
+    },
+    {
+     "id": "dal_b",
+     "name": "بوفيه",
+     "sku": "DI-0002625",
+     "w": 160,
+     "d": 39,
+     "shape": "buffet",
+     "before": 1480,
+     "after": 980
+    }
+   ]
+  },
+  {
+   "id": "dmyera",
+   "name": "JL-08027 · لون 22",
+   "sku": "طاولة طعام",
+   "brand": "sc",
+   "info": "الطاولة: 200×100، ارتفاع 76\nفي الموقع بوفيه من نفس الموديل DI-0002623 (160×39، 980 ريال، لون 19)\nالكراسي تنباع لحالها",
+   "sec": "dining",
+   "img": "img/dmyera.jpg?v=01de2a0b",
+   "hero": "img/hero/dmyera.jpg?v=397599ea",
+   "pieces": [
+    {
+     "id": "dmy_t",
+     "name": "طاولة طعام",
+     "sku": "DI-0002621",
+     "w": 200,
+     "d": 100,
+     "shape": "table",
+     "before": 2280,
+     "after": 1420
+    }
+   ]
+  },
+  {
+   "id": "dalice",
+   "name": "ALICE SPRING · لون 23",
+   "sku": "طاولة طعام + بوفيه",
+   "brand": "sc",
+   "info": "الطاولة: 207×90، ارتفاع 76.6\nالبوفيه DI-0002591: 184.2×41.5، ارتفاع 83.1 (سعره من الموقع، ما كان على البطاقة)\nالكراسي تنباع لحالها",
+   "sec": "dining",
+   "sets": [
+    {
+     "n": "طاولة + بوفيه",
+     "q": {
+      "das_t": 1,
+      "das_b": 1
+     }
+    }
+   ],
+   "img": "img/dalice.jpg?v=11a9a1d7",
+   "hero": "img/hero/dalice.jpg?v=83498b5b",
+   "pieces": [
+    {
+     "id": "das_t",
+     "name": "طاولة طعام",
+     "sku": "DI-0002590",
+     "w": 207,
+     "d": 90,
+     "shape": "table",
+     "before": 1680,
+     "after": 1120
+    },
+    {
+     "id": "das_b",
+     "name": "بوفيه",
+     "sku": "DI-0002591",
+     "w": 184,
+     "d": 42,
+     "shape": "buffet",
+     "before": 1980,
+     "after": 1340
+    }
+   ]
+  },
+  {
+   "id": "dwalnix",
+   "name": "DI-0001834 · لون 19",
+   "sku": "طاولة طعام",
+   "brand": "sc",
+   "info": "الخامة: خشب ميلامين، سطح لون جوزي وأرجل حديد سوداء\nالطاولة: 220×100، ارتفاع 75، تكفي 8 أشخاص\nالكراسي تنباع لحالها",
+   "sec": "dining",
+   "img": "img/dwalnix.jpg?v=9b636dfe",
+   "hero": "img/hero/dwalnix.jpg?v=37a223d1",
+   "pieces": [
+    {
+     "id": "dwx_t",
+     "name": "طاولة طعام",
+     "sku": "DI-0001834",
+     "w": 220,
+     "d": 100,
+     "shape": "table",
+     "before": 1450,
+     "after": 990
+    }
+   ]
+  },
+  {
+   "id": "dxelt",
+   "name": "XELT161-M482",
+   "sku": "طاولة طعام",
+   "brand": "sc",
+   "info": "طاولة قابلة للتمدد: قبل التمدد 160×90.2، بعد التمدد 206×90.2، ارتفاع 78.2\nخشب MDF، تكفي من 8 إلى 10 أشخاص\nغير موجودة في الموقع (الصورة من البطاقة)",
+   "sec": "dining",
+   "img": "img/dxelt.jpg?v=3312ab00",
+   "hero": "img/hero/dxelt.jpg?v=2613157c",
+   "pieces": [
+    {
+     "id": "dxl_t",
+     "name": "طاولة طعام قابلة للتمدد",
+     "sku": "DI-0002501",
+     "w": 160,
+     "d": 90,
+     "shape": "table",
+     "before": 1280,
+     "after": 870
+    }
+   ]
+  },
+  {
+   "id": "dduro",
+   "name": "DURT84 · لون 23",
+   "sku": "طاولة طعام + بوفيه",
+   "brand": "sc",
+   "info": "الطاولة قابلة للتمدد: قبل التمدد 160×90، بعد التمدد 200×90، ارتفاع 76\nالبوفيه (DURK231L): 212×41، ارتفاع 90\nنفس المجموعة فيها طاولة تلفزيون DURT231L وطاولة قهوة SVOT22 (في أقسامها)\nالمجموعة كاملة 4 قطع: قبل 5630، بعد 4220",
+   "sec": "dining",
+   "sets": [
+    {
+     "n": "طاولة + بوفيه",
+     "q": {
+      "ddu_t": 1,
+      "ddu_b": 1
+     }
+    }
+   ],
+   "img": "img/dduro.jpg?v=2ad749bc",
+   "hero": "img/hero/dduro.jpg?v=b6d34747",
+   "pieces": [
+    {
+     "id": "ddu_t",
+     "name": "طاولة طعام قابلة للتمدد",
+     "sku": "DI-0001940",
+     "w": 160,
+     "d": 90,
+     "shape": "table",
+     "before": 1440,
+     "after": 1080
+    },
+    {
+     "id": "ddu_b",
+     "name": "بوفيه",
+     "sku": "DI-0001943",
+     "w": 212,
+     "d": 41,
+     "shape": "buffet",
+     "before": 1710,
+     "after": 1280
+    }
+   ]
+  },
+  {
+   "id": "dpenk",
+   "name": "PKDK241-M848 · لون 13",
+   "sku": "بوفيه",
+   "brand": "sc",
+   "info": "البوفيه: 199.3×41.7، ارتفاع 85.4، 4 أبواب\nصناعة أوروبية",
+   "sec": "dining",
+   "img": "img/dpenk.jpg?v=d258a73b",
+   "hero": "img/hero/dpenk.jpg?v=bf220bde",
+   "pieces": [
+    {
+     "id": "dpk_b",
+     "name": "بوفيه",
+     "sku": "DI-0002504",
+     "w": 199,
+     "d": 42,
+     "shape": "buffet",
+     "before": 1690,
+     "after": 1090
+    }
+   ]
+  },
+  {
+   "id": "dmorvan",
+   "name": "JL-02033 · لون 19",
+   "sku": "بوفيه",
+   "brand": "sc",
+   "info": "البوفيه: 160×40.5، ارتفاع 80",
+   "sec": "dining",
+   "img": "img/dmorvan.jpg?v=85f35701",
+   "hero": "img/hero/dmorvan.jpg?v=c9c420db",
+   "pieces": [
+    {
+     "id": "dmv_b",
+     "name": "بوفيه",
+     "sku": "DI-0002571",
+     "w": 160,
+     "d": 41,
+     "shape": "buffet",
+     "before": 1480,
+     "after": 995
+    }
+   ]
+  },
+  {
+   "id": "tvduro",
+   "name": "DURT231L · لون 23",
+   "sku": "طاولة تلفزيون",
+   "brand": "sc",
+   "info": "طاولة التلفزيون: 179×52، ارتفاع 52\nمن مجموعة DUR (معها طاولة طعام وبوفيه وطاولة قهوة)",
+   "sec": "tv",
+   "img": "img/tvduro.jpg?v=8e7ab7d2",
+   "hero": "img/hero/tvduro.jpg?v=90f8945d",
+   "pieces": [
+    {
+     "id": "tdu_1",
+     "name": "طاولة تلفزيون",
+     "sku": "AN-0002312",
+     "w": 179,
+     "d": 52,
+     "shape": "buffet",
+     "before": 1510,
+     "after": 1130
+    }
+   ]
+  },
+  {
+   "id": "cfduro",
+   "name": "SVOT22 · لون 23",
+   "sku": "طاولة قهوة",
+   "brand": "sc",
+   "info": "طاولة القهوة: 107×67، ارتفاع 42، فيها رف سفلي\nمن مجموعة DUR",
+   "sec": "coffee",
+   "img": "img/cfduro.jpg?v=b5cd1215",
+   "hero": "img/hero/cfduro.jpg?v=4fc0eb35",
+   "pieces": [
+    {
+     "id": "cdu_1",
+     "name": "طاولة قهوة",
+     "sku": "AN-0002277",
+     "w": 107,
+     "d": 67,
+     "shape": "table",
+     "before": 970,
+     "after": 730
+    }
+   ]
+  },
+  {
+   "id": "dclf",
+   "name": "EST42T · لون 18",
+   "sku": "طاولة طعام + بوفيه",
+   "brand": "sc",
+   "info": "الطاولة (EST42T، لون 18) قابلة للتمدد: قبل التمدد 160×90، بعد التمدد 200×90، ارتفاع 76\nالبوفيه (CLFK233، لون 19): 156×41، ارتفاع 86\nنفس المجموعة فيها طاولة تلفزيون CLFT235 وطاولة قهوة DURT511 (في أقسامها)\nالمجموعة كاملة 4 قطع: قبل 5800، بعد 4540\nغير موجودة في الموقع (الصور من البطاقة)",
+   "sec": "dining",
+   "sets": [
+    {
+     "n": "طاولة + بوفيه",
+     "q": {
+      "dcl_t": 1,
+      "dcl_b": 1
+     }
+    }
+   ],
+   "img": "img/dclf.jpg?v=1b49ead8",
+   "hero": "img/hero/dclf.jpg?v=ac2e539c",
+   "pieces": [
+    {
+     "id": "dcl_t",
+     "name": "طاولة طعام قابلة للتمدد",
+     "sku": "DI-0001628",
+     "w": 160,
+     "d": 90,
+     "shape": "table",
+     "before": 1580,
+     "after": 1190
+    },
+    {
+     "id": "dcl_b",
+     "name": "بوفيه",
+     "sku": "DI-0001929",
+     "w": 156,
+     "d": 41,
+     "shape": "buffet",
+     "before": 1580,
+     "after": 1190
+    }
+   ]
+  },
+  {
+   "id": "dficar",
+   "name": "FICAR · لون 35",
+   "sku": "طاولة طعام + بوفيه",
+   "brand": "sc",
+   "info": "الطاولة: 230×90، ارتفاع 76.9\nالسيرفيس: 225.5×42.7، ارتفاع 88.3\nطاولة القهوة من نفس الموديل في قسم طاولات القهوة",
+   "sec": "dining",
+   "sets": [
+    {
+     "n": "طاولة + سيرفيس",
+     "q": {
+      "dfc_t": 1,
+      "dfc_b": 1
+     }
+    }
+   ],
+   "img": "img/dficar.jpg?v=ec438bf9",
+   "hero": "img/hero/dficar.jpg?v=58a5d1e2",
+   "pieces": [
+    {
+     "id": "dfc_t",
+     "name": "طاولة طعام",
+     "sku": "DI-0002594",
+     "w": 230,
+     "d": 90,
+     "shape": "table",
+     "before": 2680,
+     "after": 1860
+    },
+    {
+     "id": "dfc_b",
+     "name": "سيرفيس",
+     "sku": "DI-0002595",
+     "w": 226,
+     "d": 43,
+     "shape": "buffet",
+     "before": 2480,
+     "after": 1680
+    }
+   ]
+  },
+  {
+   "id": "dvodol",
+   "name": "VODOL · لون 23",
+   "sku": "طاولة طعام + بوفيه",
+   "brand": "sc",
+   "info": "الطاولة قابلة للتمدد: قبل التمدد 160×90، بعد التمدد 200×90، ارتفاع 76\nالسيرفيس: 204.9×44.8، ارتفاع 77.9\nنفس الموديل فيه طاولة تلفزيون وطاولة قهوة (في أقسامها)",
+   "sec": "dining",
+   "sets": [
+    {
+     "n": "طاولة + سيرفيس",
+     "q": {
+      "dvd_t": 1,
+      "dvd_b": 1
+     }
+    }
+   ],
+   "img": "img/dvodol.jpg?v=96e3e3df",
+   "hero": "img/hero/dvodol.jpg?v=b1a1bb3a",
+   "pieces": [
+    {
+     "id": "dvd_t",
+     "name": "طاولة طعام قابلة للتمدد",
+     "sku": "DI-0002324",
+     "w": 160,
+     "d": 90,
+     "shape": "table",
+     "before": 1750,
+     "after": 1330
+    },
+    {
+     "id": "dvd_b",
+     "name": "سيرفيس",
+     "sku": "AN-0003126",
+     "w": 205,
+     "d": 45,
+     "shape": "buffet",
+     "before": 1910,
+     "after": 1430
+    }
+   ]
+  },
+  {
+   "id": "tvclf",
+   "name": "CLFT235 · لون 19",
+   "sku": "طاولة تلفزيون",
+   "brand": "sc",
+   "info": "طاولة التلفزيون: 161×41، ارتفاع 63\nمن مجموعة CLF (معها طاولة طعام EST42T وبوفيه وطاولة قهوة)\nغير موجودة في الموقع (الصورة من البطاقة)",
+   "sec": "tv",
+   "img": "img/tvclf.jpg?v=1555e665",
+   "hero": "img/hero/tvclf.jpg?v=4f348830",
+   "pieces": [
+    {
+     "id": "tcl_1",
+     "name": "طاولة تلفزيون",
+     "sku": "AN-0002291",
+     "w": 161,
+     "d": 41,
+     "shape": "buffet",
+     "before": 1310,
+     "after": 980
+    }
+   ]
+  },
+  {
+   "id": "tvvodol",
+   "name": "VODOL · لون 23",
+   "sku": "طاولة تلفزيون",
+   "brand": "sc",
+   "info": "طاولة التلفزيون: 204.9×44.8، ارتفاع 49.1",
+   "sec": "tv",
+   "img": "img/tvvodol.jpg?v=c11933b8",
+   "hero": "img/hero/tvvodol.jpg?v=3092fcfe",
+   "pieces": [
+    {
+     "id": "tvd_1",
+     "name": "طاولة تلفزيون",
+     "sku": "AN-0003127",
+     "w": 205,
+     "d": 45,
+     "shape": "buffet",
+     "before": 1550,
+     "after": 1170
+    }
+   ]
+  },
+  {
+   "id": "cfclf",
+   "name": "DURT511 · لون 19",
+   "sku": "طاولة قهوة",
+   "brand": "sc",
+   "info": "طاولة القهوة: 110×65، ارتفاع 45، فيها رف سفلي\nمن مجموعة CLF\nغير موجودة في الموقع (الصورة من البطاقة)",
+   "sec": "coffee",
+   "img": "img/cfclf.jpg?v=f9b298b4",
+   "hero": "img/hero/cfclf.jpg?v=d050b3c6",
+   "pieces": [
+    {
+     "id": "ccl_1",
+     "name": "طاولة قهوة",
+     "sku": "AN-0002292",
+     "w": 110,
+     "d": 65,
+     "shape": "table",
+     "before": 1330,
+     "after": 1180
+    }
+   ]
+  },
+  {
+   "id": "cfficar",
+   "name": "FICAR · لون 35",
+   "sku": "طاولة قهوة",
+   "brand": "sc",
+   "info": "طاولة القهوة: 110×60، ارتفاع 45.5، فيها رف سفلي\nالسعر من الموقع (ما كان مكتوب على البطاقة)",
+   "sec": "coffee",
+   "img": "img/cfficar.jpg?v=bb7cc2ec",
+   "hero": "img/hero/cfficar.jpg?v=6e2a7c14",
+   "pieces": [
+    {
+     "id": "cfc_1",
+     "name": "طاولة قهوة",
+     "sku": "AN-0003814",
+     "w": 110,
+     "d": 60,
+     "shape": "table",
+     "before": 840,
+     "after": 540
+    }
+   ]
+  },
+  {
+   "id": "cfvodol",
+   "name": "VODOL · لون 23",
+   "sku": "طاولة قهوة",
+   "brand": "sc",
+   "info": "طاولة القهوة: 115×65.4، ارتفاع 49.4",
+   "sec": "coffee",
+   "img": "img/cfvodol.jpg?v=04436b7b",
+   "hero": "img/hero/cfvodol.jpg?v=f9040ad2",
+   "pieces": [
+    {
+     "id": "cvd_1",
+     "name": "طاولة قهوة",
+     "sku": "AN-0003128",
+     "w": 115,
+     "d": 65,
+     "shape": "table",
+     "before": 1590,
+     "after": 1190
+    }
+   ]
   }
  ]
 }
