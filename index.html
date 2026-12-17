@@ -335,7 +335,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=n=>Math.round(+n||0).toLocaleString('en-US');
 const uid=()=>Math.random().toString(36).slice(2,9);
 const clone=o=>JSON.parse(JSON.stringify(o));
-const SH={armL:{n:'بذراع يسرى',bt:1,al:1},armR:{n:'بذراع يمنى',bt:1,ar:1},none:{n:'بدون ذراع',bt:1},both:{n:'بذراعين',bt:1,al:1,ar:1},wedge:{n:'قطعة زاوية',bt:1,bl:1},ott:{n:'بف (بدون ظهر)'},table:{n:'طاولة طعام'},chair:{n:'كرسي طعام',bt:1},buffet:{n:'بوفيه / سيرفيس',bt:1}};
+const SH={armL:{n:'بذراع يسرى',bt:1,al:1},armR:{n:'بذراع يمنى',bt:1,ar:1},none:{n:'بدون ذراع',bt:1},both:{n:'بذراعين',bt:1,al:1,ar:1},wedge:{n:'قطعة زاوية',bt:1,bl:1},ott:{n:'بف (بدون ظهر)'},Lr:{n:'زاوية L (الشيزلونج يمين)'},Ll:{n:'زاوية L (الشيزلونج يسار)'},table:{n:'طاولة طعام'},chair:{n:'كرسي طعام',bt:1},buffet:{n:'بوفيه / سيرفيس',bt:1}};
 const P=(id,name,sku,w,d,shape,before,after)=>({id,name,sku,w,d,shape,before,after});
 const IMG={},HERO={};
 let DEF_MODELS=[],DEFIDS=new Set();
@@ -365,7 +365,7 @@ async function storeImg(url){const k=uid()+uid();try{await IDB.put(k,url);UIMG[k
 async function migrateImgs(){let n=0;for(const m of S.models)for(const o of [m,...m.pieces])if(o.img&&String(o.img).startsWith('data:')){const r=await storeImg(o.img);if(r.startsWith('idb:')){o.img=r;n++}}if(n)save()}
 /* ---------- catalog merge: catalog updates flow in, her edits stay ---------- */
 const PF=['name','sku','w','d','shape','before','after'];
-const HISTV={"w37373.sku": ["كنب"], "ca3.after": ["4440"], "ca2.after": ["3360"], "ca1.after": ["2180"], "cao.after": ["940"], "nv2.after": ["3090"], "s1.name": ["شيزلونج بذراع يسرى"], "s1.before": ["0"], "s1.after": ["0"], "s2.name": ["شيزلونج بذراع يمنى"], "s2.before": ["0"], "s2.after": ["0"], "s3.name": ["كنبة ثنائية بذراع يسرى"], "s3.before": ["0"], "s3.after": ["0"], "s4.name": ["كنبة ثنائية بذراع يمنى"], "s4.before": ["0"], "s4.after": ["0"], "s5.before": ["0"], "s5.after": ["0"], "s6.before": ["0"], "s6.after": ["0"], "s7.name": ["قطعة الزاوية"], "s7.before": ["0"], "s7.after": ["0"], "dc_1788.w": ["50"], "dc_1788.d": ["55"], "dc_321.d": ["55"], "cf36_t.w": ["100"], "cf36_t.d": ["60"], "dc_421.w": ["55"], "dc_421.d": ["60"], "dc_150.w": ["59"], "dc_150.d": ["68"], "dc_320.w": ["50"], "dc_320.d": ["55"], "dc_214.w": ["50"], "dc_214.d": ["55"], "scc_7913.w": ["80"], "scc_7913.d": ["80"], "scc_10133.w": ["80"], "scc_10133.d": ["80"], "dclf.sku": ["طاولة طعام + بوفيه"], "wn3.sku": ["W2019038"], "wn3.before": ["4890"], "wn3.after": ["3160"], "wn2.sku": ["W2019035"], "wn2.before": ["3690"], "wn2.after": ["2400"]};
+const HISTV={"w37373.sku": ["كنب"], "ca3.after": ["4440"], "ca2.after": ["3360"], "ca1.after": ["2180"], "cao.after": ["940"], "nv2.after": ["3090"], "s1.name": ["شيزلونج بذراع يسرى"], "s1.before": ["0"], "s1.after": ["0"], "s2.name": ["شيزلونج بذراع يمنى"], "s2.before": ["0"], "s2.after": ["0"], "s3.name": ["كنبة ثنائية بذراع يسرى"], "s3.before": ["0"], "s3.after": ["0"], "s4.name": ["كنبة ثنائية بذراع يمنى"], "s4.before": ["0"], "s4.after": ["0"], "s5.before": ["0"], "s5.after": ["0"], "s6.before": ["0"], "s6.after": ["0"], "s7.name": ["قطعة الزاوية"], "s7.before": ["0"], "s7.after": ["0"], "w16172.sku": ["زاوية مودولار أفيلين"], "dc_1788.w": ["50"], "dc_1788.d": ["55"], "dc_321.d": ["55"], "cf36_t.w": ["100"], "cf36_t.d": ["60"], "dc_421.w": ["55"], "dc_421.d": ["60"], "dc_150.w": ["59"], "dc_150.d": ["68"], "dc_320.w": ["50"], "dc_320.d": ["55"], "dc_214.w": ["50"], "dc_214.d": ["55"], "scc_7913.w": ["80"], "scc_7913.d": ["80"], "scc_10133.w": ["80"], "scc_10133.d": ["80"], "dclf.sku": ["طاولة طعام + بوفيه"], "wn3.sku": ["W2019038"], "wn3.before": ["4890"], "wn3.after": ["3160"], "wn2.sku": ["W2019035"], "wn2.before": ["3690"], "wn2.after": ["2400"]};
 function mergeCat(){
  const first=!S.ed;if(first)S.ed={};S.del=S.del||[];
  DEF_MODELS.forEach((d,di)=>{
@@ -392,7 +392,24 @@ const bb=(it,p)=>it.rot%180?[+p.d,+p.w]:[+p.w,+p.d];
 const qty=pid=>S.quote.items.filter(i=>i.pid===pid).length;
 const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),1800)};
 
+const LS=102,LC=97;
+function Lrects(p){const w=+p.w,d=+p.d,S=Math.min(LS,d,w/2),C=Math.min(LC,w/3),H=Math.min(d,170);
+ return p.shape==='Ll'?[[0,0,w,S],[w-S,0,w,d],[0,0,C,H]]:[[0,0,w,S],[0,0,S,d],[w-C,0,w,H]]}
+function Lboxes(it,p){const w=+p.w,d=+p.d,r=it.rot||0;
+ const T=(x,y)=>r===90?[d-y,x]:r===180?[w-x,d-y]:r===270?[y,w-x]:[x,y];
+ return Lrects(p).map(([a,b,c,e])=>{const P=[T(a,b),T(c,e)];return[it.x+Math.min(P[0][0],P[1][0]),it.y+Math.min(P[0][1],P[1][1]),it.x+Math.max(P[0][0],P[1][0]),it.y+Math.max(P[0][1],P[1][1])]})}
+function Lsvg(p){const w=Math.max(10,+p.w||0),d=Math.max(10,+p.d||0),S=Math.min(LS,d,w/2),C=Math.min(LC,w/3),H=Math.min(d,170),B=20,A=18;
+ let r=`<path class="fr" d="M0 0H${w}V${H}H${w-C}V${S}H${S}V${d}H0Z"/>`;
+ r+=`<rect class="bk" width="${w}" height="${B}" rx="3"/><rect class="bk" width="${B}" height="${d}" rx="3"/>`;
+ r+=`<rect class="bk" y="${d-A}" width="${S}" height="${A}" rx="6"/><rect class="bk" x="${w-A}" width="${A}" height="${H}" rx="6"/>`;
+ const cu=(x,y,ww,hh)=>`<rect class="cu" x="${x+3}" y="${y+3}" width="${Math.max(2,ww-6)}" height="${Math.max(2,hh-6)}" rx="5"/>`;
+ r+=cu(B,B,S-B,S-B);
+ const run=w-C-S,n=Math.max(1,Math.round(run/64));for(let i=0;i<n;i++)r+=cu(S+i*run/n,B,run/n,S-B);
+ const lg=d-A-S,m=Math.max(1,Math.round(lg/75));for(let i=0;i<m;i++)r+=cu(B,S+i*lg/m,S-B,lg/m);
+ r+=cu(w-C,B,C-A,H-B);
+ return p.shape==='Ll'?`<g transform="translate(${w} 0) scale(-1 1)">${r}</g>`:r}
 function shape(p){
+ if(p.shape==='Lr'||p.shape==='Ll')return Lsvg(p);
  if(['table','chair','buffet'].includes(p.shape)){const w=Math.max(10,+p.w||0),d=Math.max(10,+p.d||0);
   if(p.shape==='table')return p.round||/دائري/.test(p.name||'')?`<ellipse class="tb" cx="${w/2}" cy="${d/2}" rx="${w/2}" ry="${d/2}"/><ellipse class="tbi" cx="${w/2}" cy="${d/2}" rx="${Math.max(2,w/2-6)}" ry="${Math.max(2,d/2-6)}"/>`:`<rect class="tb" width="${w}" height="${d}" rx="3"/><rect class="tbi" x="6" y="6" width="${Math.max(2,w-12)}" height="${Math.max(2,d-12)}" rx="2"/>`;
   if(p.shape==='chair'){const B=Math.min(12,d*.22);return `<rect class="fr" width="${w}" height="${d}" rx="6"/><rect class="bk" width="${w}" height="${B}" rx="4"/><rect class="cu" x="4" y="${B+3}" width="${Math.max(2,w-8)}" height="${Math.max(2,d-B-7)}" rx="6"/>`}
@@ -615,7 +632,7 @@ function renderPlan(){
  for(let y=50;y<(+S.set.rd||0);y+=50)g+=`<line class="gr" x1="0" y1="${y}" x2="${S.set.rw}" y2="${y}"/>`;
  const box=it=>{const[w,h]=bb(it,pm.get(it.pid).p);return[it.x,it.y,it.x+w,it.y+h]};
  const RW0=+S.set.rw||0,RD0=+S.set.rd||0,out=new Set();if(RW0&&RD0)its.forEach(it=>{const B=box(it);if(B[0]<-2||B[1]<-2||B[2]>RW0+2||B[3]>RD0+2)out.add(it.u)});
- const ov=new Set();its.forEach((a,i)=>{const A=box(a);its.slice(i+1).forEach(b=>{const B=box(b);if(Math.min(A[2],B[2])-Math.max(A[0],B[0])>4&&Math.min(A[3],B[3])-Math.max(A[1],B[1])>4){ov.add(a.u);ov.add(b.u)}})});
+ const ov=new Set();const bxs=it=>{const p=pm.get(it.pid).p;return p.shape==='Lr'||p.shape==='Ll'?Lboxes(it,p):[box(it)]};its.forEach((a,i)=>{const AA=bxs(a);its.slice(i+1).forEach(b=>{const BB=bxs(b);if(AA.some(A=>BB.some(B=>Math.min(A[2],B[2])-Math.max(A[0],B[0])>4&&Math.min(A[3],B[3])-Math.max(A[1],B[1])>4))){ov.add(a.u);ov.add(b.u)}})});
  its.forEach(it=>{const q=pm.get(it.pid),[w,h]=bb(it,q.p),r=fs*.85;
   g+=`<g class="pc${sel===it.u?' on':''}${ov.has(it.u)?' ov':''}${out.has(it.u)?' out':''}" data-u="${esc(it.u)}" transform="translate(${it.x} ${it.y})"><g transform="${rotT(it,q.p)}">${shape(q.p)}</g>
   <circle class="tag" cx="${w/2}" cy="${h/2}" r="${r}"/><text class="tagt" x="${w/2}" y="${h/2}" font-size="${fs}" text-anchor="middle" dominant-baseline="central">${q.n}</text>
