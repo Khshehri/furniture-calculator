@@ -2316,6 +2316,50 @@
      "img": "img/scc_7913.jpg?v=d381a626"
     }
    ]
+  },
+  {
+   "id": "tvpallet",
+   "name": "PALLET · لون 35",
+   "sku": "طاولة تلفزيون",
+   "brand": "sc",
+   "info": "طاولة التلفزيون: 180×39.6، ارتفاع 49.7\nخشب MDF، رفين مفتوحين وخزانتين صغار\nصناعة أوروبية",
+   "sec": "tv",
+   "img": "img/tvpallet.jpg?v=07388220",
+   "hero": "img/hero/tvpallet.jpg?v=345b8165",
+   "pieces": [
+    {
+     "id": "tvp_s",
+     "name": "طاولة تلفزيون",
+     "sku": "AN-0003822",
+     "w": 180,
+     "d": 40,
+     "shape": "buffet",
+     "before": 640,
+     "after": 420
+    }
+   ]
+  },
+  {
+   "id": "cf3640",
+   "name": "CFTT5175L-M848",
+   "sku": "طاولة شاي",
+   "brand": "sc",
+   "info": "طاولة شاي، صناعة أوروبية\nممكن تكون هدية ضمن العرض 🎁\n[[مو موجودة في الموقع: المقاس 100×60 تقديري وما لها صورة]]",
+   "sec": "coffee",
+   "img": "img/cf3640.jpg?v=1db09e54",
+   "hero": "img/hero/cf3640.jpg?v=46c198c8",
+   "pieces": [
+    {
+     "id": "cf36_t",
+     "name": "طاولة شاي",
+     "sku": "AN-0003640",
+     "w": 100,
+     "d": 60,
+     "shape": "table",
+     "before": 770,
+     "after": 490
+    }
+   ]
   }
  ]
 }
