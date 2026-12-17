@@ -777,10 +777,15 @@ async function makeImg(){
  const pl=planDataUrl(),plImg=pl&&await loadImg(pl.url);
  const tot={};c.lines.forEach(l=>{const id=pm.get(l.p.id).md.id;tot[id]=(tot[id]||0)+l.q*(+l.p.after||1)});
  const mm=Object.keys(tot).sort((a,b)=>tot[b]-tot[a])[0];
- let hu=HI(S.models.find(x=>x.id===mm));if(mm==='accent'){const fl=c.lines.find(l=>pm.get(l.p.id).md.id==='accent');hu=PH(fl.p)||hu}
+ const mids=Object.keys(tot).sort((a,b)=>tot[b]-tot[a]);
+ const heroOf=id=>{if(id==='accent'){const fl=c.lines.find(l=>pm.get(l.p.id).md.id==='accent');return fl&&PH(fl.p)}return HI(S.models.find(x=>x.id===id))};
+ const GI=[];if(mids.length>1){for(const id of mids.slice(0,6)){let u=heroOf(id);if(id==='accent'){for(const l of c.lines){if(pm.get(l.p.id).md.id!=='accent')continue;const pu=PH(l.p);if(pu&&GI.length<6){const im=await loadImg(pu);if(im)GI.push({im,t:l.p.sku||l.p.name})}}continue}const im=u?await loadImg(u):null;const md=S.models.find(x=>x.id===id);if(im&&GI.length<6)GI.push({im,t:md?md.name:''})}}
+ const hu=mids.length===1?heroOf(mm):null;
  const la=await loadImg(LOGO_A),ls=await loadImg(LOGO_S),hero=hu?await loadImg(hu):null,hw=W-pad*2,hh=hero?Math.min(720,Math.round(hw*hero.height/hero.width)):0;
- const rowH=130,plH=plImg?Math.min(760,Math.round((W-pad*2)*pl.r)):0;
- const H=230+(hero?hh+30:0)+(S.quote.cust.trim()?60:0)+c.lines.length*rowH+30+(plImg?plH+90:0)+380+(c.vouch?110:0)+120;
+ const gc=GI.length>1?2:1,gw=(hw-(gc-1)*16)/gc,gh=Math.round(gw*(gc>1?.72:.6)),gH=GI.length?Math.ceil(GI.length/gc)*(gh+60)+20:0;
+ const TH=[];for(const l of c.lines){const u=PI(l.p)||MI(pm.get(l.p.id).md);TH.push(u?await loadImg(u):null)}
+ const rowH=150,plH=plImg?Math.min(760,Math.round((W-pad*2)*pl.r)):0;
+ const H=230+(hero?hh+30:0)+gH+(S.quote.cust.trim()?60:0)+c.lines.length*rowH+30+(plImg?plH+90:0)+380+(c.vouch?110:0)+120;
  const cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.dir='rtl';document.body.append(cv);cv.style.display='none';
  const x=cv.getContext('2d');x.direction='rtl';
  const T=(t,X,Y,sz,col,wt='400',al='right')=>{x.font=`${wt} ${sz}px ${F}`;x.fillStyle=col;x.textAlign=al;x.fillText(t,X,Y)};
@@ -790,14 +795,17 @@ async function makeImg(){
  {let lx=pad;[la,ls].forEach(im=>{if(!im)return;const h=im===ls?66:52,w=im.width*h/im.height;x.drawImage(im,lx,(im===ls?52:58),w,h);lx+=w+28});}
  const d=new Date();T(`${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`,W/2,166,24,'#6E6F71','500','center');
  let y=230;
- if(hero){x.save();x.beginPath();x.rect(pad,y,hw,hh);x.clip();const s=Math.max(hw/hero.width,hh/hero.height);x.drawImage(hero,pad+(hw-hero.width*s)/2,y+(hh-hero.height*s)/2,hero.width*s,hero.height*s);x.restore();y+=hh+30}
+ const cover=(im,X,Y,w,h,fit)=>{x.save();x.beginPath();x.rect(X,Y,w,h);x.clip();if(fit){x.fillStyle='#fff';x.fillRect(X,Y,w,h)}const s=fit?Math.min(w/im.width,h/im.height):Math.max(w/im.width,h/im.height);x.drawImage(im,X+(w-im.width*s)/2,Y+(h-im.height*s)/2,im.width*s,im.height*s);x.restore()};
+ if(hero){cover(hero,pad,y,hw,hh);y+=hh+30}
+ if(GI.length){GI.forEach((g,i)=>{const col=i%gc,row=Math.floor(i/gc),X=W-pad-gw-col*(gw+16),Y=y+row*(gh+60);cover(g.im,X,Y,gw,gh);T(g.t,X+gw/2,Y+gh+38,26,'#2B2420','700','center')});y+=gH}
  if(S.quote.cust.trim()){T('العميل: '+S.quote.cust.trim(),W-pad,y+20,32,'#2B2420','700');y+=60}
  c.lines.forEach((l,i)=>{
   x.fillStyle='#fff';x.fillRect(pad,y,W-pad*2,rowH-14);
-  const tx=W-pad-28;
-  T(l.p.sku||l.p.name,tx,y+46,34,'#2B2420','800');
-  T(`${l.p.name} · ${l.p.w} × ${l.p.d} سم · ${+l.p.after?`${l.q} × ${fmt(l.p.after)} ريال`:`${l.q} × السعر لاحقًا`}`,tx,y+90,26,'#7A6F66','500');
-  if(+l.p.after)T(`${fmt(l.q*l.p.after)} ريال`,pad+24,y+70,34,'#2B2420','800','left');
+  const th=TH[i],tw=th?150:0;if(th)cover(th,W-pad-14-tw,y+12,tw,rowH-38,1);
+  const tx=W-pad-28-(th?tw+8:0);
+  T(l.p.sku||l.p.name,tx,y+52,34,'#2B2420','800');
+  T(`${l.p.name} · ${l.p.w} × ${l.p.d} سم · ${+l.p.after?`${l.q} × ${fmt(l.p.after)} ريال`:`${l.q} × السعر لاحقًا`}`,tx,y+98,26,'#7A6F66','500');
+  if(+l.p.after)T(`${fmt(l.q*l.p.after)} ريال`,pad+24,y+76,34,'#2B2420','800','left');
   y+=rowH;
  });
  y+=10;
