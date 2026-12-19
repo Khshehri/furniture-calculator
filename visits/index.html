@@ -257,6 +257,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
   <button class="btn" id="mWa" style="background:#25D366;border-color:#25D366;color:#fff">📲 أرسل قصص اليوم على واتسابي</button>
   <button class="btn" id="mShare">📤 مشاركة النص</button>
   <button class="btn" id="mShareP">🖼 مشاركة النص مع الصور</button>
+  <button class="btn" id="mPlog">📞 سجل الأرقام والأسماء المكتوبة</button>
   <button class="btn" id="mBackup">💾 تنزيل نسخة احتياطية (كل الأيام)</button>
   <button class="btn" id="mRestore">♻️ استرجاع نسخة احتياطية</button>
   <input type="file" id="restoreIn" accept=".json,application/json" hidden>
@@ -269,7 +270,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
     <input class="inp" id="eIn" type="password" dir="ltr" placeholder="sk_..." autocomplete="off">
     <button class="btn" id="kSave">حفظ المفاتيح</button></div>
   <button class="btn" id="mClose">إغلاق</button>
-  <div class="hint" style="text-align:center">نسخة الأداة: 15 ديسمبر · 7:25 ص</div>
+  <div class="hint" style="text-align:center">نسخة الأداة: 19 ديسمبر · 6:15 م</div>
 </div></div>
 
 <div class="lb" id="lb"><img id="lbImg" alt=""></div>
@@ -290,6 +291,15 @@ let V=load();let cur=null;let day=today();let catalog=[];
 
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
 function save(){localStorage.setItem(KEY,JSON.stringify(V))}
+// every phone/name she types is also kept in a separate log, so a wiped field can be found again
+const PLOG='fv-phlog';let plT=null;
+function logContact(v){clearTimeout(plT);plT=setTimeout(()=>{if(!v||!(v.phone||v.name))return;let L=[];try{L=JSON.parse(localStorage.getItem(PLOG))||[]}catch(_){}
+  const last=L.filter(x=>x.id===v.id).pop();if(last&&last.phone===(v.phone||'')&&last.name===(v.name||''))return;
+  L.push({t:new Date().toISOString(),id:v.id,date:v.date,in:v.in,who:v.who||'',name:v.name||'',phone:v.phone||''});if(L.length>500)L=L.slice(-500);localStorage.setItem(PLOG,JSON.stringify(L))},600)}
+// another open copy of the page (another tab) must not write old data over new data
+function reloadV(){const id=cur&&cur.id;V=load();if(id){const c=V.find(x=>x.id===id);if(c)cur=c}}
+try{if(!localStorage.getItem(PLOG))localStorage.setItem(PLOG,JSON.stringify(load().filter(v=>v.phone||v.name).map(v=>({t:new Date().toISOString(),id:v.id,date:v.date,in:v.in,who:v.who||'',name:v.name||'',phone:v.phone||''}))))}catch(_){}
+window.addEventListener('storage',e=>{if(e.key===KEY){reloadV();if(cur)fill();render()}});
 function pad(n){return String(n).padStart(2,'0')}
 function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
 function today(){return iso(new Date())}
@@ -376,7 +386,7 @@ function syncChips(){
     const L=parts(cur[f]);$(b).querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',L.includes(c.dataset.v)))});
 }
 const FIELDS={fIn:'in',fOut:'out',fWho:'who',fInterest:'interest',fCodes:'codes',fName:'name',fPhone:'phone',fOutcome:'outcome',fCat:'cat',fSource:'source',fObstacle:'obstacle',fNext:'next',fStory:'story',fTranscript:'transcript'};
-Object.entries(FIELDS).forEach(([id,f])=>{$(id).addEventListener('input',()=>{if(!cur)return;cur[f]=$(id).value;if(['who','outcome','obstacle','cat','source'].includes(f))syncChips();save()})});
+Object.entries(FIELDS).forEach(([id,f])=>{$(id).addEventListener('input',()=>{if(!cur)return;cur[f]=$(id).value;if(f==='phone'||f==='name')logContact(cur);if(['who','outcome','obstacle','cat','source'].includes(f))syncChips();save()})});
 function fill(){withTimes(cur);Object.entries(FIELDS).forEach(([id,f])=>$(id).value=cur[f]||'');syncChips();renderPhotos();
   $('edTitle').textContent='زيارة '+t12(cur.in)+' · '+dayName(cur.date);$('edOut').style.display=cur.out?'none':'';recUi();renderAudio()}
 function openEd(id,focusOutcome){cur=V.find(v=>v.id===id);if(!cur)return;if(cur.story&&cur._auto&&!localStorage.getItem(KKEY)){cur.story=localStory(cur);save()}allChips();fill();$('catGrid').hidden=true;$('ed').classList.add('on');$('ed').scrollTop=0;
@@ -507,6 +517,7 @@ function recUi(){
   if(show){$('fTxt').textContent=(recState==='on'?'يسجّل حوار ':'متوقف مؤقتًا · ')+t12(v.in)+' · '+fmtS(recSecs());$('fPause').textContent=recState==='on'?'⏸':'▶️';$('fDot').style.animationPlayState=recState==='on'?'running':'paused';$('fDot').style.background=recState==='on'?'':'#F26B21'}
 }
 setInterval(()=>{if(recState!=='off')recUi()},1000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){const s0=JSON.stringify(V),s1=localStorage.getItem(KEY);if(s1&&s1!==s0){reloadV();if(cur)fill();render()}}});
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&recState!=='off'&&!wl&&navigator.wakeLock){try{wl=await navigator.wakeLock.request('screen')}catch(_){}}});
 const aurls={};
 async function renderAudio(){const box=$('audBox');box.innerHTML='';for(const p of cur.audio||[]){const b=await phGet(p.k);if(!b)continue;aurls[p.k]=aurls[p.k]||URL.createObjectURL(b);
@@ -714,6 +725,9 @@ $('moreBtn').onclick=()=>{$('mDay').textContent=dayName(day)+' '+day;$('mTxt').t
 $('mClose').onclick=()=>$('more').classList.remove('on');
 $('more').onclick=e=>{if(e.target.id==='more')$('more').classList.remove('on')};
 $('mCopy').onclick=$('copyBtn').onclick;
+$('mPlog').onclick=()=>{let L=[];try{L=JSON.parse(localStorage.getItem(PLOG))||[]}catch(_){}
+  if(!L.length){$('mTxt').textContent='ما فيه أرقام في السجل بعد. من الحين أي رقم أو اسم تكتبينه ينحفظ هنا.';return}
+  $('mTxt').textContent='📞 سجل الأرقام والأسماء (الأحدث أول):\n\n'+L.slice().reverse().map(x=>{const d=new Date(x.t);return dayName(x.date)+' '+x.date+' · دخول '+t12(x.in)+'\n'+(x.who?x.who+' · ':'')+'الاسم: '+(x.name||'—')+' · الجوال: '+(x.phone||'—')}).join('\n\n');$('mTxt').scrollIntoView({block:'start'})};
 // go through the day's saved photos that were never read and read their codes
 $('mCodes').onclick=async()=>{const list=dayVisits(day);const jobs=[];
   list.forEach((v,i)=>(v.photos||[]).forEach((k,j)=>{if(!((v.photoDone||{})[j+1]||(v.photoCodes||{})[j+1]))jobs.push([v,i,k,j+1])}));
