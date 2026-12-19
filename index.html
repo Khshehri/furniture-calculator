@@ -1052,7 +1052,8 @@ const newRow=pr=>({id:'p'+uid(),name:pr?pr[0]:'',sku:'',w:pr?pr[1]:100,d:pr?pr[2
 function shrink(f){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const W=Math.min(720,i.width),H=Math.round(i.height*W/i.width),c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(i,0,0,W,H);res(c.toDataURL('image/jpeg',.8))};i.onerror=()=>res(null);i.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(f)})}
 function guessCat(rows){const n=rows.map(r=>r.name+' '+r.shape).join(' ');if(/زاوية|شيز|wedge|armL|armR|بذراع/.test(n))return 'زاوية مودولار';if(rows.length&&rows.every(r=>/كرسي|اوتمان/.test(r.name)))return 'كراسي';if(rows.length>1)return 'طقم كنب';return rows.length?'كنب':''}
 function nmCatSync(){const v=NM.cat!=null?NM.cat:guessCat(NM.rows);$('#nmSku').value=v;document.querySelectorAll('#nmCat button').forEach(b=>b.classList.toggle('on',b.dataset.ncat===v&&(NM.cat!=null||v!=='')))}
-function openAdd(){NM={img:'',rows:[],cat:null};$('#nmName').value='';$('#nmBrand').value='';$('#nmSku').value='';$('#nmPres').innerHTML=PRESETS.map((p,i)=>`<button data-pre="${i}">+ ${esc(p[0])}</button>`).join('');renderNM();$('#addM').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('#nmName').focus(),50)}
+function nmDraftSave(){if($('#addM').hidden)return;try{const d={NM,name:$('#nmName').value,brand:$('#nmBrand').value};try{localStorage.setItem('fc-nm-draft',JSON.stringify(d))}catch(e){d.NM={...NM,img:''};localStorage.setItem('fc-nm-draft',JSON.stringify(d))}}catch(e){}}
+function openAdd(){NM={img:'',rows:[],cat:null};$('#nmName').value='';$('#nmBrand').value='';let nd=null;try{nd=JSON.parse(localStorage.getItem('fc-nm-draft'))}catch(e){}if(nd&&nd.NM&&(nd.name||(nd.NM.rows||[]).length||nd.NM.img)){NM={img:'',rows:[],cat:null,...nd.NM};$('#nmName').value=nd.name||'';$('#nmBrand').value=nd.brand||'';setTimeout(()=>toast('رجّعت لك اللي كتبته آخر مرة ✓'),300)}$('#nmSku').value='';$('#nmPres').innerHTML=PRESETS.map((p,i)=>`<button data-pre="${i}">+ ${esc(p[0])}</button>`).join('');renderNM();$('#addM').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('#nmName').focus(),50)}
 function renderNM(focusLast){
  nmCatSync();const pv=$('#nmPv');pv.style.backgroundImage=NM.img?`url('${NM.img}')`:'';pv.style.borderStyle=NM.img?'solid':'';pv.textContent=NM.img?'':'بدون صورة';$('#nmImgX').hidden=!NM.img;
  const opt=v=>Object.entries(SH).map(([k,s])=>`<option value="${k}"${k===v?' selected':''}>${s.n}</option>`).join('');
@@ -1060,17 +1061,18 @@ function renderNM(focusLast){
  if(focusLast){const l=$('#nmRows').lastElementChild?.querySelector('[data-k=sku]');l&&l.focus()}
 }
 $('#nmRows').addEventListener('input',e=>{const k=e.target.dataset.k,r=NM.rows.find(x=>x.id===e.target.closest('.npr').dataset.r);if(k&&r)r[k]=e.target.value});
-$('#nmImg').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=await shrink(f);if(!u)return toast('ما قدرت أقرأ الصورة');NM.img=u;renderNM()});
+$('#nmImg').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=await shrink(f);if(!u)return toast('ما قدرت أقرأ الصورة');NM.img=u;renderNM();nmDraftSave()});
 async function saveNM(){
  const name=$('#nmName').value.trim();if(!name){toast('اكتبي رقم الموديل');$('#nmName').focus();return}
  if(!NM.rows.length){toast('أضيفي قطعة واحدة على الأقل');return}
  const id='m'+uid(),md={id,name,sku:$('#nmSku').value.trim(),...($('#nmBrand').value?{brand:$('#nmBrand').value}:{}),pieces:NM.rows.map(r=>({id:r.id,name:r.name.trim()||'قطعة',sku:r.sku.trim(),w:+r.w||100,d:+r.d||100,shape:r.shape,before:+r.before||0,after:+r.after||+r.before||0}))};
  if(NM.img)md.img=await storeImg(NM.img);
- S.models.push(md);S.quote.model=id;save();
+ S.models.push(md);S.quote.model=id;save();try{localStorage.removeItem('fc-nm-draft')}catch(e){}
  $('#addM').hidden=true;$('#sheet').hidden=true;document.body.style.overflow='';
  render();showGal(false);toast('تمت إضافة المنتج ✓');
 }
 $('#gq').addEventListener('input',renderGal);
+['input','change'].forEach(ev=>$('#addM').addEventListener(ev,()=>nmDraftSave()));$('#addM').addEventListener('click',()=>setTimeout(nmDraftSave,0));
 
 async function boot(){
  let cat=null;
