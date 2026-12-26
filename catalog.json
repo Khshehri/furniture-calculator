@@ -933,26 +933,6 @@
      "shape": "both",
      "before": 3620,
      "after": 2350
-    },
-    {
-     "id": "wn1",
-     "name": "كرسي مفرد",
-     "sku": "",
-     "w": 114,
-     "d": 102,
-     "shape": "both",
-     "before": 0,
-     "after": 0
-    },
-    {
-     "id": "wno",
-     "name": "اوتمان",
-     "sku": "",
-     "w": 112,
-     "d": 58,
-     "shape": "ott",
-     "before": 0,
-     "after": 0
     }
    ]
   },
