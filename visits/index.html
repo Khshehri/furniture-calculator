@@ -270,7 +270,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
     <input class="inp" id="eIn" type="password" dir="ltr" placeholder="sk_..." autocomplete="off">
     <button class="btn" id="kSave">حفظ المفاتيح</button></div>
   <button class="btn" id="mClose">إغلاق</button>
-  <div class="hint" style="text-align:center">نسخة الأداة: 27 ديسمبر · 6:20 م</div>
+  <div class="hint" style="text-align:center">نسخة الأداة: 27 ديسمبر · 6:30 م</div>
 </div></div>
 
 <div class="lb" id="lb"><img id="lbImg" alt=""></div>
@@ -379,7 +379,8 @@ function chips(box,opts,field,input,multi){
   const el=$(box);el.innerHTML=opts.map(o=>'<button class="chip" data-v="'+esc(o)+'">'+esc(o)+'</button>').join('');
   el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const val=b.dataset.v;
     const L=parts(cur[field]);const i=L.indexOf(val);if(i>=0)L.splice(i,1);else L.push(val);
-    cur[field]=L.join('، ');if(input)$(input).value=cur[field];syncChips();save()};
+    cur[field]=L.join('، ');if(input)$(input).value=cur[field];syncChips();
+    if(cur.story&&cur._auto&&!localStorage.getItem(KKEY)){cur.story=localStory(cur);withTimes(cur);$('fStory').value=cur.story}save()};
 }
 function syncChips(){
   [['cWho','who'],['cCat','cat'],['cSrc','source'],['cOut','outcome'],['cObs','obstacle']].forEach(([b,f])=>{
@@ -685,11 +686,12 @@ function localStory(v){
 // the message she gets on WhatsApp: times, story, then name/phone (next step stays in the app only)
 // the story box always starts with the in/out times (kept fresh), then the story
 function storyBody(s){let t=String(s||'').replace(/^\s*الدخول:[^\n]*\n\s*الخروج:[^\n]*\n*/,'');let p;do{p=t;t=t.replace(/\n*(الاسم:[^\n]*|رقم الجوال:[^\n]*|خرج[^\n]* بدون (ترك )?بيانات\.?)\s*$/,'')}while(t!==p);return t.trim()}
-function storyTail(v){return v.phone?'الاسم: '+(v.name||'—')+'\nرقم الجوال: '+v.phone:'خرج بدون بيانات'}
+function storyTail(v){return v.phone?'الاسم: '+(v.name||'—')+'\nرقم الجوال: '+v.phone:(/مع|عائلة|،/.test(v.who||'')?'خرجوا':/^(عميلة|زبونة)/.test(v.who||'')?'خرجت':'خرج')+' بدون بيانات'}
 function timesHead(v){return 'الدخول: '+(t12(v.in)||'—')+'\nالخروج: '+(v.out?t12(v.out):'—')}
-function withTimes(v){if(v&&v.story)v.story=timesHead(v)+'\n\n'+storyBody(v.story)+'\n\n'+storyTail(v)}
+function fixVerb(t,v){const w=String(v&&v.who||'');return /^(عميلة|عائلة|زبونة)/.test(w)?t.replace(/^دخل (?=عميل)/,'دخلت '):t}
+function withTimes(v){if(v&&v.story)v.story=timesHead(v)+'\n\n'+fixVerb(storyBody(v.story),v)+'\n\n'+storyTail(v)}
 function waBlock(v,i){
-  return [(i?'قصة '+i+':':''),timesHead(v),'',storyBody(v.story||localStory(v)),'',storyTail(v)].join('\n').replace(/^\n/,'')}
+  return [(i?'قصة '+i+':':''),timesHead(v),'',fixVerb(storyBody(v.story||localStory(v)),v),'',storyTail(v)].join('\n').replace(/^\n/,'')}
 async function makeStory(v,quiet){if(!v)return;
   if(!quiet&&v.story&&!v._auto&&!confirm('فيه قصة مكتوبة. أكتب وحدة جديدة مكانها؟'))return;
   if(localStorage.getItem(KKEY))await aiStory(v);else{v.story=localStory(v);save();if(cur===v)fill();if(!quiet)toast('✨ انكتبت القصة',2000)}
@@ -717,7 +719,7 @@ function stories(ds){
   const list=dayVisits(ds);if(!list.length)return'';
   const L=['قصص '+dayName(ds)+' '+ds+' ('+list.length+' زيارة)',''];
   const nokey=!localStorage.getItem(KKEY);
-  list.forEach((v,i)=>{if(!v.story||(v._auto&&nokey)){v.story=localStory(v);v._auto=1}L.push(waBlock(v,i+1)+(v.next?'\nالخطوة الجاية: '+v.next:'')+(v.transcript&&!v.story?'\nنص الحوار (رتّبه كقصة): '+v.transcript:''));L.push('')});save();
+  list.forEach((v,i)=>{if(!v.story||(v._auto&&nokey)){v.story=localStory(v);v._auto=1}if(i)L.push('ـــــــــــــــــــــــــــــــــــــــــــ','');L.push(waBlock(v,i+1)+(v.next?'\nالخطوة الجاية: '+v.next:'')+(v.transcript&&!v.story?'\nنص الحوار (رتّبه كقصة): '+v.transcript:''));L.push('')});save();
   return L.join('\n').trim();
 }
 async function copyTxt(s){try{await navigator.clipboard.writeText(s);return true}catch(e){const ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();return ok}}
