@@ -270,7 +270,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
     <input class="inp" id="eIn" type="password" dir="ltr" placeholder="sk_..." autocomplete="off">
     <button class="btn" id="kSave">حفظ المفاتيح</button></div>
   <button class="btn" id="mClose">إغلاق</button>
-  <div class="hint" style="text-align:center">نسخة الأداة: 19 ديسمبر · 6:15 م</div>
+  <div class="hint" style="text-align:center">نسخة الأداة: 27 ديسمبر · 6:20 م</div>
 </div></div>
 
 <div class="lb" id="lb"><img id="lbImg" alt=""></div>
@@ -667,9 +667,10 @@ function localStory(v){
   if(want.length)S.push(g('كان مهتمًا','كانت مهتمة','كانوا مهتمين')+' ب'+want.join(' في ')+'.');
   if(v.codes)S.push(subj+' '+g('مهتم','مهتمة','مهتمين')+' بالمنتجات التالية:\n'+codesOf(v.codes).join('\n')+'\nوتم توضيح المميزات والأسعار.');
   if(v.story&&v.story.trim()&&!v._auto)S.push(v.story.trim().replace(/[.。]?$/,'.'));
-  const src=parts(v.source),oth=src.filter(x=>x!=='منافس').map(x=>x==='اللافتة'?'لافتة المعرض':x);
+  const src=parts(v.source),oth=src.filter(x=>x!=='منافس'&&x!=='عميل سابق').map(x=>x==='اللافتة'?'لافتة المعرض':x);
   if(src.includes('منافس'))S.push(g('جاء','جاءت','جاؤوا')+' بعد زيارة منافس.');
   if(oth.length)S.push(g('عرف','عرفت','عرفوا')+' عن المعرض عن طريق '+oth.join(' و')+'.');
+  if(src.includes('عميل سابق'))S.push(g('عرف عن المعرض لأنه عميل سابق','عرفت عن المعرض لأنها عميلة سابقة','عرفوا عن المعرض لأنهم عملاء سابقين')+'.');
   parts(v.outcome).filter(o=>!/رفض المساعدة/.test(o)).forEach(o=>{
   if(/تم البيع/.test(o))S.push('وتمت عملية البيع ✅.');
   else if(/لم يعجب|السعر/.test(o))S.push('لم '+g('يعجبه','يعجبها','يعجبهم')+' السعر.');
