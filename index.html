@@ -346,7 +346,7 @@ const PRESETS=[['كنبة ثلاثية',230,100,'both'],['كنبة ثنائية'
 const DEF_QUOTE={model:'aur',items:[
  {u:'q1',pid:'a4',x:0,y:0,rot:0},{u:'q2',pid:'a3',x:104,y:0,rot:0},{u:'q3',pid:'a2',x:168,y:0,rot:0},
  {u:'q4',pid:'a3',x:0,y:104,rot:270},{u:'q5',pid:'a1',x:0,y:168,rot:270}],disc:{t:'pct',v:0},cust:'',phone:''};
-const DEF_SET={store:'سمبل سيتي',rep:'',greet:'أهلًا وسهلًا، يسعدنا اهتمامك بمنتجات سمبل سيتي، وهذا عرض السعر اللي طلبته:',offer:true,thr:5000,val:1000,rw:500,rd:400,vat:true};
+const DEF_SET={store:'سمبل سيتي',rep:'',greet:'أهلًا وسهلًا، يسعدنا اهتمامك بمنتجات سمبل سيتي، وهذا عرض السعر اللي طلبته:',offer:false,thr:5000,val:1000,rw:500,rd:400,vat:true};
 const BETA=false;
 const KEY=BETA?'sc-sofa-calc-beta':'sc-sofa-calc-v1',DBN=BETA?'fc-beta':'fc';
 let S=null;
@@ -367,6 +367,7 @@ async function migrateImgs(){let n=0;for(const m of S.models)for(const o of [m,.
 const PF=['name','sku','w','d','shape','before','after'];
 const HISTV={"a6.name": ["شيزلونج"], "u4.before": ["0"], "u4.after": ["0"], "w37373.sku": ["كنب"], "ca3.after": ["4440"], "ca2.after": ["3360"], "ca1.after": ["2180"], "cao.after": ["940"], "nv2.after": ["3090"], "s1.name": ["شيزلونج بذراع يسرى"], "s1.before": ["0"], "s1.after": ["0"], "s2.name": ["شيزلونج بذراع يمنى"], "s2.before": ["0"], "s2.after": ["0"], "s3.name": ["كنبة ثنائية بذراع يسرى"], "s3.before": ["0"], "s3.after": ["0"], "s4.name": ["كنبة ثنائية بذراع يمنى"], "s4.before": ["0"], "s4.after": ["0"], "s5.before": ["0"], "s5.after": ["0"], "s6.before": ["0"], "s6.after": ["0"], "s7.name": ["قطعة الزاوية"], "s7.before": ["0"], "s7.after": ["0"], "av34.before": ["2780"], "av34.after": ["1810"], "av46.before": ["1540"], "av46.after": ["1000"], "av16.name": ["شيزلونج (الذراع يسار)", "شيزلونج يسار"], "av17.name": ["شيزلونج (الذراع يمين)", "شيزلونج يمين"], "w16172.sku": ["زاوية L أفيلين"], "av16.w": ["97"], "av17.w": ["97"], "av55.w": ["150"], "av56.w": ["150"], "av55.name": ["كنبة ثنائية يسار بذراع"], "av56.name": ["كنبة ثنائية يمين بذراع"], "av34.w": ["130"], "av46.w": ["70"], "av77.name": ["زاوية"], "av77.w": ["102"], "av77.d": ["102"], "av77.before": ["2540"], "av77.after": ["1650"], "dc_1788.w": ["50"], "dc_1788.d": ["55"], "dc_321.d": ["55"], "cf36_t.w": ["100"], "cf36_t.d": ["60"], "dc_421.w": ["55"], "dc_421.d": ["60"], "dc_150.w": ["59"], "dc_150.d": ["68"], "dc_320.w": ["50"], "dc_320.d": ["55"], "dc_214.w": ["50"], "dc_214.d": ["55"], "scc_7913.w": ["80"], "scc_7913.d": ["80"], "scc_10133.w": ["80"], "scc_10133.d": ["80"], "dclf.sku": ["طاولة طعام + بوفيه"], "wn3.sku": ["W2019038"], "wn3.before": ["4890"], "wn3.after": ["3160"], "wn2.sku": ["W2019035"], "wn2.before": ["3690"], "wn2.after": ["2400"]};
 function mergeCat(){
+ if(S.set&&!S.set.offEnd2612){S.set.offer=false;S.set.offEnd2612=1}
  const first=!S.ed;if(first)S.ed={};S.del=S.del||[];
  DEF_MODELS.forEach((d,di)=>{
   let m=S.models.find(x=>x.id===d.id);
