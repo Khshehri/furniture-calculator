@@ -206,6 +206,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
       <div class="hint">بعد ما تصوّرين، اضغطي على كود الموديل في الصورة وينضاف لحاله. أو اضغطي مطوّل على الخانة واختاري «مسح النص» من الآيفون.</div>
       <div class="cam mt">
         <button class="btn" id="camBtn">📷 صوّري التسعيرة / المنتج</button>
+        <button class="btn" id="galBtn">🖼 من الاستديو</button>
         <button class="btn" id="pickBtn">🔎 من الكتالوج</button>
       </div>
       <input type="file" id="camIn" accept="image/*" capture="environment" hidden>
@@ -246,6 +247,8 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
 
     <button class="big" id="edOut" style="background:var(--org)">🚪 خرج العميل الآن</button>
     <button class="big mt" id="waBtn" style="background:#25D366;margin-top:10px">📲 أرسل القصة على واتسابي</button>
+    <button class="big mt" id="waPhBtn" style="background:#128C7E;margin-top:10px">🖼 أرسل القصة مع الصور</button>
+    <button class="big mt" id="cpBtn" style="background:#fff;color:#2E2F30;border:2px solid var(--line);margin-top:10px">📋 نسخ القصة</button>
   </div>
 </div>
 
@@ -270,7 +273,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
     <input class="inp" id="eIn" type="password" dir="ltr" placeholder="sk_..." autocomplete="off">
     <button class="btn" id="kSave">حفظ المفاتيح</button></div>
   <button class="btn" id="mClose">إغلاق</button>
-  <div class="hint" style="text-align:center">نسخة الأداة: 27 ديسمبر · 6:30 م</div>
+  <div class="hint" style="text-align:center">نسخة الأداة: 2 يناير · 6:40 م</div>
 </div></div>
 
 <div class="lb" id="lb"><img id="lbImg" alt=""></div>
@@ -405,6 +408,7 @@ $('edDel').onclick=()=>{const v=cur;if(!v)return;if(!confirm('حذف هذي ال
 
 /* ---------- photos ---------- */
 $('camBtn').onclick=()=>$('camIn').click();
+$('galBtn').onclick=()=>$('galIn').click();
 $('galLink').onclick=e=>{e.preventDefault();$('galIn').click()};
 async function addFiles(files){const v=cur;for(const f of files){const b=await shrink(f);const k=v.id+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);await phPut(k,b);(v.photos=v.photos||[]).push(k);
     const n=v.photos.length;(v.photoTs=v.photoTs||{})[n]=Date.now();if(recId===v.id&&recState!=='off'){(v.photoAt=v.photoAt||{})[n]=Math.round(recSecs())}
@@ -711,6 +715,15 @@ function storyBlock(v,i){
   if((v.photos||[]).length)L.push('الصور: '+v.photos.length);
   if(v.transcript&&!v.story)L.push('نص الحوار (رتّبه كقصة): '+v.transcript);
   return L.join('\n')}
+async function oneStory(v){if(!v.story||v._auto)await makeStory(v,true);return waBlock(v,0)}
+$('cpBtn').onclick=async()=>{const t=await oneStory(cur);toast(await copyTxt(t)?'✅ انسخت القصة':'ما قدرت أنسخ')};
+// photos + story together through the share sheet (choose WhatsApp there); the text is also copied in case WhatsApp drops it
+$('waPhBtn').onclick=async()=>{const v=cur,t=await oneStory(v);const files=[];let j=0;
+  for(const k of v.photos||[]){const b=await phGet(k);if(b)files.push(new File([b],'صورة'+(++j)+'.jpg',{type:'image/jpeg'}))}
+  if(!files.length){toast('ما فيه صور، أضيفي صورة من الكاميرا أو الاستديو أول',3000);return}
+  await copyTxt(t);
+  if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,text:t})}catch(_){}}
+  else toast('جوالك ما يدعم إرسال الصور من هنا. القصة انسخت، أرسلي الصور من الاستديو والصقيها معها',4000)};
 $('waBtn').onclick=async()=>{const v=cur;if(!v.story||v._auto)await makeStory(v,true);waOpen(waBlock(v,0))};
 $('mWa').onclick=async()=>{const list=dayVisits(day);if(!list.length){toast('ما فيه زيارات في هذا اليوم');return}
   for(const v of list)if(!v.story||(v._auto&&!localStorage.getItem(KKEY))){v.story=localStory(v);v._auto=1}save();
